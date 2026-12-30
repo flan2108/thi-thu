@@ -1,8 +1,8 @@
 // Mock exam site: router, views and the timer. All text on screen is Vietnamese.
-import { parseExam, fingerprint, blocks, inline, esc, imageNames } from './format.js?v=1bbbe1aa7a';
-import { grade, resultText, hhmm, dayMonth, num, countdown, span, givenOf, unsentOf } from './score.js?v=1bbbe1aa7a';
-import { store, RUNNING_KEY } from './store.js?v=1bbbe1aa7a';
-import { claudePrompt } from './prompt.js?v=1bbbe1aa7a';
+import { parseExam, fingerprint, blocks, inline, esc, imageNames } from './format.js?v=71fd9e9811';
+import { grade, resultText, hhmm, dayMonth, num, countdown, span, givenOf, unsentOf } from './score.js?v=71fd9e9811';
+import { store, RUNNING_KEY } from './store.js?v=71fd9e9811';
+import { claudePrompt } from './prompt.js?v=71fd9e9811';
 
 // How the real exam works, unless an exam file says otherwise:
 // every question on one page (0), each answer sent on its own, and a sent answer is final.
@@ -35,8 +35,8 @@ async function loadExams() {
     const texts = await Promise.all(ids.map((id) => get(`exams/${id}.txt`).then((r) => r.text())));
     ids.forEach((id, i) => list.push({ id, text: texts[i], images: null, ...parseExam(texts[i]) }));
   } catch { state.loadError = 'Không tải được danh sách đề. Kiểm tra mạng rồi tải lại trang.'; }
-  for (const saved of store.exams()) list.push({ id: saved.id, own: true, text: saved.text, images: saved.images || {}, ...parseExam(saved.text) });
-  state.exams = list;
+  const own = store.exams().map((saved) => ({ id: saved.id, own: true, text: saved.text, images: saved.images || {}, ...parseExam(saved.text) })).reverse();
+  state.exams = [...own, ...list];
 }
 const findExam = (id) => state.exams.find((e) => e.id === id);
 const imageIn = (images, name) => images[name] ?? images[name.split('/').at(-1)] ?? null;
@@ -244,7 +244,8 @@ function viewConfirm() {
       <p>${running.needSend ? 'Đã gửi' : 'Đã làm'} ${all.filter(({ i }) => givenOf(running, i)).length}/${all.length} câu.${running.needSend ? ' Kiểm tra lại là bạn đã bấm “Gửi” ở mọi câu muốn được tính điểm.' : ''}</p>
       ${unsent.length ? `<p class="late">Đã chọn mà chưa gửi (${unsent.length} câu): ${links(unsent)}</p>` : ''}${blank.length ? `<p>Chưa làm (${blank.length} câu): ${links(blank)}</p>` : ''}
       <p>Nộp rồi thì không làm tiếp được nữa. Điểm, đáp án và lời giải hiện ra ngay.</p>
-      <div class="row"><button class="btn" data-do="finish">Có, nộp bài thi</button><a class="btn plain" href="#/thi">Không, tôi muốn làm tiếp</a></div></section>`;
+      <div class="row"><button class="btn" data-do="finish">Có, nộp bài thi</button><a class="btn plain" href="#/thi">Không, tôi muốn làm tiếp</a></div></section>
+    <p class="muted" style="margin-top:20px">Vào nhầm, hay muốn để lúc khác thi? <button class="link" data-do="discard">Hủy lần thi này</button>, không chấm điểm và không hiện đáp án.</p>`;
 }
 
 function viewResult(id) {
@@ -382,6 +383,7 @@ const actions = {
   'toggle-clock'() { store.savePrefs({ hideClock: !store.prefs().hideClock }); drawStatus(); },
   'ask-finish'() { go('#/nop'); },
   finish() { finish(); },
+  discard() { ask({ title: 'Hủy lần thi này?', text: 'Các câu đã làm sẽ mất. Trang không chấm điểm và không hiện đáp án.', yes: 'Hủy lần thi', run: () => { if (!running) return; running = null; store.saveRunning(null); $('#toast').innerHTML = ''; go('#/'); } }); },
   page(b) { running.page = Number(b.dataset.page); save(); viewExam(); window.scrollTo({ top: 0, behavior: 'instant' }); },
   jump(b, e) { e.preventDefault(); const i = Number(b.dataset.i); if (location.hash === '#/thi') jump(i); else { pendingJump = i; go('#/thi'); } },
   send(b) { const i = Number(b.closest('.problem').dataset.i), a = answer(i); if (!a.pick || locked(a)) return; a.sent = a.pick; save(); redraw(i); },

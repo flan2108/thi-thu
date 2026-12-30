@@ -9,7 +9,9 @@ Trang thi thử trắc nghiệm, chạy ở https://flan2108.github.io/thi-thu/.
 1. Chọn đề, bấm **Bắt đầu bài thi**. Đồng hồ chạy từ lúc đó và không dừng, kể cả khi tải lại hay đóng trang.
 2. Chọn đáp án rồi bấm **Gửi** ở câu đó. Chưa gửi thì không được tính, gửi rồi thì không đổi được.
 3. Câu đoán thì bấm **? Đoán**, câu nhớ sẵn đáp án thì bấm **\* Nhớ sẵn**. Hai dấu này không ảnh hưởng tới điểm.
-4. Bấm **Kết thúc bài thi** để nộp. Trang kết quả có sẵn đoạn để chép sang dự án Ôn thi, dạng `chấm bài 1: 1A 2C? 3B* … Bắt đầu 10:00, xong 10:55`.
+4. Bấm **Kết thúc bài thi** để nộp. Vào nhầm thì bấm **Hủy lần thi này** ở màn hình đó, trang không chấm và không hiện đáp án. Trang kết quả có sẵn đoạn để chép sang dự án Ôn thi, dạng `chấm bài 1: 1A 2C? 3B* … Bắt đầu 10:00, xong 10:55`.
+
+Muốn xem thử trang trước khi thi thật thì làm **Đề mẫu để thử trang** (bốn câu dễ).
 
 Muốn đổi số phút, số câu trên mỗi trang, hay cho sửa đáp án sau khi gửi thì mở **Chỉnh cách thi cho lần này** ở màn hình bắt đầu.
 
@@ -22,7 +24,7 @@ Bài làm và kết quả nằm trong trình duyệt của máy đang dùng, kh�
 **Cách 2, ai có link cũng thấy.** Đặt file vào `exams/`, ví dụ `exams/it3160-2.txt`, hình để cùng thư mục, rồi thêm tên file vào `exams/index.json`:
 
 ```json
-["it3160-1", "it3160-2"]
+["it3160-1", "it3160-2", "mau"]
 ```
 
 Cả hai cách dùng chung một dạng file.

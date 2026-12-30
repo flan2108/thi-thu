@@ -13,6 +13,7 @@ Trang tĩnh thi thử trắc nghiệm, chạy từ nhánh `main`, thư mục g�
 ## Đừng làm lộ đề
 - Chủ trang thi những đề này. Không đưa câu hỏi, đáp án, lời giải hay ảnh chụp có nội dung đề vào tin nhắn, commit, tên file hay kết quả chạy thử. Muốn minh họa thì dùng `exams/mau.txt`.
 - Trang "Thêm đề" chỉ báo số câu và chỗ thiếu. Trước khi nộp bài, trang không hiện chủ đề, đáp án hay lời giải.
+- "Đề mẫu để thử trang" và nút "Hủy lần thi này" ở màn hình xác nhận nộp là để thử trang hay lỡ bấm vào thi mà không bị lộ đáp án. Sửa trang thì giữ hai thứ này.
 - Kho này công khai: không đưa vào đây tài liệu, tài khoản hay thông tin riêng của ai.
 
 ## Trên daotao.ai

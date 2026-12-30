@@ -57,7 +57,7 @@ const same = (name, got, want) => check(name, JSON.stringify(got) === JSON.strin
 
   section('sit the exam', async (open) => {
     const page = await open();
-    same('home lists the exam', await page.$$eval('.exam-card h2', (e) => e.map((x) => x.textContent)), [exam.title]);
+    same('home lists the exam, the sample last', await page.$$eval('.exam-card h2', (e) => e.map((x) => x.textContent)), [exam.title, 'Đề mẫu để thử trang']);
     await page.click('text=Vào thi'); await page.waitForSelector('.timed');
     check('start page says how long', (await page.textContent('.timed h2')).includes(`${exam.minutes} phút`));
     check('no question is shown before the start', !(await page.textContent('main')).includes(exam.questions[0].stem.slice(0, 20)));
@@ -216,7 +216,7 @@ const same = (name, got, want) => check(name, JSON.stringify(got) === JSON.strin
     await page.click('text=Thi lại đề này'); const [download] = await Promise.all([page.waitForEvent('download'), page.click('[data-do=download-exam]')]);
     same('file can be taken back out', fs.readFileSync(await download.path(), 'utf8'), OWN);
     await page.click('[data-do=remove-exam]'); await page.click('dialog button[value=yes]'); await page.waitForSelector('.exam-card');
-    same('exam deleted, result kept', [(await saved(page, 'exams')).length, (await saved(page, 'history')).length, await page.$$eval('.exam-card', (e) => e.length)], [0, 1, 1]);
+    same('exam deleted, result kept', [(await saved(page, 'exams')).length, (await saved(page, 'history')).length, await page.$$eval('.exam-card', (e) => e.length)], [0, 1, 2]);
     await page.click('.side a[href^="#/ket-qua/"]'); await page.waitForSelector('.score'); check('old result opens without the exam', (await page.textContent('main')).includes('không còn trên máy') && (await page.textContent('#message')).startsWith('chấm bài 9'));
 
     await page.goto(`${base}#/them-de`); await page.click('text=Không có file'); await page.fill('#paste', fs.readFileSync(path.join(ROOT, 'exams/mau.txt'), 'utf8')); await page.click('[data-do=check-paste]');
@@ -228,6 +228,20 @@ const same = (name, got, want) => check(name, JSON.stringify(got) === JSON.strin
     await send(a, 0, right(0)); await b.waitForFunction(() => document.querySelector('#board .done')); same('work done in one tab shows in the other', await cell(b, 0), 'done');
     await send(b, 1, right(1)); await a.waitForFunction(() => document.querySelectorAll('#board .done').length === 2);
     await submit(a); await b.waitForSelector('.score'); same('one result', [(await saved(b, 'history')).length, (await saved(b, 'history'))[0].score], [1, 2]);
+    await a.goto(`${base}#/de/${EXAM}`); await start(a); await b.waitForSelector('.exam-timer'); await b.goto(`${base}#/thi`); await b.waitForSelector(Q(0));
+    await a.click('.turn-in'); await a.click('[data-do=discard]'); await a.click('dialog button[value=yes]'); await b.waitForSelector('.exam-card');
+    same('called off in one tab, gone in both', [await saved(b, 'running'), (await saved(b, 'history')).length, await b.$$eval('.exam-timer', (e) => e.length)], [null, 1, 0]);
+  });
+
+  section('sample exam and calling an exam off', async (open) => {
+    const page = await open(), sample = parseExam(fs.readFileSync(path.join(ROOT, 'exams/mau.txt'), 'utf8')).exam;
+    await page.click('.exam-card:has-text("Đề mẫu") .btn'); await page.waitForSelector('.timed'); await start(page);
+    for (const [i, q] of sample.questions.entries()) { for (const k of q.answer) await pick(page, i, k); await page.click(`${Q(i)} [data-do=send]`); }
+    await submit(page); same('sample: full marks, points per question', (await page.textContent('.score')).startsWith('5/5'), true);
+    await page.goto(`${base}#/de/${EXAM}`); await start(page); await send(page, 0, wrong(0)); await page.click('.turn-in'); await page.waitForSelector('[data-do=discard]');
+    await page.click('[data-do=discard]'); await page.click('dialog button[value=no]'); check('can change your mind', !!(await saved(page, 'running')));
+    await page.click('[data-do=discard]'); await page.click('dialog button[value=yes]'); await page.waitForSelector('.exam-card');
+    same('nothing graded, nothing shown', [await saved(page, 'running'), (await saved(page, 'history')).length, (await page.textContent('.exam-card >> nth=0')).includes('Chưa thi')], [null, 1, true]);
   });
 
   section('browser that cannot store anything', async (open, context) => {

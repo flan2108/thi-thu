@@ -1,8 +1,8 @@
-# Đề mẫu
-Môn: Ví dụ về cách viết đề
+# Đề mẫu để thử trang
+Môn: Đề mẫu
 Thời gian: 5 phút
 Bài: 0
-Ghi chú: File này chỉ để xem cách viết. Sửa thành đề của bạn rồi nạp vào web.
+Ghi chú: Bốn câu dễ để làm quen với trang trước khi thi thật. File của đề này cũng là mẫu cách viết đề.
 
 ## Phần 1. Câu hỏi thường
 
