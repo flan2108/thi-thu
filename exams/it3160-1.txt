@@ -1,0 +1,505 @@
+# Đề thi thử lần 1
+Môn: Nhập môn Trí tuệ nhân tạo (IT3160)
+Thời gian: 60 phút
+Bài: 1
+Ghi chú: Câu 1 đến 36 là đề 20231, chép lại từ ảnh chụp màn hình, giữ nguyên thứ tự. Đề gốc chỉ có 36 câu, nên câu 37 đến 40 là câu mới viết từ slide để đủ 40 câu.
+Về đáp án: Đề 20231 không có đáp án chính thức. Đáp án ở đây do Claude giải và đối chiếu với slide. Câu 7 và câu 26 không có sẵn trong slide, phần giải thích là suy luận. Bảng những chỗ file “AI - cuối kì 20241” gõ sai so với đề gốc nằm ở trang cuối PDF đáp án trong dự án Ôn thi.
+Đọc lại chủ đề:
+- Giới thiệu: L1 (bản 36 trang) tr. 20–22, 29–33
+- Tác tử: L2 tr. 5, 17–30
+- Tìm kiếm cơ bản: L3 tr. 4, 28–57
+- Heuristic, cục bộ: L4 tr. 6, 12–21, 30–39
+- Đối kháng: L5 tr. 8–9, 18–20
+- CSP: L6 tr. 4–5, 10, 15, 26–39, 43
+- Biểu diễn tri thức: L8 tr. 16–23
+- Logic định đề: L9 tr. 17–21; L10 tr. 5–17
+- Logic vị từ: L11 tr. 4–13; L10 tr. 6
+- Học máy: L12 tr. 10, 22; L13 tr. 6, 13; L14 tr. 12–17
+
+## Phần 1. Đề 20231 (câu 1–36)
+
+Câu 1. Trong bài toán $TWO + TWO = FOUR$, mỗi chữ cái cần được thay thế bởi một chữ số, chữ cái khác nhau được thay bởi chữ số khác nhau, $TWO$ là một số có ba chữ số, $FOUR$ là một số có bốn chữ số. Phương pháp tìm kiếm lời giải thực hiện theo hai bước:
+**Bước 1:** Thay thế cho các chữ cái $F, O, R$, thỏa mãn các ràng buộc.
+**Bước 2:** Thay thế cho các chữ cái còn lại để tìm ra lời giải.
+Hãy cho biết có bao nhiêu phương án thay thế chữ cái ở Bước 1:
+A. 9
+B. 8
+C. 6
+D. 7
+Đáp án: B
+Chủ đề: CSP
+Loại: Vận dụng
+Giải thích: Tổng hai số có ba chữ số nhỏ hơn 2000 nên $F = 1$. Ở cột đơn vị, $O + O = R + 10·X_1$, tức $R$ là chữ số cuối của $2·O$. $O = 0$ bị loại vì $R$ cũng bằng 0, $O = 1$ bị loại vì trùng $F$. Còn $O$ từ 2 đến 9, ứng với $R$ = 4, 6, 8, 0, 2, 4, 6, 8, là 8 phương án. Mình hiểu Bước 1 chỉ xét ràng buộc giữa ba chữ $F, O, R$. Sang Bước 2 thì chỉ $O$ từ 4 đến 8 mới ra lời giải.
+Đọc lại: L6 tr. 10
+
+Câu 2. Hành vi của tác tử có thể được mô tả tốt nhất bằng
+A. Chuỗi các cảm nhận
+B. Bộ phận cảm biến và bộ phận hành động
+C. Hàm tác tử
+D. Môi trường mà tác tử đang thực hiện
+Đáp án: C
+Chủ đề: Tác tử
+Loại: Nhớ
+Giải thích: Slide viết: “Hàm tác tử: là hàm ánh xạ từ lịch sử nhận thức tới các hành động”, và phần tổng kết ghi “Hàm tác tử mô tả các hành động mà tác tử thực hiện trong các tình huống”. Cảm biến và bộ phận hành động chỉ là phương tiện để tác tử tương tác với môi trường.
+Đọc lại: L2 tr. 5 và 34
+
+Câu 3. Phát biểu nào không chính xác về Overfitting (quá khớp)?
+A. Vấn đề Overfitting ảnh hưởng đến khả năng khái quát hóa (generalization) của hệ thống
+B. Hàm $h$ được gọi là Overfitting nếu tồn tại hàm $g$ mà $g$ có thể tồi hơn $h$ đối với tập thử nghiệm, nhưng $g$ tốt hơn $h$ đối với tập huấn luyện
+C. Hàm $h$ được gọi là Overfitting nếu tồn tại hàm $g$ mà $g$ có thể tồi hơn $h$ đối với tập huấn luyện, nhưng $g$ tốt hơn $h$ đối với dữ liệu tương lai
+D. Nguyên nhân gây ra Overfitting do hàm $h$ quá phức tạp, hoặc, có nhiễu trong tập huấn luyện (do quá trình thu thập/xây dựng tập dữ liệu), hoặc, số lượng các ví dụ học quá nhỏ, không đại diện cho toàn bộ tập (phân bố) của các ví dụ của bài toán học
+Đáp án: B
+Chủ đề: Học máy
+Loại: Hiểu
+Giải thích: Slide định nghĩa: “$g$ có thể tồi hơn $h$ đối với tập huấn luyện, nhưng $g$ tốt hơn $h$ đối với dữ liệu tương lai”. Phương án B đảo ngược hai tập, nên là câu sai. C chép đúng định nghĩa, D chép đúng ba nguyên nhân.
+Đọc lại: L12 tr. 21–22
+
+Câu 4. Cho các diễn dịch $I_1$ với $I_1(p)=0, I_1(q)=1, I_1(r)=1, I_1(s)=0$, và $I_2$ với $I_2(p)=1, I_2(q)=1, I_2(r)=0, I_2(s)=0$.
+Cho biểu thức $F = ((p ∨ q) ∧ r) → (r ∧ s)$.
+Hãy cho biết phát biểu nào dưới đây là chính xác?
+A. Có $I_1 ⊭ F$ và $I_2 ⊭ F$
+B. Có $I_1 ⊨ F$ và $I_2 ⊨ F$
+C. Có $I_1 ⊨ F$ và $I_2 ⊭ F$
+D. Có $I_1 ⊭ F$ và $I_2 ⊨ F$
+Đáp án: D
+Chủ đề: Logic định đề
+Loại: Vận dụng
+Giải thích: Với $I_1$: vế trái $(0 ∨ 1) ∧ 1 = 1$, vế phải $1 ∧ 0 = 0$, mà $1 → 0$ là sai. Với $I_2$: vế trái $(1 ∨ 1) ∧ 0 = 0$, phép suy ra có vế trái sai thì luôn đúng.
+Đọc lại: L9 tr. 17 và 20
+
+Câu 5. Cho một bài toán được biểu diễn bởi không gian trạng thái hữu hạn. Hãy đưa ra câu trả lời đầy đủ nhất về tính hoàn chỉnh của phương pháp tìm kiếm lời giải
+A. Tìm kiếm rộng (BFS) và Tìm kiếm sâu dần (IDS) thỏa mãn tính hoàn chỉnh
+B. Tìm kiếm rộng (BFS) thỏa mãn tính hoàn chỉnh
+C. Tìm kiếm rộng (BFS) và Tìm kiếm sâu (DFS) thỏa mãn tính hoàn chỉnh
+D. Tìm kiếm rộng (BFS), Tìm kiếm sâu (DFS) và Tìm kiếm sâu dần (IDS) thỏa mãn tính hoàn chỉnh
+Đáp án: D
+Chủ đề: Tìm kiếm cơ bản
+Loại: Nhớ
+Giải thích: Mấu chốt là chữ “hữu hạn”. BFS và IDS hoàn chỉnh. Về DFS, slide ghi: “Đạt tính hoàn chỉnh đối với không gian trạng thái hữu hạn”. Vậy cả ba đều đúng, và câu đầy đủ nhất là D. So với câu 35: ở đó đề không cho điều kiện hữu hạn nên DFS không được tính.
+Đọc lại: L3 tr. 36, 48, 56
+
+Câu 6. Cho dãy ký tự ban đầu $ABAB$, có thể chuyển đổi dãy bằng cách thay thế: $AB$ bằng $CE$; $BA$ bằng $C$; $EE$ bằng $E$; $Cx$ bằng $x$ (với $x$ là một dãy ký tự khác rỗng). Cần chuyển đổi về dãy ký tự đích là $E$. Ước lượng chi phí từ dãy hiện tại đến đích được tính bằng độ dài của dãy hiện tại trừ 1. Hãy cho biết lời giải nào sẽ thu được khi áp dụng thuật toán tìm kiếm Greedy best-first với hàm đánh giá $f(n)$ là Chi phí từ nút hiện tại đến đích.
+A. $ABAB → ABCE → ABE → CEE → EE → E$
+B. $ABAB → ACB → AB → CE → E$
+C. $ABAB → ABCE → CECE → CEE → EE → E$
+D. $ABAB → CEAB → EAB → ECE → EE → E$
+Đáp án: B
+Chủ đề: Heuristic, cục bộ
+Loại: Vận dụng
+Giải thích: Greedy best-first luôn chọn nút có $h(n)$ nhỏ nhất. Từ $ABAB$ sinh ra $CEAB$ ($h = 3$), $ACB$ ($h = 2$), $ABCE$ ($h = 3$), nên chọn $ACB$. Tiếp theo $AB$ ($h = 1$), $CE$ ($h = 1$), rồi $E$ ($h = 0$).
+Đọc lại: L4 tr. 6
+
+Câu 7. Đại dịch Covid 19 là một đại dịch bệnh truyền nhiễm với tác nhân là virus SARS-CoV-2 và các biến thể của nó, khởi nguồn vào tháng 12 năm 2019. Tại sao vai trò của Trí tuệ nhân tạo mờ nhạt trong việc giúp con người phát hiện và chống chọi với đại dịch này?
+A. Bác sĩ Lý Văn Lượng, người phát hiện và cảnh báo Covid 19, không phải là người làm về Trí tuệ nhân tạo
+B. Các phương pháp của Trí tuệ nhân tạo cần đến kinh nghiệm, tri thức của con người, hoặc các mẫu dữ liệu tin cậy … để phân tích, xử lý, là những thứ chưa có trong thời điểm đầu đại dịch
+C. Trí tuệ nhân tạo có thể làm mọi thứ, trừ trường hợp này
+D. Trí tuệ nhân tạo chưa đủ khả năng xử lý vấn đề có quy mô toàn cầu như vậy
+Đáp án: B
+Chủ đề: Giới thiệu
+Loại: Hiểu
+Giải thích: Slide không nói về Covid. Mình suy ra từ phần học máy: máy học “từ các quan sát trong quá khứ (tập học)”, và tập học quá nhỏ hoặc nhiễu thì kết quả kém. Đầu dịch chưa có dữ liệu và kinh nghiệm để học.
+Đọc lại: L12 tr. 9 và 22 (suy luận của mình)
+
+Câu 8. Hãy cho biết, biểu thức nào tương đương với $∀x: (∃y: like(x,y))$?
+A. $∃y: (∀x: like(x,y))$
+B. $∀y: (∃x: like(x,y))$
+C. $¬(∀x: (∃y: ¬like(x,y)))$
+D. $¬(∃x: (∀y: ¬like(x,y)))$
+Đáp án: D
+Chủ đề: Logic vị từ
+Loại: Hiểu
+Giải thích: Mỗi lượng từ viết được bằng lượng từ kia: $∃y: like$ là $¬∀y: ¬like$, và $∀x: ¬(…)$ là $¬∃x: (…)$. Ghép lại ra D. A đổi thứ tự hai lượng từ, mà slide nói $(∃x ∀y)$ không tương đương với $(∀y ∃x)$. B đổi vai trò của $x$ và $y$. C có nghĩa là “có một $x$ thích tất cả”.
+Đọc lại: L11 tr. 12
+
+Câu 9. Hãy chọn phương án đúng nhất về các cấu trúc được bổ sung thêm cho cú pháp của logic vị từ so với logic mệnh đề
+A. Vị từ, biến, hàm, hằng, diễn dịch
+B. Vị từ, biến, hằng, hàm, lượng từ
+C. Vị từ, biến, lượng từ, hằng, phép gán trị
+D. Tập thành tố, vị từ, lượng từ, biến, hằng
+Đáp án: B
+Chủ đề: Logic vị từ
+Loại: Nhớ
+Giải thích: Slide liệt kê 4 kiểu ký hiệu: hằng, biến, ký hiệu hàm, vị từ, cộng thêm lượng từ. Diễn dịch và phép gán trị thuộc về ngữ nghĩa, không phải cú pháp.
+Đọc lại: L11 tr. 4–5 và 8
+
+Câu 10. Hãy chọn phương án đúng biểu diễn câu “Nam có ít nhất hai chị gái” bằng logic vị từ
+A. $∃x,y: chigai(x,Nam) ∧ chigai(y,Nam) → (x≠y)$
+B. $∀x,y: chigai(x,Nam) ∧ chigai(y,Nam) ∧ (x≠y)$
+C. $∃x,y: chigai(x,Nam) ∧ chigai(y,Nam) ∧ (x≠y)$
+D. $∀x,y: chigai(x,Nam) ∧ chigai(y,Nam) → (x≠y)$
+Đáp án: C
+Chủ đề: Logic vị từ
+Loại: Vận dụng
+Giải thích: “Có ít nhất” thì dùng $∃$, và $∃$ đi với $∧$ như ví dụ ở slide. Thêm $x≠y$ để chắc là hai người khác nhau. A dùng $→$ nên vẫn đúng khi chọn một $x$ không phải chị gái của Nam. B nói mọi cặp đều là chị gái của Nam.
+Đọc lại: L11 tr. 11
+
+Câu 11. Phương pháp tìm kiếm A* thỏa mãn tính hoàn chỉnh trong trường hợp:
+A. Luôn thỏa mãn tính hoàn chỉnh
+B. Khi không gian trạng thái là hữu hạn
+C. Khi không gian trạng thái là hữu hạn và có giải pháp để tránh việc xét (lặp) lại các trạng thái
+D. Khi có giải pháp để tránh việc xét (lặp) lại các trạng thái
+Đáp án: C
+Chủ đề: Heuristic, cục bộ
+Loại: Nhớ
+Giải thích: Slide ghi đúng câu này: “Không gian trạng thái là hữu hạn và có giải pháp để tránh việc xét (lặp) lại các trạng thái: A* là hoàn chỉnh”. Thiếu một trong hai điều kiện thì slide kết luận là không hoàn chỉnh.
+Đọc lại: L4 tr. 20
+
+Câu 12. Khái niệm “Trí tuệ nhân tạo” được chính thức thừa nhận tại một hội nghị diễn ra vào năm nào?
+A. 1943
+B. 1956
+C. 1965
+D. 1950
+Đáp án: B
+Chủ đề: Giới thiệu
+Loại: Nhớ
+Giải thích: Năm 1956, hội thảo ở Dartmouth (Mỹ), “khái niệm TTNT được thừa nhận”. Các năm còn lại: 1943 là mô hình nơ-ron của McCulloch và Pitts, 1950 là bài báo của Turing, 1965 là giải thuật suy diễn của Robinson.
+Đọc lại: L1 (bản 36 trang) tr. 32–33
+
+Câu 13. Cho $F$ là một biểu thức logic vị từ, với trường hợp nào thì ta có nghĩa (đúng hoặc sai) của $F$?
+A. Mọi biến có trong $F$ đều được gán giá trị hằng
+B. Biểu thức $F$ đã được biến đổi về một dạng chuẩn nào đó
+C. Mọi biến có trong $F$ đều được gán giá trị hằng và có diễn dịch xác định cho các thành tố
+D. Biểu thức $F$ không chứa lượng từ
+Đáp án: C
+Chủ đề: Logic vị từ
+Loại: Hiểu
+Giải thích: Phép diễn giải là cặp $⟨D, I⟩$: có miền giá trị $D$, và $I$ gán giá trị cho mỗi hằng, ký hiệu hàm, ký hiệu vị từ. Gán hằng cho biến mà chưa biết vị từ nghĩa là gì thì vẫn chưa nói được đúng hay sai, nên A thiếu.
+Đọc lại: L11 tr. 8–9
+
+Câu 14. Những lĩnh vực khoa học nào đóng vai trò là nền tảng của trí tuệ nhân tạo? *(chọn phương án trả lời phù hợp nhất)*
+A. Toán học (biểu diễn hình thức, lý thuyết tính toán, tối ưu), Vật lý (vật chất, tính toán chuyển động), Kinh tế (hàm tiện ích, lý thuyết ra quyết định)
+B. Logic (chân lý, suy luận), Toán học (biểu diễn hình thức, lý thuyết tính toán, tối ưu), Kinh tế (hàm tiện ích, lý thuyết ra quyết định)
+C. Toán học (biểu diễn hình thức, lý thuyết tính toán, tối ưu), Vật lý (vật chất, tính toán chuyển động), Chính trị (quản trị, phân tích hoạt động của xã hội và con người)
+D. Logic (chân lý, suy luận), Toán học (biểu diễn hình thức, lý thuyết tính toán, tối ưu), Vật lý (vật chất, tính toán chuyển động)
+Đáp án: B
+Chủ đề: Giới thiệu
+Loại: Nhớ
+Giải thích: Danh sách nền tảng trong slide có triết học (logic, suy diễn), toán học, kinh tế học, khoa học thần kinh, tâm lý học, công nghệ máy tính, lý thuyết điều khiển, ngôn ngữ học. Không có vật lý và chính trị. Bài trắc nghiệm tuần 2, câu 7 của bạn cũng chấm như vậy.
+Đọc lại: L1 (bản 36 trang) tr. 29–31
+
+Câu 15. Cho tam giác $ABC$, ký hiệu $A, B, C$ là các góc tương ứng tại các đỉnh của tam giác, ký hiệu $a$ là cạnh $BC$, $b$ là cạnh $AC$, và $c$ là cạnh $AB$. (Ký hiệu $x ∧ y ∧ z → t$ là khi biết $x$, biết $y$, biết $z$ thì có thể tính được $t$. Tương tự, ký hiệu $x ∧ y → t$ là khi biết $x$, biết $y$ thì có thể tính được $t$.)
+Cho cơ sở tri thức về tam giác $ABC$ như sau:
+$Σ = {a∧b∧C → c,  B∧C → A,  b∧c∧A → a,  C∧A → B,  c∧a∧B → b,  a∧b∧c → C,  A∧B → C,  a∧b∧c → B}$.
+Hãy cho biết với các bài toán có tập giả thiết (GT) và kết luận (KL) như ở dưới đây, thì bài toán nào giải được khi áp dụng cơ sở tri thức $Σ$.
+A. $GT = {a, A, B, C}, KL = {b}$
+B. $GT = {a, B, b}, KL = {c}$
+C. $GT = {a, B, C}, KL = {b}$
+D. $GT = {a, A, B, b}, KL = {c}$
+Đáp án: D
+Chủ đề: Logic định đề
+Loại: Vận dụng
+Giải thích: Suy diễn tiến từ ${a, A, B, b}$: luật $A∧B → C$ cho $C$, rồi $a∧b∧C → c$ cho $c$. Ở A và C, muốn có $b$ phải biết $c$, mà muốn có $c$ lại phải biết $b$, nên tắc. Ở B, không luật nào có đủ giả thiết.
+Đọc lại: L10 tr. 17
+
+Câu 16. Một công ty viễn thông muốn nhóm các khách hàng vào trong các nhóm phân biệt để đưa ra các dịch vụ phù hợp cho mỗi nhóm. Bài toán được xếp vào loại gì?
+A. Chuyển đổi dữ liệu (Data transformation)
+B. Biểu diễn tri thức (Knowledge representation)
+C. Học có giám sát (Supervised learning)
+D. Học không giám sát (Unsupervised learning)
+Đáp án: D
+Chủ đề: Học máy
+Loại: Hiểu
+Giải thích: Khách hàng chưa có nhãn nhóm cho trước, đây là phân cụm (clustering). Slide xếp phân cụm vào học không giám sát.
+Đọc lại: L12 tr. 10 và 12
+
+Câu 17. Giải quyết vấn đề bằng tìm kiếm trên không gian trạng thái của bài toán là:
+A. Tìm chuỗi các trạng thái mà không quay lại trạng thái đã xét
+B. Tìm chuỗi các trạng thái cho phép đạt đến hành động mong muốn
+C. Tìm chuỗi các hành động cho phép đạt đến trạng thái mong muốn
+D. Tìm chuỗi các hành động mà không thực hiện lại hành động đã áp dụng
+Đáp án: C
+Chủ đề: Tìm kiếm cơ bản
+Loại: Nhớ
+Giải thích: Slide ghi: “Tìm chuỗi các hành động cho phép đạt đến (các) trạng thái mong muốn”. B đảo chỗ hành động và trạng thái.
+Đọc lại: L3 tr. 4
+
+Câu 18. Viết câu sau dưới dạng logic vị từ: “For every a, if a is a poet, then a is a writer”
+A. $(∃x: Poet(x) → Writer(x)) ∧ (∀x: Poet(x) → Writer(x))$
+B. $∀x: Poet(x) → Writer(x)$
+C. $(∃x: Poet(x) → Writer(x)) ∨ (∀x: Poet(x) → Writer(x))$
+D. $∃x: Poet(x) → Writer(x)$
+Đáp án: B
+Chủ đề: Logic vị từ
+Loại: Vận dụng
+Giải thích: “For every … if … then …” là $∀$ đi với $→$, giống ví dụ ở slide về mọi sinh viên trong lớp K4 đều chăm chỉ.
+Đọc lại: L11 tr. 10
+
+Câu 19. Cho dãy ký tự ban đầu $ACABEB$, có thể chuyển đổi dãy bằng cách thay thế: $AB$ bằng $BA$; $BB$ bằng $C$; $CA$ bằng $E$; $Ex$ bằng $x$ (với $x$ là một dãy ký tự). Cần chuyển đổi về dãy ký tự đích là $E$. Hãy cho biết ở lần thay thế đầu tiên, hành động thay thế nào sẽ không đem lại kết quả (các lần thay thế tiếp theo của đường đi này không thể đưa về được dãy đích):
+A. Thay thế $CA$ bằng $E$
+B. Thay thế $AB$ bằng $BA$
+C. Thay thế $Ex$ bằng $x$ (với $x$ là một dãy ký tự)
+D. Thay thế $BB$ bằng $C$
+Đáp án: B
+Chủ đề: Tìm kiếm cơ bản
+Loại: Vận dụng
+Giải thích: Đổi $AB$ thành $BA$ được $ACBAEB$. Từ đó chỉ còn một đường: $ACBAB → ACBBA → ACCA → ACE$ rồi hết luật áp dụng, không về được $E$. Hai cách đổi $CA → E$ và $Ex → x$ đều còn 6 bước nữa là tới đích. Dãy ban đầu chưa có $BB$ nên D chưa áp dụng được. Mình đã duyệt hết bằng chương trình.
+Đọc lại: L3 tr. 4 và 21 (cách duyệt không gian trạng thái)
+
+Câu 20. Robot lau nhà chứng tỏ điều gì?
+A. Máy móc có thể hành động (thông minh) như con người
+B. Máy móc có thể suy nghĩ (thông minh) như con người
+C. Máy móc có thể hành động một cách hợp lý
+D. Máy móc có thể suy nghĩ một cách hợp lý
+Đáp án: C
+Chủ đề: Giới thiệu
+Loại: Hiểu
+Giải thích: Robot làm đúng việc cần làm theo những gì nó cảm nhận được, tức là hành động hợp lý. Slide lấy máy hút bụi làm ví dụ cho tác tử, và nói hành động hợp lý “không nhất thiết liên quan đến sự suy nghĩ”.
+Đọc lại: L1 (bản 36 trang) tr. 21–22, 26; L2 tr. 6–9
+
+Câu 21. Phương pháp cắt tỉa $α–β$ trong bài toán trò chơi đối kháng là:
+A. $MAX$ bỏ qua những giá trị lớn hơn $α$, $MIN$ bỏ qua những giá trị nhỏ hơn $β$
+B. $MAX$ bỏ qua những giá trị nhỏ hơn $α$, $MIN$ bỏ qua những giá trị lớn hơn $β$
+C. Phương pháp xác định bằng việc xét giá trị $MINIMAX$ đối với mỗi nút trong cây biểu diễn trò chơi
+D. Chiến lược của $MAX$ bị ảnh hưởng (phụ thuộc) vào các nước đi của $MIN$ và ngược lại
+Đáp án: B
+Chủ đề: Đối kháng
+Loại: Hiểu
+Giải thích: Slide ghi: “Nếu $v$ là giá trị tồi hơn $α$, MAX sẽ bỏ qua nước đi ứng với $v$”, còn $β$ định nghĩa tương tự với MIN. Với MAX, tồi hơn là nhỏ hơn. Với MIN thì ngược lại. C và D đúng với minimax nói chung, không nói về cắt tỉa.
+Đọc lại: L5 tr. 18 (C, D ở tr. 8)
+
+Câu 22. Cho các biểu thức $F = (p → q) ∧ (q → p)$, $G = (¬p ∧ ¬q) ∨ (p ∧ q)$. Hãy cho biết phát biểu nào dưới đây là chính xác?
+A. $F$ ở dạng chuẩn HỘI (CNF)
+B. $F$ ở dạng chuẩn TUYỂN (DNF)
+C. $F$ và $G$ tương đương
+D. $G$ ở dạng chuẩn HỘI (CNF)
+Đáp án: C
+Chủ đề: Logic định đề
+Loại: Hiểu
+Giải thích: Cả hai cùng đúng khi $p$ và $q$ giống nhau, nên tương đương. $F$ còn phép $→$ nên chưa ở dạng chuẩn nào. $G$ là liên kết HOẶC của các cụm VÀ, tức là DNF.
+Đọc lại: L9 tr. 17, 21; L10 tr. 5–6
+
+Câu 23. Phát biểu nào dưới đây không đúng về bài toán thỏa mãn ràng buộc (CSP)?
+A. Bài toán lập thời khóa biểu là một ví dụ về bài toán thỏa mãn ràng buộc
+B. Phương pháp tìm kiếm quay lui giống như tìm kiếm theo chiều rộng (BFS) với mỗi nút tương ứng với một phép gán giá trị cho một biến
+C. Phương pháp tìm kiếm quay lui khác với phương pháp kiểm thử là mỗi lần gán, chỉ làm việc (gán giá trị) cho một biến
+D. Một lời giải (solution) của bài toán thỏa mãn ràng buộc là một phép gán đầy đủ các giá trị của các biến sao cho thỏa mãn tất cả các ràng buộc
+Đáp án: B
+Chủ đề: CSP
+Loại: Hiểu
+Giải thích: Slide tổng kết: “Phương pháp quay lui (Backtracking) = Tìm kiếm theo chiều sâu (Depth-first search)”, không phải chiều rộng. A ở tr. 11, C ở tr. 15, D ở tr. 4.
+Đọc lại: L6 tr. 43, 15, 11, 4
+
+Câu 24. Các tiêu chí đánh giá một phương pháp tìm kiếm gồm có:
+A. Tính hoàn chỉnh, độ phức tạp về thời gian, độ phức tạp về bộ nhớ, tính dừng
+B. Tính hoàn chỉnh, tính tối ưu, tính dừng, độ phức tạp về thời gian
+C. Tính hoàn chỉnh, độ phức tạp về thời gian, độ phức tạp về bộ nhớ, tính tối ưu
+D. Tính hoàn chỉnh, tính tối ưu, tính dừng, độ phức tạp về bộ nhớ
+Đáp án: C
+Chủ đề: Tìm kiếm cơ bản
+Loại: Nhớ
+Giải thích: Bốn tiêu chí trong slide: tính hoàn chỉnh, độ phức tạp về thời gian, độ phức tạp về bộ nhớ, tính tối ưu. Không có “tính dừng”.
+Đọc lại: L3 tr. 28
+
+Câu 25. Cho các biểu thức:
+$F1 = (¬p ∨ q) ∧ (¬q ∨ p),  F2 = (¬p ∧ ¬q) ∨ (p ∧ q),  F3 = (p ∨ q) → (p ∧ q),  G = p ↔ q$.
+Hãy cho biết phát biểu nào dưới đây là chính xác?
+A. $G$ tương đương với $F2$ và $F3$, không tương đương với $F1$
+B. $G$ tương đương với $F1$ và $F2$, không tương đương với $F3$
+C. $G$ tương đương với cả $F1$, $F2$ và $F3$
+D. $G$ tương đương với $F1$ và $F3$, không tương đương với $F2$
+Đáp án: C
+Chủ đề: Logic định đề
+Loại: Vận dụng
+Giải thích: Lập bảng chân lý 4 dòng: cả $F1$, $F2$, $F3$, $G$ đều đúng khi $p = q$ và sai khi $p ≠ q$. Với $F3$: chỉ một trong hai biến đúng thì vế trái đúng mà vế phải sai.
+Đọc lại: L9 tr. 20–21
+
+Câu 26. Hãy chọn phương án phù hợp nhất về đặc điểm môi trường của tác tử quét mã QR
+A. Quan sát đầy đủ, xác định, phân đoạn, động, rời rạc, tác tử đơn
+B. Quan sát đầy đủ, không xác định, phân đoạn, tĩnh, rời rạc, đa tác tử
+C. Quan sát đầy đủ, xác định, phân đoạn, tĩnh, rời rạc, tác tử đơn
+D. Quan sát được một phần, xác định, liên tiếp, tĩnh, rời rạc, tác tử đơn
+Đáp án: C
+Chủ đề: Tác tử
+Loại: Hiểu
+Giải thích: Slide chỉ có định nghĩa từng tiêu chí, phần áp vào mã QR là mình suy ra: camera thấy cả mã (đầy đủ), cùng một mã luôn cho cùng kết quả (xác định), lần quét này không phụ thuộc lần trước (phân đoạn), mã không đổi trong lúc xử lý (tĩnh), chỉ có một tác tử.
+Đọc lại: L2 tr. 17–19
+
+Câu 27. Cho diễn dịch $I$ với $I(p)=0, I(q)=1, I(r)=1, I(s)=0$.
+Cho các biểu thức $F = ((p ∨ q) ∧ r) → (r ∧ s)$, $G = ((p ∧ r) → s) ∧ ((q ∧ r) → s)$.
+Hãy cho biết phát biểu nào dưới đây không đúng?
+A. $F ≡ G$
+B. $F ⊨ G$
+C. Cả hai biểu thức $F$ và $G$ đều không đúng với diễn dịch $I$
+D. Cả hai biểu thức $F$ và $G$ đều đúng với diễn dịch $I$
+Đáp án: D
+Chủ đề: Logic định đề
+Loại: Vận dụng
+Giải thích: Thay $I$ vào: $F$ là $1 → 0$, sai. $G$ có $(q ∧ r) → s$ là $1 → 0$, cũng sai. Vậy C đúng và D sai. A và B đúng vì khi vế trái của $F$ đúng thì $r$ đã đúng, nên $r ∧ s$ chỉ còn là $s$, tách ra được $G$. Kiểm cả 16 dòng chân lý cũng khớp.
+Đọc lại: L9 tr. 17 và 21
+
+Câu 28. Cho tập biểu thức $Σ = {(b ∨ d) ∧ c,  b → (a ∨ d),  (c ∧ d) → f,  (c ∧ f) → (h ∧ k)}$.
+Hãy lựa chọn tập $GT$ trong số các phương án dưới đây, để khi áp dụng phương pháp Hợp giải cùng với $Σ$, thì chứng minh được $k$.
+A. $GT = {b}$
+B. $GT = {a}$
+C. $GT = {c}$
+D. $GT = {d}$
+Đáp án: D
+Chủ đề: Logic định đề
+Loại: Vận dụng
+Giải thích: Muốn có $k$ cần $c$ và $f$. $c$ có sẵn, còn $f$ cần $c ∧ d$. Có $d$ thì xong: $¬c∨¬d∨f$ với $c$, $d$ cho $f$; $¬c∨¬f∨k$ với $c$, $f$ cho $k$. Cho $b$ thì chỉ được $a ∨ d$, chưa chắc có $d$.
+Đọc lại: L10 tr. 10–13
+
+Câu 29. Cho các vị từ: (1) “Student(x)” nghĩa là “x là sinh viên”; (2) “Quiz(x)” nghĩa là “x là câu đố”; (3) “Got100(x, y)” nghĩa là “x nhận được 100 từ câu đố y”.
+Hãy chọn phương án có giải nghĩa không đúng!
+A. $∀q∃s: Quiz(q) ⇒ [Student(s) ∨ Got100(s,q)]$ nghĩa là “Với mọi câu đố, có một sinh viên nhận được 100 từ câu đố đó”
+B. $∀q∃s: Quiz(q) ⇒ [Student(s) ∧ Got100(s,q)]$ nghĩa là “Với mọi câu đố, có một sinh viên nhận được 100 từ câu đố đó”
+C. $∃s∃q: Student(s) ∧ Quiz(q) ∧ Got100(s,q)$ nghĩa là “Một số sinh viên nhận được 100 trên một số câu đố”
+D. $∀s∀q: [Student(s) ∧ Quiz(q)] ⇒ Got100(s,q)$ nghĩa là “Mọi sinh viên nhận được 100 trên mọi câu đố”
+Đáp án: A
+Chủ đề: Logic vị từ
+Loại: Vận dụng
+Giải thích: A và B giải nghĩa giống nhau, chỉ khác $∨$ và $∧$, nên một trong hai phải sai. Với $∨$, chỉ cần có một sinh viên là vế phải đúng, dù không ai được 100. Muốn nói “sinh viên đó được 100” phải dùng $∧$.
+Đọc lại: L11 tr. 10–11
+
+Câu 30. Cho tập các phần tử trên không gian hai chiều, đã được gán nhãn thuộc vào lớp C1 hoặc lớp C2.
+$C1 = {(1,1), (2,6), (3,4), (4,2), (4,8), (5,5), (7,1), (7,4)}$
+$C2 = {(5,4), (6,3), (6,4), (6,5), (6,6), (6,7), (7,3), (8,8)}$
+Thực hiện phân lớp bằng phương pháp k láng giềng gần (k-NN) với hàm khoảng cách Euclid, hãy cho biết phần tử (4,4) thuộc lần lượt vào lớp nào, khi xét 3 láng giềng gần, 9 láng giềng gần, 15 láng giềng gần.
+A. C1, C2, C1
+B. C1, C1, C2
+C. C2, C2, C1
+D. C1, C2, C2
+Đáp án: A
+Chủ đề: Học máy
+Loại: Vận dụng
+Giải thích: So sánh bình phương khoảng cách là đủ, khỏi khai căn. Xếp từ gần đến xa:
+1: (3,4) C1, (5,4) C2 · 2: (5,5) C1 · 4: (4,2) C1, (6,4) C2 · 5: (6,3) C2, (6,5) C2 · 8: (2,6) C1, (6,6) C2 · 9: (7,4) C1 · 10: (7,3) C2 · 13: (6,7) C2 · 16: (4,8) C1 · 18: (1,1) C1, (7,1) C1 · 32: (8,8) C2.
+$k = 3$: 2 C1, 1 C2, ra C1. $k = 9$: 4 C1, 5 C2, ra C2. $k = 15$: 8 C1, 7 C2, ra C1.
+Đọc lại: L13 tr. 6 và 13
+
+Câu 31. Cho tập biểu thức $Σ = {(a ∨ b) ∧ c,  b → (a ∧ d),  (a ∧ c) → f,  (c ∧ f) → (h ∧ k)}$.
+Hãy cho biết trong các tập biểu thức dưới đây, tập biểu thức nào tương đương với $Σ$?
+A. ${a, b, c, b→a, b→d, a∧c→f, c∧f→h, c∧f→k}$
+B. ${a∨b, c, ¬b∨a∨d, ¬a∨¬c∨f, ¬c∨¬f∨h, ¬c∨¬f∨k}$
+C. ${c, a∨b, ¬b∨a, ¬b∨d, ¬a∨¬c∨f, ¬c∨¬f∨h, ¬c∨¬f∨k}$
+D. ${a, b, c, ¬b∨a, ¬b∨d, ¬a∨¬c∨f, ¬c∨¬f∨h, ¬c∨¬f∨k}$
+Đáp án: C
+Chủ đề: Logic định đề
+Loại: Vận dụng
+Giải thích: Tách từng biểu thức: $(a∨b)∧c$ thành $a∨b$ và $c$; $b→(a∧d)$ thành $¬b∨a$ và $¬b∨d$; $(c∧f)→(h∧k)$ thành hai mệnh đề. A và D thay $a∨b$ bằng cả $a$ lẫn $b$, mạnh hơn $Σ$. B có $¬b∨a∨d$, là của $b→(a∨d)$, yếu hơn $Σ$.
+Đọc lại: L10 tr. 5–6
+
+Câu 32. Cho không gian trạng thái của bài toán có các tham số:
+$b$ là hệ số phân nhánh tối đa của cây tìm kiếm,
+$d$ là độ sâu của lời giải có chi phí thấp nhất (giả sử chi phí của mỗi lần chuyển trạng thái là 1),
+$m$ là độ sâu tối đa của không gian trạng thái (độ sâu của cây).
+Độ phức tạp về bộ nhớ của các phương pháp tìm kiếm Tìm kiếm rộng (BFS), Tìm kiếm sâu (DFS) và Tìm kiếm sâu dần (IDS) theo thứ tự tương ứng là:
+A. $O(bm), O(b^{d+1}), O(bd)$
+B. $O(b^{d+1}), O(bd), O(bm)$
+C. $O(bd), O(b^{d+1}), O(bm)$
+D. $O(b^{d+1}), O(bm), O(bd)$
+Đáp án: D
+Chủ đề: Tìm kiếm cơ bản
+Loại: Nhớ
+Giải thích: BFS lưu tất cả các nút: $O(b^{d+1})$. DFS đi tới độ sâu tối đa $m$: $O(bm)$. IDS là DFS nhưng dừng ở độ sâu $d$: $O(bd)$. Để ý đề hỏi bộ nhớ, đừng nhầm với thời gian.
+Đọc lại: L3 tr. 36, 48, 56, 57
+
+Câu 33. Hãy chọn phương án phù hợp nhất về Tác tử phản xạ đơn giản?
+A. Tác tử chọn hành động đem lại lợi ích lớn hơn
+B. Tác tử hành động theo một quy tắc có điều kiện phù hợp với trạng thái hiện thời của môi trường
+C. Tác tử lưu giữ một tập các mục tiêu và chọn hành động cho phép đạt đến mục tiêu
+D. Tác tử sử dụng một mô hình nội bộ để giám sát trạng thái hiện tại của môi trường
+Đáp án: B
+Chủ đề: Tác tử
+Loại: Nhớ
+Giải thích: Slide ghi: “Hành động theo một quy tắc (luật) có điều kiện phù hợp với trạng thái hiện thời (của môi trường)”. Ba phương án kia tả ba kiểu khác: A dựa trên lợi ích (tr. 28), C dựa trên mục tiêu (tr. 26), D dựa trên mô hình (tr. 24).
+Đọc lại: L2 tr. 22
+
+Câu 34. Cho dãy ký tự ban đầu $ACABEB$, có thể chuyển đổi dãy bằng cách thay thế: $AB$ bằng $BA$; $BB$ bằng $C$; $CA$ bằng $E$; $Ex$ bằng $x$ (với $x$ là một dãy ký tự). Cần chuyển đổi về dãy ký tự đích là $E$. Hãy cho biết số lần chuyển đổi dãy (độ sâu) của lời giải tốt nhất:
+A. 10
+B. 9
+C. 7
+D. 8
+Đáp án: C
+Chủ đề: Tìm kiếm cơ bản
+Loại: Vận dụng
+Giải thích: Một lời giải 7 bước: $ACABEB → AEBEB → ABEB → BAEB → BAB → BBA → CA → E$. Mình chạy BFS bằng chương trình thì không có lời giải nào ngắn hơn. Làm tay thì nghĩ ngược từ đích: $E$ đến từ $CA$, $CA$ đến từ $BBA$, nên cần gom được hai chữ $B$ đứng trước $A$.
+Đọc lại: L3 tr. 30 và 36 (BFS tìm lời giải nông nhất)
+
+Câu 35. Giải thuật tìm kiếm nào sau đây là hoàn chỉnh?
+A. Các giải thuật tìm kiếm cục bộ
+B. Tìm kiếm sâu dần (Iterative deepening search)
+C. Tìm kiếm giới hạn độ sâu (Depth-limited search)
+D. Tìm kiếm theo chiều sâu (Depth-first search)
+Đáp án: B
+Chủ đề: Tìm kiếm cơ bản
+Loại: Nhớ
+Giải thích: Bảng so sánh của slide: hàng “Complete?” ghi Yes cho IDS, No cho DFS và DLS. DLS hỏng khi mọi đích nằm sâu hơn giới hạn $l$. Tìm kiếm cục bộ chỉ giữ một trạng thái và có thể kẹt ở điểm tối ưu cục bộ.
+Đọc lại: L3 tr. 49, 57; L4 tr. 30 và 37
+
+Câu 36. Cho biểu thức $∀x: (¬P(x) ∧ Q(x,y)) → R(x)$, khi chuyển về dạng chuẩn HỘI (CNF) sẽ được kết quả nào?
+A. $¬P(x) ∨ ¬Q(x,y) ∨ R(x)$
+B. $¬P(x) ∧ (¬Q(x,y) ∨ R(x))$
+C. $P(x) ∧ (¬Q(x,y) ∨ R(x))$
+D. $P(x) ∨ ¬Q(x,y) ∨ R(x)$
+Đáp án: D
+Chủ đề: Logic vị từ
+Loại: Vận dụng
+Giải thích: Bỏ $→$: $¬(¬P(x) ∧ Q(x,y)) ∨ R(x)$. Dùng De Morgan: $P(x) ∨ ¬Q(x,y) ∨ R(x)$. Bài trắc nghiệm tuần 11, câu 4 của bạn cũng là câu này.
+Đọc lại: L10 tr. 6
+
+## Phần 2. Câu mới viết từ slide (câu 37–40)
+
+Câu 37. Một hệ thống suy diễn dựa trên luật có bộ nhớ làm việc gồm các sự kiện {A, B, C} và bộ nhớ các luật:
+R1: IF A THEN D
+R2: IF A AND B THEN E
+R3: IF A AND B AND F THEN G
+R4: IF A AND B AND C THEN H
+Hệ thống giải quyết xung đột bằng chiến lược “áp dụng luật cụ thể nhất”. Luật nào được áp dụng?
+A. R1
+B. R2
+C. R3
+D. R4
+Đáp án: D
+Chủ đề: Biểu diễn tri thức
+Loại: Vận dụng
+Giải thích: Trước hết xem luật nào dùng được: R1, R2, R4 đủ sự kiện, R3 thiếu F. Có nhiều hơn một luật dùng được nên là xung đột. “Luật cụ thể nhất” là “luật có nhiều điều kiện nhất”, tức R4 với ba điều kiện.
+Đọc lại: L8 tr. 16–18
+
+Câu 38. Cho cây trò chơi dưới đây, MAX đi trước. Duyệt cây từ trái sang phải bằng minimax có cắt tỉa $α–β$. Giá trị của nút gốc là bao nhiêu và những nút lá nào không cần xét?
+![Cây trò chơi ba tầng. Gốc A là nút MAX, có ba con B, C, D là nút MIN. Lá của B từ trái sang: 5, 8, 6. Lá của C: 4, 9, 1. Lá của D: 7, 10, 3.](it3160-1-cau-38.png)
+A. Giá trị gốc là 5; bỏ qua các lá 9 và 1
+B. Giá trị gốc là 5; bỏ qua các lá 9, 1 và 3
+C. Giá trị gốc là 10; bỏ qua các lá 9 và 1
+D. Giá trị gốc là 5; phải xét tất cả các lá
+Đáp án: A
+Chủ đề: Đối kháng
+Loại: Vận dụng
+Giải thích: Nút B: $min(5, 8, 6) = 5$, nên ở gốc $α = 5$. Nút C: lá đầu là 4, đã nhỏ hơn 5, MAX sẽ không chọn C nên bỏ 9 và 1. Nút D: 7 rồi 10 đều lớn hơn 5, phải xét tiếp, tới lá 3 mới biết min là 3. Gốc bằng $max(5, 4, 3) = 5$.
+Đọc lại: L5 tr. 9, 18–20
+
+Câu 39. Dùng tập dữ liệu chơi tennis dưới đây và phân loại Naïve Bayes (tính thẳng theo tần suất, không dùng công thức ước lượng với $m$) để phân lớp ví dụ $z$ = (Ngoài trời = Nắng, Độ ẩm = Bình thường, Gió = Mạnh). Giá trị $P(c)·∏P(x_j|c)$ của hai lớp và kết luận nào là đúng?
+| Ngày | Ngoài trời | Nhiệt độ | Độ ẩm | Gió | Chơi tennis |
+| N1 | Nắng | Nóng | Cao | Yếu | Không |
+| N2 | Nắng | Nóng | Cao | Mạnh | Không |
+| N3 | Âm u | Nóng | Cao | Yếu | Có |
+| N4 | Mưa | Bình thường | Cao | Yếu | Có |
+| N5 | Mưa | Mát mẻ | Bình thường | Yếu | Có |
+| N6 | Mưa | Mát mẻ | Bình thường | Mạnh | Không |
+| N7 | Âm u | Mát mẻ | Bình thường | Mạnh | Có |
+| N8 | Nắng | Bình thường | Cao | Yếu | Không |
+| N9 | Nắng | Mát mẻ | Bình thường | Yếu | Có |
+| N10 | Mưa | Bình thường | Bình thường | Yếu | Có |
+| N11 | Nắng | Bình thường | Bình thường | Mạnh | Có |
+| N12 | Âm u | Bình thường | Cao | Mạnh | Có |
+A. Có: 0,059; Không: 0,094. Kết luận: Không chơi
+B. Có: 0,039; Không: 0,031. Kết luận: Có chơi
+C. Có: 0,031; Không: 0,039. Kết luận: Không chơi
+D. Có: 0,063; Không: 0,125. Kết luận: Không chơi
+Đáp án: B
+Chủ đề: Học máy
+Loại: Vận dụng
+Giải thích: Lớp Có có 8/12 ngày: 8/12 · 2/8 · 5/8 · 3/8 ≈ 0,039. Lớp Không có 4/12 ngày: 4/12 · 3/4 · 1/4 · 2/4 ≈ 0,031. 0,039 lớn hơn nên kết luận Có chơi. A là kết quả khi quên nhân xác suất trước $P(c)$. D là kết quả khi quên thuộc tính Độ ẩm.
+Đọc lại: L14 tr. 5 (dữ liệu), 12–13
+
+Câu 40. Bài toán tô màu bản đồ với đồ thị ràng buộc dưới đây, miền giá trị mỗi biến là {red, green, blue}, hai vùng nối nhau phải khác màu. Đã gán NSW = red và NT = green, có kiểm tra tiến (forward checking) sau mỗi lần gán. Phát biểu nào đúng?
+![Đồ thị ràng buộc gồm 7 vùng WA, NT, SA, Q, NSW, V, T. Các cặp nối nhau: WA–NT, WA–SA, NT–SA, NT–Q, SA–Q, SA–NSW, SA–V, Q–NSW, NSW–V. T đứng riêng.](it3160-1-cau-40.png)
+A. Kiểm tra tiến phát hiện thất bại ngay, vì SA không còn giá trị hợp lệ nào
+B. WA chỉ còn một giá trị hợp lệ là blue
+C. SA và Q cùng chỉ còn blue; kiểm tra tiến chưa báo thất bại, còn phù hợp cạnh thì phát hiện được
+D. V chỉ còn một giá trị hợp lệ là blue
+Đáp án: C
+Chủ đề: CSP
+Loại: Vận dụng
+Giải thích: SA và Q đều kề cả NSW lẫn NT nên mất red và green, chỉ còn blue. Mỗi biến vẫn còn một giá trị nên kiểm tra tiến chưa dừng. Nhưng SA và Q kề nhau, không thể cùng blue: xét cạnh (SA → Q) thì miền của SA rỗng, phù hợp cạnh báo thất bại. WA còn {red, blue}, V còn {green, blue}.
+Đọc lại: L6 tr. 5, 29, 34–38

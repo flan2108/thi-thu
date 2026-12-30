@@ -1,0 +1,44 @@
+# Đề mẫu
+Môn: Ví dụ về cách viết đề
+Thời gian: 5 phút
+Bài: 0
+Ghi chú: File này chỉ để xem cách viết. Sửa thành đề của bạn rồi nạp vào web.
+
+## Phần 1. Câu hỏi thường
+
+Câu 1. Một tuần có mấy ngày?
+A. 5
+B. 6
+C. 7
+Đáp án: C
+Chủ đề: Đời sống
+Loại: Nhớ
+Giải thích: Từ thứ Hai tới Chủ nhật là 7 ngày.
+
+Câu 2. Số nào dưới đây chia hết cho 2? (câu có nhiều đáp án)
+A. 4
+B. 7
+C. 10
+Đáp án: A, C
+Chủ đề: Toán
+Điểm: 2
+
+## Phần 2. Công thức, bảng và đoạn mã
+
+Câu 3. Cho $f(x) = x^{2} + 1$ và bảng dưới đây. Giá trị $f(x_1)$ là bao nhiêu?
+| Biến | Giá trị |
+| $x_1$ | 3 |
+| $x_2$ | 5 |
+A. 9
+B. 10
+Đáp án: B
+Giải thích: $f(3) = 3^{2} + 1 = 10$.
+
+Câu 4. Đoạn mã sau in ra gì?
+```
+for i in range(3):
+    print(i, end=" ")
+```
+A. `0 1 2`
+B. `1 2 3`
+Đáp án: A
