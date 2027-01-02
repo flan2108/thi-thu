@@ -1,0 +1,480 @@
+# Đề thi thử lần 3
+Môn: Nhập môn Trí tuệ nhân tạo (IT3160)
+Thời gian: 60 phút
+Bài: 4
+Ghi chú: 40 câu gốc của đề cũ, chưa có trong hai đề thi thử trước: 20232 (13 câu), 20211 (10 câu), 20221 (17 câu, dịch từ tiếng Anh). Có 7 câu ghi “Chọn nhiều phương án”, phải chọn đủ và đúng hết mới được điểm. Câu 25 và 40 hỏi phần slide không dạy kỹ, không biết thì đoán và đánh dấu ?.
+Về đáp án: Ba đề cũ không có đáp án chính thức. Đáp án ở đây do Claude giải và đối chiếu với slide, các câu tính được đã kiểm lại bằng chương trình. Câu 38 đã đổi thành chọn nhiều phương án. Câu 25 và 40 có phần giải thích ngoài tài liệu.
+Đọc lại chủ đề:
+- Giới thiệu: L1 (bản 36 trang) tr. 23; L1 (bản 20 trang) tr. 19; TLĐ tr. 6, 15–16
+- Tác tử: L2 tr. 5, 18, 21–22, 29–30
+- Tìm kiếm cơ bản: L3 tr. 28, 36, 40, 48–57
+- Heuristic, cục bộ: L4 tr. 5, 13–19, 31–33
+- Đối kháng: L5 tr. 13–20
+- CSP: L6 tr. 15–17, 26–33
+- Biểu diễn tri thức: L8 tr. 15, 21–23, 44–45, 55–58
+- Logic định đề: L9 tr. 3–7, 20–24; L10 tr. 31
+- Logic vị từ: L11 tr. 3–12; L10 tr. 32
+- Học máy: L12 tr. 17–22; L13 tr. 12–14
+
+Câu 1. Phương án nào sau đây là một thành phần căn bản của trí tuệ nhân tạo?
+A. Học
+B. Giải đố
+C. Thiết kế
+D. Huấn luyện
+Đáp án: A
+Chủ đề: Giới thiệu
+Loại: Nhớ
+Giải thích: Slide kể các thành phần quan trọng của TTNT mà Turing đề xuất: tri thức, suy diễn, hiểu ngôn ngữ, học. Ba phương án còn lại không có trong danh sách này. “Huấn luyện” là một bước trong học máy, không phải một thành phần.
+Đọc lại: L1 (bản 36 trang) tr. 23; TLĐ tr. 6
+
+Câu 2. Môi trường như thế nào được gọi là bán động?
+A. Môi trường không thay đổi khi thời gian trôi đi
+B. Môi trường bị thay đổi
+C. Môi trường không thay đổi khi thời gian trôi đi, nhưng hiệu năng của tác tử thay đổi
+D. Hiệu năng của tác tử thay đổi
+Đáp án: C
+Chủ đề: Tác tử
+Loại: Nhớ
+Giải thích: Slide định nghĩa bán động (semi-dynamic) gồm đủ hai vế: thời gian trôi qua thì môi trường không đổi, nhưng hiệu quả hoạt động của tác tử thì đổi. A chỉ có vế đầu, đó là môi trường tĩnh. D chỉ có vế sau.
+Đọc lại: L2 tr. 18
+
+Câu 3. Ưu điểm chính của Logic vị từ bậc 1 so với logic mệnh đề trong việc biểu diễn tri thức và lập luận là gì?
+A. Logic vị từ bậc 1 cung cấp thông tin thứ tự về một vài loại tri thức
+B. Logic vị từ bậc 1 có thể biểu diễn tập tri thức rộng hơn so với logic mệnh đề
+C. Logic vị từ bậc 1 cung cấp thông tin bậc nhất về tri thức của chúng ta
+Đáp án: B
+Chủ đề: Logic vị từ
+Loại: Hiểu
+Giải thích: Slide nêu nhược điểm của logic định đề (logic mệnh đề) là khả năng diễn đạt rất hạn chế. Ví dụ: từ “Tuấn là sinh viên HUST” và “Mọi sinh viên HUST đều học Đại số”, logic định đề không suy ra được “Tuấn học Đại số”, còn logic vị từ thì suy ra được nhờ có biến, vị từ và lượng từ. A và C chỉ chơi chữ quanh từ “bậc 1”.
+Đọc lại: L10 tr. 32; L11 tr. 3–4
+
+Câu 4. Suy diễn tiến là quá trình (…………), suy diễn lùi là quá trình (…………).
+A. Hướng đích, hướng đích
+B. Hướng dữ liệu, hướng dữ liệu
+C. Hướng dữ liệu, hướng đích
+D. Hướng đích, hướng dữ liệu
+Đáp án: C
+Chủ đề: Logic định đề
+Loại: Nhớ
+Giải thích: Suy diễn tiến đi từ các sự kiện đã có, cứ luật nào áp dụng được thì suy ra thêm, nên là data-driven. Suy diễn lùi bắt đầu từ điều cần chứng minh rồi tìm ngược lại các giả thiết, nên là goal-driven.
+Đọc lại: L10 tr. 31
+
+Câu 5. Cấu trúc dữ liệu nào được sử dụng thuận tiện để triển khai DLS?
+A. Hàng đợi ưu tiên (hàng đợi được sắp xếp theo một giá trị ưu tiên của các phần tử)
+B. Ngăn xếp
+C. Hàng đợi
+D. Không có câu trả lời nào (ở trên/dưới) phù hợp
+Đáp án: B
+Chủ đề: Tìm kiếm cơ bản
+Loại: Nhớ
+Giải thích: DLS là DFS có thêm giới hạn độ sâu $l$, mà DFS dùng ngăn xếp LIFO: nút mới được đưa vào đầu fringe. Hàng đợi FIFO dùng cho BFS, hàng đợi ưu tiên dùng cho UCS và các giải thuật best-first.
+Đọc lại: L3 tr. 30, 40, 49; TLĐ tr. 47–49
+
+Câu 6. Trong logic định đề, mệnh đề $(P ∧ Q) ∧ ¬R → Q$ là:
+A. đúng đắn (valid)
+B. không thỏa mãn được (unsatisfiable)
+C. không đúng đắn (not valid)
+Đáp án: A
+Chủ đề: Logic định đề
+Loại: Vận dụng
+Giải thích: Muốn câu này sai thì vế trái phải đúng và $Q$ phải sai. Nhưng vế trái đúng thì $Q$ đã đúng rồi. Không có mô hình nào làm câu sai, nên nó đúng đắn. Câu rất giống là $(P ∧ Q) ∧ ¬R → ¬Q$ thì không đúng đắn, nên khi thi nhớ nhìn kỹ dấu $¬$ ở vế phải.
+Đọc lại: L9 tr. 20, 24
+
+Câu 7. Khoảng cách Euclid giữa 2 điểm $A(−1, 4)$ và $B(3, 4)$?
+A. 8
+B. 4
+C. 2
+D. 3
+E. 1
+Đáp án: B
+Chủ đề: Học máy
+Loại: Vận dụng
+Giải thích: $√((−1−3)² + (4−4)²) = √(16 + 0) = 4$. Tọa độ thứ hai bằng nhau nên khoảng cách chính là chênh lệch ở tọa độ thứ nhất.
+Đọc lại: L13 tr. 13
+
+Câu 8. Quy tắc chọn giá trị ràng buộc các biến khác ít nhất (least-constraining-value heuristic) ưu tiên:
+A. biến còn ít giá trị hợp lệ nhất để gán tiếp theo
+B. giá trị loại đi ít lựa chọn nhất của các biến kề trong đồ thị ràng buộc
+C. biến có giá trị nhỏ nhất
+D. giá trị nhỏ nhất để gán cho mọi biến
+Đáp án: B
+Chủ đề: CSP
+Loại: Nhớ
+Giải thích: Quy tắc này dùng để xếp thứ tự các **giá trị** của một biến đã chọn: thử trước giá trị ít hạn chế các biến khác nhất. A là quy tắc MRV, dùng để chọn **biến**. Trắc nghiệm tuần 6 hỏi cả hai quy tắc này, câu 3 và câu 6.
+Đọc lại: L6 tr. 26, 28
+
+Câu 9. **(Chọn nhiều phương án)** Xét vị từ $∃x: Car(x) ∧ Flat(RightTyre(x))$. Phát biểu nào sau đây đúng?
+A. $Car(x)$ là phần tử (term)
+B. $Car$ là ký hiệu hàm bậc 1
+C. $x$ là biến
+D. $Car$ là ký hiệu quan hệ bậc 1
+E. $Car(x)$ là vị từ (predicate)
+F. $x$ là hằng số
+Đáp án: C, D, E
+Chủ đề: Logic vị từ
+Loại: Hiểu
+Giải thích: $x$ đứng sau lượng từ $∃$ nên là biến. $Car(x)$ cho giá trị đúng hoặc sai nên là vị từ, và $Car$ là ký hiệu quan hệ có một tham số. Phần tử (term) chỉ gồm hằng, biến và hàm áp lên các phần tử, nên $Car(x)$ không phải phần tử. Trong câu này chỉ có $x$ và $RightTyre(x)$ là phần tử. Ảnh đề 20221 có chấm xanh của người chụp chọn cả A, điều đó trái với định nghĩa trong slide.
+Đọc lại: L11 tr. 5–7
+
+Câu 10. Tìm kiếm tốt nhất trước (Best-First) được triển khai bằng cách sử dụng cấu trúc dữ liệu sau:
+A. Ngăn xếp
+B. Hàng đợi vòng (phần tử cuối cùng được kết nối với phần tử đầu tiên)
+C. Hàng đợi ưu tiên (hàng đợi sắp xếp các phần tử dựa trên giá trị của chúng)
+D. Hàng đợi
+Đáp án: C
+Chủ đề: Heuristic, cục bộ
+Loại: Nhớ
+Giải thích: Slide viết: sắp thứ tự các nút trong fringe theo trật tự giảm dần về mức độ phù hợp, rồi lấy nút phù hợp nhất ra trước. Đó chính là hàng đợi ưu tiên với khóa là $f(n)$.
+Đọc lại: L4 tr. 5; TLĐ tr. 47
+
+Câu 11. Trong giải thuật Alpha-Beta Pruning, các giá trị Alpha và Beta được cập nhật lúc nào (ở đâu)?
+A. Dọc theo đường đi tìm kiếm (trong cây tìm kiếm)
+B. Tại nút đầu
+C. Tại bước tìm kiếm cuối cùng (kết thúc của quá trình tìm kiếm)
+D. Tại nút có giá trị ước lượng lớn hơn Beta và nhỏ hơn Alpha
+Đáp án: A
+Chủ đề: Đối kháng
+Loại: Nhớ
+Giải thích: $α$ là giá trị tốt nhất cho MAX, $β$ là giá trị tốt nhất cho MIN tìm được đến lúc này trên đường đi từ gốc tới nút đang xét. Cứ có giá trị mới từ nút con là cập nhật ngay, nên việc cập nhật diễn ra trong suốt quá trình tìm kiếm.
+Đọc lại: L5 tr. 13–20
+
+Câu 12. **(Chọn nhiều phương án)** Xét biểu thức logic vị từ $F: ∀x: (∃y: like(x,y))$. Biểu thức nào dưới đây được suy ra (bao hàm) từ $F$?
+A. $∃y: (∀x: like(x,y))$
+B. $∃y: (∃x: like(x,y))$
+C. $∀y: (∃x: like(x,y))$
+D. $¬(∃x: (∀y: ¬like(x,y)))$
+Đáp án: B, D
+Chủ đề: Logic vị từ
+Loại: Vận dụng
+Giải thích: $F$ nói: ai cũng thích ít nhất một thứ gì đó. D đúng vì nó chính là $F$ viết lại: không có ai mà không thích thứ gì cả. B đúng vì miền giá trị khác rỗng: lấy một người bất kỳ, người đó thích một thứ nào đó, nên có ít nhất một cặp $(x,y)$. A sai vì mỗi người có thể thích một thứ khác nhau. C sai vì có thể có thứ không ai thích. Ảnh đề 20221 chỉ chấm xanh D, nhưng theo định nghĩa bao hàm thì B cũng đúng.
+Đọc lại: L11 tr. 8, 10–12; L9 tr. 6
+
+Câu 13. Một mạng ngữ nghĩa cho thấy:
+A. các mối quan hệ cú pháp giữa các khái niệm
+B. định nghĩa một khái niệm
+C. mối quan hệ ngữ nghĩa giữa các khái niệm
+D. ví dụ minh họa về một khái niệm
+Đáp án: C
+Chủ đề: Biểu diễn tri thức
+Loại: Nhớ
+Giải thích: Trong mạng ngữ nghĩa, nút là khái niệm, còn liên kết là quan hệ giữa các khái niệm, như IS-A, HAS-PART. Đó là quan hệ về nghĩa, không phải về cú pháp.
+Đọc lại: L8 tr. 44–45
+
+Câu 14. Chọn phát biểu phù hợp nhất về quá khớp (overfitting) trong phân loại có giám sát:
+A. Các phương án còn lại đều sai
+B. Một hàm bị coi là quá khớp (so với một hàm khác) nếu nó khớp dữ liệu đã biết chính xác hơn, nhưng dự đoán dữ liệu chưa thấy kém chính xác hơn
+C. Một hàm bị coi là quá khớp (so với một hàm khác) nếu nó khớp dữ liệu đã biết kém chính xác hơn, nhưng dự đoán dữ liệu chưa thấy chính xác hơn
+D. Một hàm bị coi là quá khớp (so với một hàm khác) nếu nó kém chính xác hơn cả khi khớp dữ liệu đã biết lẫn khi dự đoán dữ liệu chưa thấy
+Đáp án: B
+Chủ đề: Học máy
+Loại: Hiểu
+Giải thích: B dịch sát câu định nghĩa trong slide: “more accurate in fitting known data, but less accurate in predicting unseen data”. C là trường hợp ngược lại. D là kém khớp (underfitting), có trong trắc nghiệm tuần 12.
+Đọc lại: L12 tr. 22
+
+Câu 15. **(Chọn nhiều phương án)** Trí tuệ nhân tạo bao gồm các lĩnh vực con nào sau đây?
+A. Khoa học dữ liệu
+B. Học máy
+C. Cách mạng công nghiệp 4.0
+D. Học sâu
+E. Lý thuyết trò chơi
+Đáp án: B, D
+Chủ đề: Giới thiệu
+Loại: Nhớ
+Giải thích: Sơ đồ các lĩnh vực nghiên cứu của TTNT trong slide có Machine Learning, và Deep Learning là nhánh con của nó. Khoa học dữ liệu có phần giao với TTNT nhưng là ngành riêng (TLĐ tr. 16 xếp hai ngành cạnh nhau). Lý thuyết trò chơi là một ngành của toán học (ý này mình thêm, không có trong slide). Cách mạng công nghiệp 4.0 không phải một lĩnh vực nghiên cứu.
+Đọc lại: L1 (bản 20 trang) tr. 19; TLĐ tr. 15–16
+
+Câu 16. Biểu thức nào sau đây tương đương với $P ↔ Q$?
+A. $(P ∨ Q) → (P ∧ Q)$
+B. $(P ∧ Q) → (P ∨ Q)$
+C. $(P ∨ Q) ∧ (P ∧ Q)$
+D. $(P → Q) ∧ Q$
+Đáp án: A
+Chủ đề: Logic định đề
+Loại: Vận dụng
+Giải thích: $P ↔ Q$ đúng khi hai bên cùng đúng hoặc cùng sai. A: nếu có ít nhất một cái đúng thì phải đúng cả hai, tức là cấm trường hợp một đúng một sai, khớp với $P ↔ Q$. B luôn đúng. C chỉ đúng khi cả hai đúng. D rút gọn thành $Q$. Lập bảng 4 dòng là ra ngay.
+Đọc lại: L9 tr. 20–21
+
+Câu 17. Phương pháp tìm kiếm quay lui trong tìm kiếm thỏa mãn ràng buộc được trình bày dưới đây.
+```
+function BACKTRACKING-SEARCH(csp) returns a solution, or failure
+  return RECURSIVE-BACKTRACKING({}, csp)
+
+function RECURSIVE-BACKTRACKING(assignment, csp)
+    returns a solution, or failure
+  if assignment is complete then return assignment
+  var ← SELECT-UNASSIGNED-VARIABLE(Variables[csp], assignment, csp)
+  for each value in ORDER-DOMAIN-VALUES(var, assignment, csp) do
+    if value is consistent with assignment
+        according to Constraints[csp] then
+      add { var = value } to assignment
+      result ← RECURSIVE-BACKTRACKING(assignment, csp)
+      if result ≠ failure then return result
+      remove { var = value } from assignment
+  return failure
+```
+Phương pháp này được áp dụng để giải bài toán ô chữ. Hãy cho biết điều nào sau đây đúng:
+A. Hàm Select-Unassigned-Variable() quy định thứ tự xem xét các chữ cái (đối với các ô chữ)
+B. Backtracking-Search() là tìm kiếm theo chiều rộng
+C. Hàm Select-Unassigned-Variable() quy định thứ tự xem xét các ô chữ
+D. Hàm Order-Domain-Values() quy định thứ tự xem xét các ô chữ
+Đáp án: C
+Chủ đề: CSP
+Loại: Hiểu
+Giải thích: Trong bài ô chữ, biến là ô chữ, giá trị là chữ cái điền vào ô. Select-Unassigned-Variable chọn biến chưa gán, nên quyết định thứ tự xét các ô. Order-Domain-Values xếp thứ tự giá trị, tức là thứ tự thử các chữ cái. A và D đổi chỗ hai hàm. B sai vì quay lui dựa trên tìm kiếm theo chiều sâu.
+Đọc lại: L6 tr. 15–17
+
+Câu 18. Vai trò của hàm tác tử là gì?
+A. Ánh xạ từ chuỗi trạng thái môi trường (environment sequence) tới hành động
+B. Hoạt động mà không cần đến sự can thiệp trực tiếp của con người
+C. Ánh xạ từ lịch sử nhận thức (percept sequence) tới hành động
+D. Ánh xạ từ chuỗi đích (goal sequence) tới hành động
+Đáp án: C
+Chủ đề: Tác tử
+Loại: Nhớ
+Giải thích: Slide viết hàm tác tử là $f: P* → A$, ánh xạ từ lịch sử nhận thức tới các hành động. Tác tử không thấy trực tiếp trạng thái môi trường, nó chỉ có những gì cảm biến nhận được, nên A sai.
+Đọc lại: L2 tr. 5
+
+Câu 19. Chuyển đổi phát biểu sau sang logic vị từ: “All boys are cool.”
+A. $∀x: boy(x) → cool(x)$
+B. $∀x: boy(x) ↔ cool(x)$
+C. $∀x: boy(x) → (cool,x)$
+D. $∀x: boy(x) ∧ cool(x)$
+Đáp án: A
+Chủ đề: Logic vị từ
+Loại: Vận dụng
+Giải thích: “Mọi … đều …” viết bằng $∀$ đi với $→$: cứ là boy thì cool. B thêm chiều ngược lại, ai cool cũng phải là boy. D nói mọi thứ trong miền giá trị đều vừa là boy vừa cool. C viết sai cú pháp.
+Đọc lại: L11 tr. 10
+
+Câu 20. **(Chọn nhiều phương án)** Khi chi phí mỗi bước (đi từ một nút tới nút con của nó) đều bằng nhau, tìm kiếm sâu dần (Iterative Deepening Search) nói chung là:
+A. Tối ưu (optimal)
+B. Hiệu quả tối ưu (optimally efficient)
+C. Có độ phức tạp thời gian lớn hơn rất nhiều so với tìm kiếm theo chiều sâu
+D. Hoàn chỉnh (complete)
+Đáp án: A, D
+Chủ đề: Tìm kiếm cơ bản
+Loại: Nhớ
+Giải thích: Slide ghi IDS hoàn chỉnh, và tối ưu nếu chi phí mỗi bước bằng nhau, vì nó tìm hết độ sâu 0, rồi 1, rồi 2. C sai: các nút gần gốc bị sinh lại nhiều lần nhưng lãng phí ít, ví dụ trong slide chỉ là 11%. “Hiệu quả tối ưu” không có trong slide. Hiểu theo nghĩa thường dùng (phần này ngoài tài liệu) là không giải thuật nào xét ít nút hơn, thì IDS không đạt vì nó xét lại nút cũ.
+Đọc lại: L3 tr. 55–56
+
+Câu 21. Khi nào thuật toán leo đồi kết thúc?
+A. Đáp ứng tiêu chí dừng
+B. Không có hàng xóm nào có hàm mục tiêu tốt hơn hoặc bằng trạng thái hiện tại
+C. Đạt được cực đại, cực tiểu toàn cục
+D. Tất cả các câu trả lời ở trên (hay dưới) đây
+Đáp án: B
+Chủ đề: Heuristic, cục bộ
+Loại: Hiểu
+Giải thích: Giải thuật trong slide lấy hàng xóm tốt nhất, nếu giá trị của nó không lớn hơn trạng thái hiện tại thì trả về trạng thái hiện tại. TLĐ cũng viết: dừng khi không có hàng xóm nào tốt hơn. C sai vì leo đồi có thể tắc ở cực đại cục bộ, nên D cũng sai. A quá chung chung, không nói tiêu chí nào. Chặt chẽ thì theo slide, hàng xóm tốt nhất chỉ bằng thôi cũng đã dừng, nhưng trong bốn phương án thì B sát nhất.
+Đọc lại: L4 tr. 31, 33; TLĐ tr. 62
+
+Câu 22. Thành phần nào sau đây của một cách biểu diễn tri thức được dùng để tạo ra các câu hợp lệ trong logic?
+A. Cơ sở tri thức (knowledge base)
+B. Ngữ nghĩa (semantics)
+C. Bộ suy diễn (inference engine)
+D. Cú pháp (syntax)
+Đáp án: D
+Chủ đề: Logic định đề
+Loại: Nhớ
+Giải thích: Logic gồm cú pháp và ngữ nghĩa. Cú pháp cho biết chuỗi ký hiệu nào là một mệnh đề hợp lệ. Ngữ nghĩa cho biết mệnh đề đó đúng hay sai. Ví dụ trong slide: $(x+2 ≥ y)$ là mệnh đề, còn $(x+y > {})$ thì không.
+Đọc lại: L9 tr. 3–4
+
+Câu 23. Các bang của nước Úc được biểu diễn trên đồ thị, hai bang có chung biên giới được nối với nhau. Bài toán đặt ra là tô mỗi bang bằng một trong ba màu (đỏ, xanh lá cây, xanh da trời), hai bang có chung biên giới phải khác màu.
+![Đồ thị ràng buộc gồm 6 bang WA, NT, SA, Q, NSW, V. Các cặp nối nhau: WA–NT, WA–SA, NT–SA, NT–Q, SA–Q, SA–NSW, SA–V, Q–NSW, NSW–V.](it3160-4-cau-23.png)
+Để giải bài toán này, ta dùng tìm kiếm quay lui có kiểm tra tiến (forward checking), nhưng không dùng MRV hay LCV. Thứ tự xét các biến là WA, NT, SA, Q, NSW, V. Cần bao nhiêu lượt (mỗi lần gán màu cho một bang tính là một lượt) để tới được một lời giải hợp lệ?
+A. 6
+B. 9
+C. 12
+D. 7
+Đáp án: A
+Chủ đề: CSP
+Loại: Vận dụng
+Giải thích: Gán WA đỏ thì NT, SA mất màu đỏ. Gán NT xanh lá thì SA chỉ còn xanh da trời, Q mất xanh lá. Gán SA xanh da trời thì Q chỉ còn đỏ, NSW và V mất xanh da trời. Gán Q đỏ thì NSW chỉ còn xanh lá. Gán NSW xanh lá thì V chỉ còn đỏ. Gán V đỏ là xong. Không lần nào phải quay lui, nên đúng 6 lượt cho 6 bang. Đổi thứ tự thử màu thì vẫn là 6, mình đã chạy chương trình với mọi thứ tự màu.
+Đọc lại: L6 tr. 29–33
+
+Câu 24. Từ hai giả thiết ${∀x: bird(x) → flies(x); bird(Piupiu)}$, dùng phép đồng nhất (unification) và luật Modus Ponens, ta suy ra được:
+A. $bird(x)$ và $bird(Piupiu)$
+B. $bird(Piupiu)$
+C. $flies(Piupiu)$
+D. $flies(x)$
+Đáp án: C
+Chủ đề: Logic vị từ
+Loại: Hiểu
+Giải thích: Thay $x$ bằng $Piupiu$ thì $bird(x)$ trùng với $bird(Piupiu)$. Luật thành $bird(Piupiu) → flies(Piupiu)$, áp Modus Ponens được $flies(Piupiu)$. D sai vì $flies(x)$ nói mọi thứ đều bay được, ta không biết điều đó. B là giả thiết có sẵn, không phải điều suy ra.
+Đọc lại: TLĐ tr. 108, 116; L9 tr. 30; L11 tr. 4
+
+Câu 25. **(Chọn nhiều phương án)** Hãy chọn các phát biểu phù hợp đối với Cây quyết định:
+A. Dữ liệu huấn luyện có thể chứa nhiễu
+B. Information gain được dùng để chọn thuộc tính tốt nhất để chia dữ liệu tại mỗi đỉnh
+C. Dữ liệu huấn luyện không thể thiếu các giá trị cho các thuộc tính
+Đáp án: A, B
+Chủ đề: Học máy
+Loại: Nhớ
+Giải thích: Slide chỉ nhắc tên cây quyết định và hai giải thuật ID3, C4.5, không dạy chi tiết, nên phần giải thích này là mình thêm từ ngoài tài liệu. ID3 chọn thuộc tính để chia bằng information gain: thuộc tính nào chia xong làm các nhóm “thuần” hơn thì được chọn. Cây quyết định chịu được nhiễu, thường nhờ cắt tỉa cây. C sai vì có cách xử lý giá trị bị thiếu, ví dụ C4.5 làm được.
+Đọc lại: L12 tr. 17, 19 (chỉ nhắc tên); phần còn lại ngoài tài liệu
+
+Câu 26. Xét cây tìm kiếm sau, với tập đích gồm 2 nút $G_1$ và $G_2$. Giá trị trên mỗi cạnh là chi phí di chuyển giữa 2 nút nối cạnh đó.
+![Cây tìm kiếm. A nối B (1) và C (6). B nối D (8) và E (2). C nối F (2) và G2 (1). E nối H (5). F nối G1 (2).](it3160-4-cau-26.png)
+Hãy cho biết thứ tự duyệt các nút đến khi gặp nút đích ($G_1$ hoặc $G_2$) khi sử dụng tìm kiếm giới hạn độ sâu với ngưỡng sâu $l=2$ (nút gốc có độ sâu bằng 0):
+A. $A, B, E, C, G_2$
+B. $A, B, D, E, H, C, F, G_1$
+C. $A, B, D, E, C, F, G_2$
+D. $A, B, C, D, E, F, G_2$
+E. $A, B, D, E, H, C, F, G_1, G_2$
+Đáp án: C
+Chủ đề: Tìm kiếm cơ bản
+Loại: Vận dụng
+Giải thích: DLS đi như DFS, nhưng nút ở độ sâu 2 coi như không có con. Đi $A, B, D$, rồi $E$ (không xuống $H$ vì $H$ ở độ sâu 3). Quay lại $C$, rồi $F$ (không xuống $G_1$), rồi $G_2$ là đích. B và E là DFS không giới hạn, D là BFS, A là UCS (tìm kiếm với chi phí cực tiểu). DLS không dùng tới chi phí trên cạnh.
+Đọc lại: L3 tr. 49
+
+Câu 27. **(Chọn nhiều phương án)** Hạn chế của phương pháp biểu diễn tri thức dựa trên luật là gì?
+A. Chi phí đắt khi chúng ta cần có nhiều luật theo cách thủ công
+B. Cần một thay đổi đáng kể đối với cơ sở luật khi thêm các luật mới
+C. Khó đảm bảo tính nhất quán của cơ sở luật khi thêm các luật mới
+D. Không thể giải thích các luật
+Đáp án: A, C
+Chủ đề: Biểu diễn tri thức
+Loại: Hiểu
+Giải thích: Slide nêu hai nhược điểm khớp với A và C: tốn kém chi phí, và mỗi luật mới phải kiểm tra với mọi luật đã có để tránh mâu thuẫn. D sai, vì dễ hiểu lại là ưu điểm của luật IF-THEN. B dễ nhầm nhất: thêm một luật mới thì các luật cũ vẫn để nguyên. Ví dụ “phải sửa tất cả các luật” ở slide tr. 15 là khi thêm một **điều kiện** vào mọi luật, không phải khi thêm luật. Trắc nghiệm tuần 8 của bạn có câu gần y hệt, bài được điểm tối đa chỉ chọn hai ý ứng với A và C.
+Đọc lại: L8 tr. 15, 21, 23; trắc nghiệm tuần 8 câu 4
+
+Câu 28. Hành động của tác tử đơn giản (simple reflex agent) hoàn toàn dựa vào:
+A. Nhận thức hiện tại (Current perception)
+B. Lịch sử nhận thức (Perception history)
+C. Lý thuyết học
+D. Các hàm tiện ích
+Đáp án: A
+Chủ đề: Tác tử
+Loại: Nhớ
+Giải thích: Tác tử phản xạ đơn giản nhận một nhận thức, tìm luật điều kiện–hành động khớp với nó rồi làm theo. Nó không nhớ gì về trước đó. Muốn dùng tới quá khứ thì phải là tác tử dựa trên mô hình, còn hàm tiện ích là của tác tử dựa trên lợi ích.
+Đọc lại: L2 tr. 21–22
+
+Câu 29. Câu nào sau đây là dạng logic vị từ của câu “Some days in the winter are sunny”?
+A. $∃x: Day(x, winter) ∨ Sunny(x)$
+B. $∃x: Sunny(x) → Day(x, winter)$
+C. $∃x: Day(x, winter) ∧ Sunny(x)$
+D. $∃x: Day(x, winter) → Sunny(x)$
+Đáp án: C
+Chủ đề: Logic vị từ
+Loại: Vận dụng
+Giải thích: “Có … mà …” viết bằng $∃$ đi với $∧$: có một $x$ vừa là ngày mùa đông vừa có nắng. D sai vì $→$ đúng ngay khi vế trái sai: chỉ cần có một $x$ không phải ngày mùa đông là D đúng, dù mùa đông không có ngày nắng nào. Nhớ cặp: $∀$ đi với $→$, $∃$ đi với $∧$.
+Đọc lại: L11 tr. 11
+
+Câu 30. Trong logic định đề, mệnh đề $P ∧ Q$ là:
+A. không thỏa mãn được (unsatisfiable)
+B. đúng đắn (valid)
+C. không đúng đắn (not valid)
+Đáp án: C
+Chủ đề: Logic định đề
+Loại: Hiểu
+Giải thích: Với $P=1, Q=1$ thì câu đúng, nên nó thỏa mãn được, A sai. Với $P=0$ thì câu sai, nên nó không đúng trong mọi mô hình, B sai. Không đúng trong mọi mô hình chính là “không đúng đắn”. Đừng lẫn “không đúng đắn” với “luôn sai”.
+Đọc lại: L9 tr. 24
+
+Câu 31. Trong bài toán thỏa mãn ràng buộc, biến ràng buộc nhiều nhất là gì?
+A. Biến còn lại ít giá trị hợp lệ nhất có thể gán
+B. Biến còn lại nhiều giá trị hợp lệ nhất có thể gán
+C. Biến ràng buộc ít biến khác nhất (chưa được gán giá trị)
+D. Biến bị ràng buộc bởi số lượng các biến khác nhiều nhất (chưa được gán giá trị)
+Đáp án: A
+Chủ đề: CSP
+Loại: Nhớ
+Giải thích: Slide định nghĩa biến bị ràng buộc nhiều nhất (most constrained variable) là biến có số giá trị hợp lệ ít nhất, còn gọi là quy tắc MRV. D dễ nhầm với “biến ràng buộc các biến khác nhiều nhất” (most constraining variable), là quy tắc phụ, chỉ dùng khi nhiều biến còn số giá trị bằng nhau. Chữ trong đề gốc là “biến ràng buộc nhiều nhất”, hơi mập mờ, mình hiểu theo thuật ngữ của slide.
+Đọc lại: L6 tr. 26–27
+
+Câu 32. Xét cây tìm kiếm dưới đây.
+![Cây tìm kiếm, gốc là A. A nối B chi phí 2, C chi phí 1, D chi phí 2. B [5] nối E chi phí 8, F chi phí 8. C [5] nối G chi phí 7, H chi phí 8. D [6] nối I chi phí 5, J chi phí 8. Ước lượng: E [1], F [0], G [2], H [0], I [3], J [0]. Các nút đích là F, H, J.](it3160-4-cau-32.png)
+Giá trị trên một cạnh (ví dụ 2) là chi phí di chuyển giữa hai nút nối bởi cạnh đó. Giá trị trong ngoặc vuông ở mỗi nút (ví dụ [5]) là chi phí ước lượng để đi từ nút đó tới nút đích (giá trị hàm heuristic mà A* dùng). Giả sử các cấu trúc dữ liệu và các nút con được xếp theo thứ tự bảng chữ cái. Giải thuật A* xét các nút theo thứ tự nào?
+A. $A, D, C, B, H$
+B. $A, C, B, D, H$
+C. $A, C, D, B, H$
+D. $A, B, C, D, H$
+Đáp án: B
+Chủ đề: Heuristic, cục bộ
+Loại: Vận dụng
+Giải thích: Tính $f = g + h$. Sau $A$: $f(B) = 2+5 = 7$, $f(C) = 1+5 = 6$, $f(D) = 2+6 = 8$. Xét $C$: $f(G) = 1+7+2 = 10$, $f(H) = 1+8+0 = 9$. Đang chờ: $B$ 7, $D$ 8, $H$ 9, $G$ 10. Xét $B$: $f(E) = 2+8+1 = 11$, $f(F) = 10$. Xét $D$: $f(I) = 2+5+3 = 10$, $f(J) = 10$. Giờ nhỏ nhất là $H$ với 9, và $H$ là đích. Nút đích đã sinh ra từ lúc xét $C$, nhưng A* chỉ dừng khi lấy nó ra xét.
+Đọc lại: L4 tr. 13–19
+
+Câu 33. Câu “No one is perfect” viết dưới dạng logic vị từ là:
+A. $∃x: ¬Person(x) ∧ ¬Perfect(x)$
+B. $¬∃x: Person(x) ∧ Perfect(x)$
+C. $∃x: Person(x) ∧ ¬Perfect(x)$
+D. $∃x: ¬Person(x) ∧ Perfect(x)$
+Đáp án: B
+Chủ đề: Logic vị từ
+Loại: Vận dụng
+Giải thích: “Không ai hoàn hảo” nghĩa là không tồn tại $x$ vừa là người vừa hoàn hảo, nên $¬$ đứng trước $∃$. C chỉ nói có ít nhất một người không hoàn hảo. Viết cách khác cũng được: $∀x: Person(x) → ¬Perfect(x)$.
+Đọc lại: L11 tr. 11–12
+
+Câu 34. Với phần lớn các bài toán thực tế, tìm kiếm sâu có độ phức tạp về mặt thời gian nhỏ hơn so với tìm kiếm rộng:
+A. False: tìm kiếm rộng có thời gian thực hiện bằng tìm kiếm sâu
+B. False: tìm kiếm rộng có thời gian thực hiện nhỏ hơn so với tìm kiếm sâu
+C. True
+Đáp án: B
+Chủ đề: Tìm kiếm cơ bản
+Loại: Hiểu
+Giải thích: Theo slide, BFS tốn $O(b^{d+1})$, DFS tốn $O(b^{m})$ và “rất lớn, nếu $m$ lớn hơn nhiều so với $d$”. Bài toán thực tế thường có cây rất sâu, lời giải lại ở nông hơn nhiều, nên BFS ít thời gian hơn. Thứ mà DFS hơn hẳn là **bộ nhớ**, $O(bm)$. Trắc nghiệm tuần 3 hỏi đúng câu này nhưng về bộ nhớ, và đáp án khi đó là True. Nhìn kỹ xem đề hỏi thời gian hay bộ nhớ.
+Đọc lại: L3 tr. 36, 48, 57
+
+Câu 35. Đồ thị dưới đây minh họa cách biểu diễn tri thức nào?
+![Đồ thị gồm các ô MusicalManifestation, MusicArtist, Record, Genre, SoloMusicArtist, MusicGroup, Track. Mũi tên isa: Record tới MusicalManifestation, SoloMusicArtist và MusicGroup tới MusicArtist, Track tới Record. Mũi tên khác: MusicalManifestation tới MusicArtist (maker), tới Genre (genre); MusicArtist tới MusicalManifestation (made), tới Genre (genre), tới chính nó (collaborated_with, similar_to); Record tới Track (track).](it3160-4-cau-35.png)
+A. Một cây phân loại (taxonomy)
+B. Một từ điển đồng nghĩa (thesaurus)
+C. Một ontology
+D. Một danh sách (list)
+Đáp án: C
+Chủ đề: Biểu diễn tri thức
+Loại: Hiểu
+Giải thích: Hình có các khái niệm của một lĩnh vực (âm nhạc), vừa có quan hệ lớp con “isa”, vừa có quan hệ riêng của lĩnh vực như “maker”, “genre”, “track”. Slide mô tả ontology đúng như vậy: các khái niệm, thuộc tính và quan hệ của chúng trong một lĩnh vực cụ thể. Cây phân loại chỉ có quan hệ cha con, từ điển đồng nghĩa chỉ có quan hệ giữa các từ (hai ý này mình thêm, không có trong slide).
+Đọc lại: L8 tr. 55, 58
+
+Câu 36. Nội dung nào dưới đây cung cấp phản hồi tới mô hình học của tác tử có khả năng học?
+A. Các bộ phận hoạt động
+B. Cảm biến
+C. Không phải các thành phần còn lại
+D. Đánh giá (bình luận)
+Đáp án: D
+Chủ đề: Tác tử
+Loại: Nhớ
+Giải thích: Tác tử có khả năng học gồm bốn thành phần: hành động, đánh giá (critic), học, sản sinh kinh nghiệm. Thành phần đánh giá cho thành phần học biết tác tử đang làm tốt tới đâu, từ đó thành phần học sửa thành phần hành động.
+Đọc lại: L2 tr. 29–30; TLĐ tr. 29–30
+
+Câu 37. Ngành nào sau đây **KHÔNG** phải là một lĩnh vực nghiên cứu của TTNT?
+A. Xử lý ngôn ngữ tự nhiên
+B. Biểu diễn tri thức
+C. Lập luận tự động
+D. Cơ sở dữ liệu
+Đáp án: D
+Chủ đề: Giới thiệu
+Loại: Nhớ
+Giải thích: TLĐ kể các thành phần của TTNT: xử lý ngôn ngữ tự nhiên, biểu diễn tri thức, lý luận tự động, học máy. Cơ sở dữ liệu lo việc lưu và truy vấn dữ liệu, không nằm trong danh sách này và cũng không có trong sơ đồ lĩnh vực ở slide.
+Đọc lại: TLĐ tr. 6, 15–16; L1 (bản 20 trang) tr. 19
+
+Câu 38. **(Chọn nhiều phương án)** Phép biến đổi nào sau đây đúng?
+A. $(A ↔ B) ⊨ (A ∨ B)$
+B. $(A ↔ B) ⊨ (A ∧ B)$
+C. $(A ∧ B) ⊨ (A ↔ B)$
+D. $(A ↔ B) ⊨ (¬A ∨ B)$
+Đáp án: C, D
+Chủ đề: Logic định đề
+Loại: Vận dụng
+Giải thích: $X ⊨ Y$ nghĩa là hễ $X$ đúng thì $Y$ đúng. $A ↔ B$ đúng cả khi $A=0, B=0$, lúc đó $A ∨ B$ và $A ∧ B$ đều sai, nên A, B sai. C đúng: $A ∧ B$ đúng thì hai bên cùng đúng. D đúng: $A ↔ B$ gồm cả $A → B$, tức là $¬A ∨ B$. Đề gốc chỉ cho chọn một, nhưng có tới hai phương án đúng, nên mình đổi thành chọn nhiều.
+Đọc lại: L9 tr. 6–7, 20
+
+Câu 39. Khi nói một giải thuật tìm kiếm là tối ưu (optimal), nghĩa là độ phức tạp về thời gian của nó là nhỏ nhất.
+A. Sai
+B. Đúng
+Đáp án: A
+Chủ đề: Tìm kiếm cơ bản
+Loại: Hiểu
+Giải thích: Slide định nghĩa tính tối ưu là đảm bảo tìm được lời giải có **chi phí thấp nhất**. Nó nói về chất lượng lời giải, không nói về thời gian chạy. Ví dụ UCS tối ưu, nhưng có khi chạy lâu hơn BFS.
+Đọc lại: L3 tr. 28; TLĐ tr. 47
+
+Câu 40. Cỡ áo phông (S, M, L, XL) là biến thuộc kiểu nào?
+A. Định danh, không có thứ tự (categorical, nominal)
+B. Số, rời rạc (numeric, discrete)
+C. Định danh, có thứ tự (categorical, ordinal)
+D. Số, liên tục (numeric, continuous)
+Đáp án: C
+Chủ đề: Học máy
+Loại: Hiểu
+Giải thích: Slide chỉ chia thuộc tính thành kiểu số và kiểu định danh, không nói tới có thứ tự hay không, nên phần này là mình thêm từ ngoài tài liệu. S, M, L, XL là nhãn chứ không phải số đo, nên là kiểu định danh. Các nhãn này xếp được từ nhỏ tới lớn, nên là có thứ tự (ordinal). Màu áo thì không xếp được, nên là nominal.
+Đọc lại: Ngoài tài liệu; gần nhất là L13 tr. 12–14
