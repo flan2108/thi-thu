@@ -27,15 +27,18 @@ const same = (name, got, want) => check(name, JSON.stringify(got) === JSON.strin
   const [server, local] = process.argv[2] ? [null, process.argv[2]] : await serve();
   const base = local.replace(/\/?$/, '/'), EXAM = 'it3160-1';
   const exam = parseExam(fs.readFileSync(path.join(ROOT, `exams/${EXAM}.txt`), 'utf8')).exam, n = exam.questions.length;
-  const listed = JSON.parse(fs.readFileSync(path.join(ROOT, 'exams/index.json'), 'utf8')).map((id) => parseExam(fs.readFileSync(path.join(ROOT, `exams/${id}.txt`), 'utf8')).exam.title);
+  const listed = JSON.parse(fs.readFileSync(path.join(ROOT, 'exams/index.json'), 'utf8')).map((id) => ({ id, ...parseExam(fs.readFileSync(path.join(ROOT, `exams/${id}.txt`), 'utf8')).exam }));
+  const codeOf = (subject) => subject.match(/\(([^)]+)\)/)?.[1] ?? '', codes = [...new Set(listed.map((e) => codeOf(e.subject)).filter(Boolean))], [CODE] = codes;
+  const day = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10), DATES = Object.fromEntries(codes.map((c, i) => [c, `${day(i + 2)} 07:00`])); // real dates pass, the tests should not notice
   const browser = await chromium.launch(), noise = [];
 
   // Every section gets a clean browser profile, so they can run side by side. ONLY="two tabs" runs one of them.
   const sections = [];
   const section = (name, run, options) => { if (!process.env.ONLY || name.includes(process.env.ONLY)) sections.push(() => runSection(name, run, options)); };
-  async function runSection(name, run, options = {}) {
+  async function runSection(name, run, { dates = DATES, ...options } = {}) {
     const context = await browser.newContext({ viewport: { width: 1366, height: 768 }, timezoneId: 'Asia/Ho_Chi_Minh', permissions: ['clipboard-read', 'clipboard-write'], ...options });
     context.setDefaultTimeout(process.argv[2] ? 15000 : 6000);
+    await context.route('**/exams/lich-thi.json', (r) => r.fulfill({ json: dates }));
     const open = async (hash = '') => {
       const page = await context.newPage();
       page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) noise.push(`${name}: ${m.text()}`); });
@@ -46,6 +49,8 @@ const same = (name, got, want) => check(name, JSON.stringify(got) === JSON.strin
     try { await run(open, context); } catch (e) { check(`${name}: finished`, false, `${e.message.split('\n').slice(0, 4).join(' | ')} ${e.stack.match(/flow\.cjs:\d+/g)?.at(-1) ?? ''}`); }
     await context.close(); console.log(`done: ${name}`);
   }
+  const ids = (page) => page.$$eval('.subject[open] .exam-row h3 a', (e) => e.map((x) => x.getAttribute('href').split('/').at(-1)));
+  const enter = (page) => page.click(`.exam-row .btn[href="#/de/${EXAM}"]`);
   const Q = (i) => `#cau-${i}`;
   const pick = (page, i, key) => page.click(`${Q(i)} label[for="c${i}${key}"]`);
   const send = async (page, i, key) => { await pick(page, i, key); await page.click(`${Q(i)} [data-do=send]`); };
@@ -58,8 +63,8 @@ const same = (name, got, want) => check(name, JSON.stringify(got) === JSON.strin
 
   section('sit the exam', async (open) => {
     const page = await open();
-    same('home lists the exam, the sample last', await page.$$eval('.exam-card h2', (e) => e.map((x) => x.textContent)), [...listed.filter((t) => t !== 'Đề mẫu để thử trang'), 'Đề mẫu để thử trang']);
-    await page.click('text=Vào thi'); await page.waitForSelector('.timed');
+    same('home lists every exam by subject, the sample last', await ids(page), [...codes.flatMap((c) => listed.filter((e) => codeOf(e.subject) === c)), ...listed.filter((e) => !codeOf(e.subject))].map((e) => e.id));
+    await enter(page); await page.waitForSelector('.timed');
     check('start page says how long', (await page.textContent('.timed h2')).includes(`${exam.minutes} phút`));
     check('no question is shown before the start', !(await page.textContent('main')).includes(exam.questions[0].stem.slice(0, 20)));
     const t0 = Date.now(); await start(page);
@@ -129,11 +134,11 @@ const same = (name, got, want) => check(name, JSON.stringify(got) === JSON.strin
     same('right answers marked on every question', await page.$$eval('.review .problem', (e) => e.map((x) => [...x.querySelectorAll('.key b')].map((b) => b.textContent[0]).join(''))), exam.questions.map((q) => q.answer));
     same('topics and pages to read again', await page.$$eval('.stats table:first-of-type >> nth=0', () => 0).catch(() => 0) || await page.$eval('.stats table', (t) => [...t.tBodies[0].rows].map((r) => r.cells[0].textContent)), exam.topicReview.map((t) => t.name));
 
-    await page.click('text=Về danh sách đề'); check('home shows the last score', (await page.textContent('.exam-card')).includes(`Đã thi 1 lần, gần nhất 2/${n} điểm`));
+    await page.click('text=Về danh sách đề'); check('home shows the last score', (await page.textContent('.exam-row')).includes(`Đã thi 1 lần, gần nhất 2/${n} điểm`));
     await page.click('text=Thi lại'); await page.click('.tabs >> text=Kết quả'); await page.waitForSelector('tbody tr'); same('results tab', await page.$$eval('tbody tr', (e) => e.length), 1);
     await page.click('text=Xem lại'); await page.click('[data-do=remove-result]'); await page.click('dialog button[value=no]');
     same('delete can be called off', (await saved(page, 'history')).length, 1);
-    await page.click('[data-do=remove-result]'); await page.click('dialog button[value=yes]'); await page.waitForSelector('.exam-card');
+    await page.click('[data-do=remove-result]'); await page.click('dialog button[value=yes]'); await page.waitForSelector('.exam-row');
     same('result deleted', (await saved(page, 'history')).length, 0);
   });
 
@@ -216,8 +221,8 @@ const same = (name, got, want) => check(name, JSON.stringify(got) === JSON.strin
     await page.reload(); await page.waitForSelector('.score'); check('still there after a reload', await page.$eval('.review, .stats', () => true));
     await page.click('text=Thi lại đề này'); const [download] = await Promise.all([page.waitForEvent('download'), page.click('[data-do=download-exam]')]);
     same('file can be taken back out', fs.readFileSync(await download.path(), 'utf8'), OWN);
-    await page.click('[data-do=remove-exam]'); await page.click('dialog button[value=yes]'); await page.waitForSelector('.exam-card');
-    same('exam deleted, result kept', [(await saved(page, 'exams')).length, (await saved(page, 'history')).length, await page.$$eval('.exam-card', (e) => e.length)], [0, 1, listed.length]);
+    await page.click('[data-do=remove-exam]'); await page.click('dialog button[value=yes]'); await page.waitForSelector('.exam-row');
+    same('exam deleted, result kept', [(await saved(page, 'exams')).length, (await saved(page, 'history')).length, await page.$$eval('.exam-row', (e) => e.length)], [0, 1, listed.length]);
     await page.click('.side a[href^="#/ket-qua/"]'); await page.waitForSelector('.score'); check('old result opens without the exam', (await page.textContent('main')).includes('không còn trên máy') && (await page.textContent('#message')).startsWith('chấm bài 9'));
 
     await page.goto(`${base}#/them-de`); await page.click('text=Không có file'); await page.fill('#paste', fs.readFileSync(path.join(ROOT, 'exams/mau.txt'), 'utf8')); await page.click('[data-do=check-paste]');
@@ -246,10 +251,38 @@ const same = (name, got, want) => check(name, JSON.stringify(got) === JSON.strin
     check('text for the study chat', (await page.textContent('#message')).startsWith('chấm bài 8: 1"0X0038" 2"<b>\'2\'</b>"? 3- 4A Bắt đầu'), await page.textContent('#message'));
     await page.click('[data-filter=all]');
     same('review shows both answers as text', await page.$$eval('.review .problem', (e) => e.slice(0, 3).map((x) => [...x.querySelectorAll('.field')].map((f) => f.className.replace('field ', '') + ':' + f.textContent))), [['key:0X0038Bạn điền'], ['miss:<b>"2"</b>Bạn điền', 'key:2.5Đáp án'], ['miss:3Bạn điền', 'key:3Đáp án']]);
-    await page.goto(`${base}#/`); await page.click('.exam-card:has-text("Đề điền") >> text=Thi lại'); await page.click('.options summary'); await page.check('#opt-resend'); await start(page);
+    await page.goto(`${base}#/`); await page.click('.exam-row:has-text("Đề điền") >> text=Thi lại'); await page.click('.options summary'); await page.check('#opt-resend'); await start(page);
     await page.fill(box, '1'); await page.click(button); await page.fill(box, '56'); check('changed after sending: old one still counts', (await page.textContent(`${Q(0)} .note`)).startsWith('Đang tính 1. Bấm “Gửi” để đổi sang 56'));
     await page.click(button); await submit(page); check('the last one sent counts', (await page.textContent('.score')).startsWith('1/4'));
   });
+
+  section('finding an exam', async (open) => {
+    const page = await open(), list = () => ids(page), of = (c) => listed.filter((e) => codeOf(e.subject) === c).map((e) => e.id), last = codes.at(-1);
+    same('nearest real exam first', await page.$$eval('.subject .code', (e) => e.map((x) => x.textContent)), codes);
+    await page.click('#find'); await page.keyboard.type(last.toLowerCase()); same('by subject code', await list(), of(last)); same('the box keeps the cursor', await page.evaluate(() => document.activeElement.id), 'find');
+    await page.fill('#find', 'nhap mon tri tue'); same('by name, typed without accents', await list(), of('IT3160'));
+    await page.fill('#find', 'lan 2 it3160'); same('words in any order', await list(), ['it3160-2']);
+    await page.fill('#find', 'khong co de nay'); check('says so when nothing fits', (await page.textContent('#exams')).includes('Không có đề nào khớp'));
+    await page.fill('#find', ''); await page.click('[data-show=done]'); same('nothing sat yet', await list(), []);
+    await page.goto(`${base}#/de/${EXAM}`); await start(page); await submit(page); await page.goto(`${base}#/`); await page.waitForSelector('.exam-row');
+    same('the filter stays on', [await list(), await page.getAttribute('[data-show=done]', 'aria-pressed')], [[EXAM], 'true']);
+    await page.click('[data-show=todo]'); check('not sat yet', !(await list()).includes(EXAM) && (await list()).length === listed.length - 1);
+    check('a recent result names its subject', (await page.textContent('.side a[href^="#/ket-qua/"]')).startsWith(`${CODE} `));
+    await page.goto(`${base}#/them-de`); await page.click('text=Không có file'); await page.fill('#paste', `# Đề của mình\nMôn: ${listed.find((e) => codeOf(e.subject) === last).subject.replace(/\s*\(.*/, '')}\n\nCâu 1. Mấy?\nĐiền: 1\n`); await page.click('[data-do=check-paste]'); await page.click('[data-do=save-exam]'); await page.waitForSelector('[data-do=start]');
+    await page.goto(`${base}#/`); await page.waitForSelector('#find'); await page.click('[data-show=all]'); same('an own exam joins its subject', [await page.$$eval('.subject', (e) => e.length), (await page.textContent(`.subject:has-text("${last}")`)).includes('Đề bạn thêm')], [codes.length + 1, true]);
+  });
+
+  section('subject already sat', async (open) => {
+    const page = await open(), shown = () => page.$$eval('.subject', (e) => e.map((x) => [x.querySelector('.code')?.textContent ?? '', x.open]));
+    same('goes to the end, folded, before the sample', await shown(), [...codes.slice(1).map((c) => [c, true]), [CODE, false], ['', true]]);
+    check('says when it was', (await page.textContent('.subject:not([open]) summary')).includes('Đã thi'));
+    await page.click('.subject:not([open]) summary'); check('opens with a click', await page.isVisible(`.exam-row a[href="#/de/${EXAM}"]`));
+    await page.fill('#find', CODE); same('a search opens it', await shown(), [[CODE, true]]);
+  }, { dates: { ...DATES, [CODE]: `${day(-1)} 07:00` } });
+
+  section('no exam dates', async (open) => {
+    const page = await open(); same('subjects in the order of the list', await page.$$eval('.subject .code', (e) => e.map((x) => x.textContent)), codes); same('and no date shown', await page.$$eval('.subject .when', (e) => e.length), 0);
+  }, { dates: {} });
 
   section('two tabs', async (open) => {
     const a = await open(`#/de/${EXAM}`); await start(a); const b = await open('#/thi');
@@ -257,19 +290,19 @@ const same = (name, got, want) => check(name, JSON.stringify(got) === JSON.strin
     await send(b, 1, right(1)); await a.waitForFunction(() => document.querySelectorAll('#board .done').length === 2);
     await submit(a); await b.waitForSelector('.score'); same('one result', [(await saved(b, 'history')).length, (await saved(b, 'history'))[0].score], [1, 2]);
     await a.goto(`${base}#/de/${EXAM}`); await start(a); await b.waitForSelector('.exam-timer'); await b.goto(`${base}#/thi`); await b.waitForSelector(Q(0));
-    await a.click('.turn-in'); await a.click('[data-do=discard]'); await a.click('dialog button[value=yes]'); await b.waitForSelector('.exam-card');
+    await a.click('.turn-in'); await a.click('[data-do=discard]'); await a.click('dialog button[value=yes]'); await b.waitForSelector('.exam-row');
     same('called off in one tab, gone in both', [await saved(b, 'running'), (await saved(b, 'history')).length, await b.$$eval('.exam-timer', (e) => e.length)], [null, 1, 0]);
   });
 
   section('sample exam and calling an exam off', async (open) => {
     const page = await open(), sample = parseExam(fs.readFileSync(path.join(ROOT, 'exams/mau.txt'), 'utf8')).exam;
-    await page.click('.exam-card:has-text("Đề mẫu") .btn'); await page.waitForSelector('.timed'); await start(page);
+    await page.click('.exam-row:has-text("Đề mẫu") .btn'); await page.waitForSelector('.timed'); await start(page);
     for (const [i, q] of sample.questions.entries()) { if (q.fill) await page.fill(`${Q(i)} input`, q.fill[0]); else for (const k of q.answer) await pick(page, i, k); await page.click(`${Q(i)} [data-do=send]`); }
     await submit(page); same('sample: full marks, points per question', (await page.textContent('.score')).startsWith('5/5'), true);
     await page.goto(`${base}#/de/${EXAM}`); await start(page); await send(page, 0, wrong(0)); await page.click('.turn-in'); await page.waitForSelector('[data-do=discard]');
     await page.click('[data-do=discard]'); await page.click('dialog button[value=no]'); check('can change your mind', !!(await saved(page, 'running')));
-    await page.click('[data-do=discard]'); await page.click('dialog button[value=yes]'); await page.waitForSelector('.exam-card');
-    same('nothing graded, nothing shown', [await saved(page, 'running'), (await saved(page, 'history')).length, (await page.textContent('.exam-card >> nth=0')).includes('Chưa thi')], [null, 1, true]);
+    await page.click('[data-do=discard]'); await page.click('dialog button[value=yes]'); await page.waitForSelector('.exam-row');
+    same('nothing graded, nothing shown', [await saved(page, 'running'), (await saved(page, 'history')).length, (await page.textContent('.exam-row >> nth=0')).includes('Chưa thi')], [null, 1, true]);
   });
 
   section('browser that cannot store anything', async (open, context) => {
@@ -298,7 +331,7 @@ const same = (name, got, want) => check(name, JSON.stringify(got) === JSON.strin
   for (const [name, viewport] of [['phone', { width: 390, height: 844 }], ['tablet', { width: 900, height: 1100 }], ['small laptop', { width: 1280, height: 640 }]]) {
     section(name, async (open) => {
       const page = await open(), fits = async (where) => check(`${where} fits the width`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      await fits('home'); await page.click('text=Vào thi'); await page.waitForSelector('.timed'); await fits('start page'); await start(page); await fits('exam');
+      await fits('home'); await enter(page); await page.waitForSelector('.timed'); await fits('start page'); await start(page); await fits('exam');
       const folded = viewport.width <= 1000; same('board folded', await page.$eval('.board details', (d) => !d.open), folded);
       await send(page, 0, right(0));
       if (folded) { await page.evaluate(() => scrollTo(0, 3000)); await page.click('.board summary'); }

@@ -1,0 +1,874 @@
+# Đề thi thử lần 1
+Môn: Cơ sở dữ liệu (IT3090)
+Thời gian: 60 phút
+Bài: 1
+Ghi chú: Gõ lại từ đề cuối kỳ 20251 môn IT3090 (đề D), 40 câu. In đậm là khóa chính, in nghiêng là khóa ngoài. Mỗi câu chọn một phương án đúng nhất, hợp lý nhất. Không dùng tài liệu.
+Về đáp án: Đề gốc không có đáp án chính thức, đáp án ở đây do Claude giải. Câu phụ thuộc hàm và đại số đã tính lại bằng chương trình, câu SQL đã chạy thử trên PostgreSQL, riêng câu 27 (trigger) viết cho SQL Server nên chỉ đối chiếu với slide. Câu 7: các phương án B, C, D trong đề gốc ghi MaMon, trong khi bảng DangKy có cột MaMH. Mình sửa thành MaMH. Câu 9: đề gốc in nghiêng cả MaMH trong bảng Diem, nhưng đề không có bảng môn học để tham chiếu, nên mình chỉ để MaSV in nghiêng. Câu 14: đổi phương án A, lý do ghi ở lời giải câu đó. Trong phần Đọc lại, "bg 05" là bài giảng số 05 của bộ slide IT3090(E), "Ch4", "Ch9" là slide của thầy Nguyễn Hồng Phương.
+Đọc lại chủ đề:
+- Phụ thuộc hàm, khóa: Giáo trình 3 chương 5; bg 07
+- Dạng chuẩn, phép tách: Giáo trình 3 chương 6; bg 08
+- SQL: Giáo trình 2 chương 3, 4; bg 04, 05
+- Đại số quan hệ: Giáo trình 1 chương 2; bg 03
+- ER, khóa ngoài: Giáo trình 1 mục 1.2; Giáo trình 4 chương 7; bg 06
+- Phân quyền: Giáo trình 4 mục 8.3; bg 05 tr. 51–54
+- Trigger: Giáo trình 4 mục 8.2; bg 13 Constraints tr. 24–29
+- Giao dịch: Giáo trình 4 mục 9.3 đến 9.5; Ch9 thầy Phương
+- Chỉ mục: Giáo trình 4 mục 9.1, 9.2; bg 10
+
+Câu 1. Cho cơ sở dữ liệu gồm các quan hệ sau:
+Khoa(**MaKhoa**, TenKhoa)
+Lop(**MaLop**, TenLop, *MaKhoa*)
+SinhVien(**MaSV**, HoTen, NgaySinh, *MaLop*)
+DangKy(**​*MaSV*, MaMH, HocKy, NamHoc**, Diem)
+
+Chọn câu lệnh SQL đúng để cập nhật mã lớp từ 'IT01A1' sang 'IT01A2' cho sinh viên có mã 'SV001'.
+A.
+```
+UPDATE Lop
+SET MaLop = 'IT01A2'
+WHERE MaSV = 'SV001';
+```
+B.
+```
+UPDATE SinhVien
+SET Lop = 'IT01A2'
+WHERE MaSV = 'SV001';
+```
+C.
+```
+UPDATE SinhVien sv
+JOIN Lop l ON sv.MaLop = l.MaLop
+SET sv.MaLop = 'IT01A2'
+WHERE sv.MaSV = 'SV001';
+```
+D.
+```
+UPDATE SinhVien
+SET MaLop = 'IT01A2'
+WHERE MaSV = 'SV001';
+```
+Đáp án: D
+Chủ đề: SQL
+Loại: Vận dụng
+Giải thích: Mã lớp của một sinh viên nằm ở cột MaLop của bảng SinhVien, nên chỉ cần UPDATE đúng bảng đó.
+A sửa nhầm bảng Lop, mà Lop không có cột MaSV. B sai tên cột: SinhVien có MaLop, không có cột Lop. C nối thêm bảng Lop là thừa, và UPDATE … JOIN … SET là cách viết của MySQL, không đúng với cú pháp trong slide hay SQL Server.
+Đọc lại: Giáo trình 2 mục 3.5; bg 04 tr. 28
+
+Câu 2. Cho cơ sở dữ liệu gồm các quan hệ sau:
+Khoa(**MaKhoa**, TenKhoa)
+Lop(**MaLop**, TenLop, *MaKhoa*)
+SinhVien(**MaSV**, HoTen, NgaySinh, *MaLop*)
+DangKy(**​*MaSV*, MaMH, HocKy, NamHoc**, Diem)
+
+Chọn câu lệnh SQL đúng để liệt kê mã sinh viên và họ tên các sinh viên thuộc khoa có tên 'CNTT'.
+A.
+```
+SELECT sv.MaSV, sv.HoTen
+FROM SinhVien sv
+JOIN Khoa k ON sv.MaKhoa = k.MaKhoa
+WHERE k.TenKhoa = N'CNTT';
+```
+B.
+```
+SELECT sv.MaSV, sv.HoTen
+FROM SinhVien sv
+JOIN Lop l ON sv.MaLop = l.MaLop
+JOIN Khoa k ON l.MaKhoa = k.MaKhoa
+WHERE k.TenKhoa = N'CNTT';
+```
+C.
+```
+SELECT MaSV, HoTen
+FROM SinhVien
+WHERE MaKhoa IN (SELECT MaKhoa FROM Khoa
+                 WHERE TenKhoa = N'CNTT');
+```
+D.
+```
+SELECT sv.MaSV, sv.HoTen
+FROM Khoa k
+JOIN DangKy dk ON k.MaKhoa = dk.MaKhoa
+JOIN SinhVien sv ON dk.MaSV = sv.MaSV
+WHERE k.TenKhoa = N'CNTT';
+```
+Đáp án: B
+Chủ đề: SQL
+Loại: Vận dụng
+Giải thích: SinhVien không có cột MaKhoa. Muốn đi từ SinhVien sang Khoa phải qua Lop: SinhVien.MaLop nối Lop, rồi Lop.MaKhoa nối Khoa.
+A và C dùng SinhVien.MaKhoa, D dùng DangKy.MaKhoa, cả ba cột này đều không tồn tại nên báo lỗi.
+Đọc lại: Giáo trình 2 mục 4.3; bg 05 tr. 12–16
+
+Câu 3. Cho cơ sở dữ liệu gồm các quan hệ sau:
+Khoa(**MaKhoa**, TenKhoa)
+Lop(**MaLop**, TenLop, *MaKhoa*)
+SinhVien(**MaSV**, HoTen, NgaySinh, *MaLop*)
+DangKy(**​*MaSV*, MaMH, HocKy, NamHoc**, Diem)
+
+Chọn câu lệnh SQL đúng để xóa sinh viên 'SV001' mà không vi phạm khóa ngoại (giả sử sinh viên này có thể đã có bản ghi trong DangKy, và không dùng tuỳ chọn ON DELETE CASCADE khi tạo bảng).
+A.
+```
+DELETE FROM SinhVien
+WHERE MaSV = 'SV001';
+```
+B.
+```
+DELETE FROM DangKy
+WHERE MaSV = 'SV001';
+```
+C.
+```
+DELETE SinhVien
+FROM SinhVien sv
+JOIN DangKy dk ON sv.MaSV = dk.MaSV
+WHERE sv.MaSV = 'SV001';
+```
+D.
+```
+DELETE FROM DangKy
+WHERE MaSV = 'SV001';
+DELETE FROM SinhVien
+WHERE MaSV = 'SV001';
+```
+Đáp án: D
+Chủ đề: SQL
+Loại: Hiểu
+Giải thích: DangKy trỏ tới SinhVien. Không có CASCADE thì phải xóa các dòng ở bảng con (DangKy) trước, rồi mới xóa được dòng ở bảng cha (SinhVien).
+A và C bị từ chối nếu sinh viên đã có đăng ký. C còn không xóa được gì nếu sinh viên chưa đăng ký môn nào. B mới xóa đăng ký, sinh viên vẫn còn.
+Đọc lại: Giáo trình 2 mục 3.3; bg 04 tr. 20, 29
+
+Câu 4. Cho cơ sở dữ liệu gồm các quan hệ sau:
+Khoa(**MaKhoa**, TenKhoa)
+Lop(**MaLop**, TenLop, *MaKhoa*)
+SinhVien(**MaSV**, HoTen, NgaySinh, *MaLop*)
+DangKy(**​*MaSV*, MaMH, HocKy, NamHoc**, Diem)
+
+Chọn câu SQL đúng để đếm số sinh viên của từng khoa (trả về MaKhoa, TenKhoa, SoSV).
+A.
+```
+SELECT k.MaKhoa, k.TenKhoa,
+       COUNT(*) AS SoSV
+FROM Khoa k
+JOIN SinhVien sv ON k.MaKhoa = sv.MaKhoa
+GROUP BY k.MaKhoa, k.TenKhoa;
+```
+B.
+```
+SELECT k.MaKhoa, k.TenKhoa,
+       COUNT(*) AS SoSV
+FROM Khoa k
+JOIN Lop l ON k.MaKhoa = l.MaKhoa
+JOIN SinhVien sv ON sv.MaLop = l.MaLop
+GROUP BY k.MaKhoa, k.TenKhoa;
+```
+C.
+```
+SELECT k.MaKhoa, k.TenKhoa,
+       COUNT(sv.MaSV) AS SoSV
+FROM Khoa k, Lop l, SinhVien sv
+WHERE k.MaKhoa = sv.MaKhoa
+  AND sv.MaLop = l.MaLop
+GROUP BY k.MaKhoa;
+```
+D.
+```
+SELECT MaKhoa, TenKhoa, COUNT(MaSV) AS SoSV
+FROM Khoa
+GROUP BY MaKhoa, TenKhoa;
+```
+Đáp án: B
+Chủ đề: SQL
+Loại: Vận dụng
+Giải thích: Phải nối đủ Khoa, Lop, SinhVien rồi gom nhóm theo khoa. Mỗi dòng sau khi nối là một sinh viên nên COUNT(\*) chính là số sinh viên.
+A và C dùng cột SinhVien.MaKhoa không có. C còn thiếu TenKhoa trong GROUP BY. D chỉ lấy bảng Khoa, không có cột MaSV.
+Đọc lại: Giáo trình 2 mục 4.4; bg 05 tr. 32–33
+
+Câu 5. Cho cơ sở dữ liệu gồm các quan hệ sau:
+Khoa(**MaKhoa**, TenKhoa)
+Lop(**MaLop**, TenLop, *MaKhoa*)
+SinhVien(**MaSV**, HoTen, NgaySinh, *MaLop*)
+DangKy(**​*MaSV*, MaMH, HocKy, NamHoc**, Diem)
+
+Chọn câu SQL đúng để liệt kê MaSV, HoTen của sinh viên chưa đăng ký môn nào (không có bản ghi trong DangKy).
+A.
+```
+SELECT sv.MaSV, sv.HoTen
+FROM SinhVien sv
+WHERE sv.MaSV NOT IN
+      (SELECT MaSV FROM DangKy);
+```
+B.
+```
+SELECT sv.MaSV, sv.HoTen
+FROM SinhVien sv
+JOIN DangKy dk ON sv.MaSV = dk.MaSV
+WHERE dk.MaSV IS NULL;
+```
+C.
+```
+SELECT sv.MaSV, sv.HoTen
+FROM SinhVien sv
+WHERE EXISTS (SELECT 1 FROM DangKy dk
+              WHERE dk.MaSV = sv.MaSV);
+```
+D.
+```
+SELECT sv.MaSV, sv.HoTen
+FROM DangKy dk
+RIGHT JOIN SinhVien sv ON dk.MaSV = sv.MaSV
+WHERE dk.MaSV <> NULL;
+```
+Đáp án: A
+Chủ đề: SQL
+Loại: Hiểu
+Giải thích: A đọc đúng như đề: sinh viên có mã không nằm trong danh sách mã của DangKy. MaSV thuộc khóa chính của DangKy nên không có NULL, NOT IN dùng an toàn.
+B gần đúng nhưng JOIN thường đã bỏ hết sinh viên không khớp, nên không còn dòng nào có dk.MaSV NULL. Muốn dùng cách này phải là LEFT JOIN. C ra sinh viên đã đăng ký. D so sánh với NULL bằng dấu <> luôn ra UNKNOWN, kết quả rỗng.
+Đọc lại: Giáo trình 2 mục 4.2, 4.3, 4.5; bg 05 tr. 18–23
+
+Câu 6. Cho cơ sở dữ liệu gồm các quan hệ sau:
+Khoa(**MaKhoa**, TenKhoa)
+Lop(**MaLop**, TenLop, *MaKhoa*)
+SinhVien(**MaSV**, HoTen, NgaySinh, *MaLop*)
+DangKy(**​*MaSV*, MaMH, HocKy, NamHoc**, Diem)
+
+Chọn câu SQL đúng để liệt kê MaSV, HoTen của sinh viên đăng ký ít nhất 2 môn trong cùng học kỳ 1 năm 2024.
+A.
+```
+SELECT sv.MaSV, sv.HoTen
+FROM SinhVien sv
+JOIN DangKy dk ON sv.MaSV = dk.MaSV
+WHERE dk.HocKy = 1 AND dk.NamHoc = 2024
+GROUP BY sv.MaSV, sv.HoTen
+HAVING COUNT(*) >= 2;
+```
+B.
+```
+SELECT sv.MaSV, sv.HoTen
+FROM SinhVien sv
+WHERE sv.MaSV IN (
+  SELECT MaSV
+  FROM DangKy
+  WHERE HocKy = 1 OR NamHoc = 2024
+  GROUP BY MaSV
+  HAVING COUNT(*) >= 2
+);
+```
+C.
+```
+SELECT sv.MaSV, sv.HoTen
+FROM SinhVien sv
+JOIN DangKy dk ON sv.MaSV = dk.MaSV
+WHERE dk.HocKy = 1 AND dk.NamHoc = 2024
+HAVING COUNT(*) >= 2;
+```
+D.
+```
+SELECT sv.MaSV, sv.HoTen
+FROM SinhVien sv
+WHERE NOT EXISTS (
+  SELECT 1 FROM DangKy dk
+  WHERE dk.MaSV = sv.MaSV
+    AND dk.HocKy = 1 AND dk.NamHoc = 2024
+  GROUP BY dk.MaSV HAVING COUNT(*) >= 2);
+```
+Đáp án: A
+Chủ đề: SQL
+Loại: Vận dụng
+Giải thích: Lọc học kỳ và năm ở WHERE, gom theo sinh viên, rồi lọc nhóm có từ 2 dòng ở HAVING.
+B dùng OR nên tính cả kỳ 1 của năm khác và kỳ 2 của năm 2024. C thiếu GROUP BY, cột MaSV không nằm trong nhóm nào nên báo lỗi. D có NOT EXISTS nên ra đúng những người còn lại.
+Đọc lại: Giáo trình 2 mục 4.4; bg 05 tr. 34–36
+
+Câu 7. Cho cơ sở dữ liệu gồm các quan hệ sau:
+Khoa(**MaKhoa**, TenKhoa)
+Lop(**MaLop**, TenLop, *MaKhoa*)
+SinhVien(**MaSV**, HoTen, NgaySinh, *MaLop*)
+DangKy(**​*MaSV*, MaMH, HocKy, NamHoc**, Diem)
+
+Chọn câu SQL đúng để thêm bản ghi đăng ký cho sinh viên SV001 học môn DBI001 học kỳ 1 năm 2024 với điểm chưa có (NULL). (Giả sử SV001 đã tồn tại trong SinhVien.)
+A.
+```
+INSERT INTO DangKy
+VALUES ('SV001', 'DBI001', 1, 2024);
+```
+B.
+```
+INSERT INTO DangKy(MaSV, MaMH, HocKy, NamHoc)
+VALUES ('SV001', 'DBI001', 1, 2024, NULL);
+```
+C.
+```
+INSERT INTO DangKy(MaSV, MaMH, HocKy, NamHoc, Diem)
+VALUES ('SV001', 'DBI001', 1, NULL, 2024);
+```
+D.
+```
+INSERT INTO DangKy(MaSV, MaMH, HocKy, NamHoc, Diem)
+VALUES ('SV001', 'DBI001', 1, 2024, NULL);
+```
+Đáp án: D
+Chủ đề: SQL
+Loại: Vận dụng
+Giải thích: D liệt kê 5 cột, 5 giá trị, đúng thứ tự.
+B có 4 cột mà 5 giá trị. C đặt NULL vào NamHoc (thuộc khóa chính, không được NULL) và 2024 vào Diem. A chỉ có 4 giá trị cho bảng 5 cột: SQL Server báo lỗi. Riêng PostgreSQL vẫn nhận và tự điền NULL, nhưng đề này viết theo SQL Server và D vẫn là câu đúng nhất.
+Đọc lại: Giáo trình 2 mục 3.5; bg 04 tr. 27
+
+Câu 8. Phát biểu nào sau đây là sai về khóa ngoài (foreign key)?
+A. Một bảng có thể có nhiều khóa ngoài.
+B. Giá trị khóa ngoài có thể NULL nếu thuộc tính cho phép NULL.
+C. Thuộc tính tham gia khóa ngoài không được phép đồng thời thuộc khóa chính của chính bảng đó.
+D. Khóa ngoài tham chiếu đến khóa chính hoặc khóa ứng viên (candidate key) của bảng được tham chiếu.
+Đáp án: C
+Chủ đề: ER, khóa ngoài
+Loại: Hiểu
+Giải thích: Một cột vừa là khóa ngoài vừa thuộc khóa chính là chuyện bình thường: MaSV trong DangKy ở đầu đề này chính là như vậy. Ba câu còn lại đều đúng, câu D vì khóa ngoài trỏ được tới cả cột UNIQUE.
+Đọc lại: Giáo trình 1 mục 1.2; Giáo trình 4 mục 8.1; bg 13 Constraints tr. 11
+
+Câu 9. Cho cơ sở dữ liệu:
+Lop(**MaLop**, TenLop)
+SinhVien(**MaSV**, HoTen, *MaLop*)
+Diem(**​*MaSV*, MaMH**, DiemSo)
+Chọn biểu thức đại số quan hệ mô tả: "Liệt kê TenLop của những sinh viên có HoTen = 'Tran Minh' và DiemSo ≥ 9".
+A. $π_{TenLop}(σ_{HoTen='Tran Minh'}(SinhVien) - σ_{DiemSo≥9}(Diem) × Lop)$
+B. $π_{TenLop}(σ_{HoTen='Tran Minh'}(Lop) ⋈ σ_{DiemSo≥9}(Diem) ⋈ SinhVien)$
+C. $π_{TenLop}(σ_{HoTen='Tran Minh'}(π_{HoTen}(SinhVien)) ⋈ Diem ⋈ Lop)$
+D. $π_{TenLop}(σ_{HoTen='Tran Minh'}(SinhVien) ⋈_{MaSV} σ_{DiemSo≥9}(Diem) ⋈_{MaLop} Lop)$
+Đáp án: D
+Chủ đề: Đại số quan hệ
+Loại: Hiểu
+Giải thích: D lọc đúng bảng (HoTen ở SinhVien, DiemSo ở Diem), rồi nối SinhVien với Diem qua MaSV, nối Lop qua MaLop.
+A trừ hai bảng khác cột, không khả hợp. B lọc HoTen trên bảng Lop, mà Lop không có cột đó. C chiếu lấy mỗi HoTen nên mất MaSV và MaLop, không còn gì để nối đúng.
+Đọc lại: Giáo trình 1 mục 2.1, 2.3; bg 03 tr. 15–19
+
+Câu 10. Cho hai quan hệ DangKy và TroGiang:
+DangKy
+| MaSV | MaMH | NamHoc |
+| 1 | DB | 2024 |
+| 1 | OS | 2024 |
+| 2 | DB | 2024 |
+| 2 | DB | 2023 |
+| 3 | DB | 2024 |
+TroGiang
+| MaSV | MaMH |
+| 1 | DB |
+| 3 | DB |
+| 4 | DB |
+| 2 | OS |
+Tính kết quả của biểu thức: $π_{MaSV}(σ_{NamHoc=2024}(DangKy)) ∩ π_{MaSV}(σ_{MaMH='DB'}(TroGiang))$
+A. (MaSV) = (1), (2), (3)
+B. (MaSV) = (1), (3)
+C. (MaSV) = (2), (4)
+D. (MaSV) = (1), (2), (3), (4)
+Đáp án: B
+Chủ đề: Đại số quan hệ
+Loại: Vận dụng
+Giải thích: Vế trái: các MaSV có đăng ký năm 2024 là {1, 2, 3}. Vế phải: các MaSV trợ giảng môn DB là {1, 3, 4}. Giao hai tập được {1, 3}.
+Sinh viên 2 có trợ giảng nhưng là môn OS nên không có ở vế phải.
+Đọc lại: Giáo trình 1 mục 2.2; bg 03 tr. 11
+
+Câu 11. Trong câu lệnh tạo bảng sau, lỗi cú pháp nằm ở đâu?
+```
+CREATE TABLE DonHang(
+MaDH INT PRIMARY KEY,
+NgayDat DATE NOT NULL;
+MaKH CHAR(8)
+);
+```
+A. Thiếu dấu phẩy giữa các khai báo cột
+B. Thiếu NOT NULL cho MaKH
+C. Không có lỗi
+D. Dấu chấm phẩy sau khai báo cột NgayDat
+Đáp án: D
+Chủ đề: SQL
+Loại: Hiểu
+Giải thích: Các khai báo cột ngăn nhau bằng dấu phẩy. Sau NgayDat lại là dấu chấm phẩy, máy hiểu là lệnh kết thúc ở đó.
+B không phải lỗi, cột được phép NULL. A mô tả chung chung: dấu phẩy sau MaDH vẫn có, chỗ sai cụ thể là dấu chấm phẩy, nên D đúng nhất.
+Đọc lại: Giáo trình 2 mục 3.2; bg 04 tr. 11
+
+Câu 12. Cho cây toán tử:
+![Cây toán tử: chiếu ProductName, Price trên chọn Price ≥ 200 trên Product nối Supplier theo SupplierID](data:image/png;base64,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)
+Biểu thức đúng với cây trên là:
+A. $σ_{Price≥200}(π_{ProductName,Price}(Product ⋈_{SupplierID} Supplier))$
+B. $π_{ProductName,Price}(σ_{Price≥200}(Product ⋈_{SupplierID} Supplier))$
+C. $π_{ProductName,Price}(Product) ⋈_{SupplierID} σ_{Price≥200}(Supplier)$
+D. $σ_{Price≥200}(Product) ⋈_{SupplierID} π_{ProductName,Price}(Supplier)$
+Đáp án: B
+Chủ đề: Đại số quan hệ
+Loại: Hiểu
+Giải thích: Đọc cây từ dưới lên: nối Product với Supplier trước, rồi chọn Price ≥ 200, cuối cùng chiếu. Phép ở gốc cây là phép nằm ngoài cùng, nên π ở ngoài, σ ở trong.
+A đảo thứ tự hai phép: kết quả giống nhau nhưng không phải biểu thức của cây này.
+Đọc lại: Giáo trình 1 mục 2.6; bg 11 tr. 12
+
+Câu 13. Cho sơ đồ:
+![Sơ đồ ER: SinhVien (MaSV khóa, HoTen) liên kết N–M DangKy (Diem) với MonHoc (MaMH khóa, TenMH)](data:image/png;base64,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)
+Khi chuyển sang mô hình quan hệ, cách nào sau đây là hợp lý nhất?
+A. SinhVien(**MaSV**, HoTen)
+MonHoc(**MaMH**, TenMH)
+DangKy(**​*MaSV*, *MaMH*​**, Diem)
+B. SinhVien(**MaSV**, HoTen, *MaMH*)
+MonHoc(**MaMH**, TenMH)
+C. SinhVien(**MaSV**, HoTen)
+MonHoc(**MaMH**, TenMH, *MaSV*)
+DangKy(Diem)
+D. SinhVien(**MaSV**, HoTen, Diem)
+MonHoc(**MaMH**, TenMH)
+Đáp án: A
+Chủ đề: ER, khóa ngoài
+Loại: Vận dụng
+Giải thích: Liên kết N–M phải thành một bảng riêng, khóa gồm khóa của hai bên, và thuộc tính Diem của liên kết nằm ở bảng đó.
+B chỉ cho mỗi sinh viên học một môn. C chỉ cho mỗi môn một sinh viên, còn DangKy(Diem) không biết là điểm của ai. D mất hẳn liên kết với môn học.
+Đọc lại: Giáo trình 4 mục 7.3; bg 06 tr. 27
+
+Câu 14. Cho bảng Employee(Id, Name, Dept) với Id có kiểu là INT IDENTITY(1,1). Lệnh thêm dữ liệu hợp lệ:
+A. `INSERT INTO Employee VALUES ('Lan');`
+B. `INSERT INTO Employee(Name,Dept) VALUES ('Lan','HR');`
+C. `INSERT INTO Employee(Id,Name,Dept) VALUES (1,'Lan','HR');`
+D. `INSERT INTO Employee(Dept,Name) VALUES ('Lan');`
+Đáp án: B
+Chủ đề: SQL
+Loại: Hiểu
+Giải thích: IDENTITY(1,1) nghĩa là SQL Server tự đánh số 1, 2, 3, …, nên khi thêm dòng ta bỏ cột Id ra và chỉ ghi Name, Dept.
+C tự điền Id nên bị từ chối (trừ khi bật IDENTITY_INSERT). D liệt kê 2 cột mà chỉ có 1 giá trị. A chỉ có 1 giá trị cho hai cột còn lại. Đề gốc ghi A là VALUES ('Lan','HR'), mà SQL Server vẫn chạy lệnh đó vì tự bỏ qua cột IDENTITY, thành ra hai đáp án đúng, nên mình đổi A. Nếu gặp câu gốc trong phòng thi thì vẫn chọn B, vì ghi rõ tên cột là cách chắc chắn nhất.
+Đọc lại: Giáo trình 2 mục 3.2, 3.5; bg 04 tr. 27
+
+Câu 15. Cho cơ sở dữ liệu:
+NhanVien(**MaNV**, TenNV, DiaChi, NamSinh, *MaPhong*, *MaCV*)
+PhongBan(**MaPhong**, TenPhong, DiaChi, Tel)
+CongViec(**MaCV**, TenCV, Cap, KinhPhi)
+
+Truy vấn trả về tên và tuổi hiện tại của nhân viên (tuổi = năm hiện tại − NamSinh):
+A. `SELECT TenNV, YEAR(NamSinh) AS Tuoi FROM NhanVien;`
+B. `SELECT TenNV, NamSinh - YEAR(GETDATE()) AS Tuoi FROM NhanVien;`
+C. `SELECT TenNV, YEAR(GETDATE()) - NamSinh AS Tuoi FROM NhanVien;`
+D. `SELECT TenNV, DATEPART(GETDATE()) - NamSinh AS Tuoi FROM NhanVien;`
+Đáp án: C
+Chủ đề: SQL
+Loại: Vận dụng
+Giải thích: GETDATE() là ngày giờ hiện tại, YEAR(…) lấy năm của nó, trừ NamSinh là ra tuổi.
+A lấy năm của một con số, không phải tuổi. B trừ ngược nên ra số âm. D sai cú pháp: DATEPART cần hai tham số, ví dụ DATEPART(year, GETDATE()).
+Đọc lại: Giáo trình 2 mục 3.1; bg 05 tr. 29
+
+Câu 16. Cho cơ sở dữ liệu:
+NhanVien(**MaNV**, TenNV, DiaChi, NamSinh, *MaPhong*, *MaCV*)
+PhongBan(**MaPhong**, TenPhong, DiaChi, Tel)
+CongViec(**MaCV**, TenCV, Cap, KinhPhi)
+
+Truy vấn tên nhân viên làm việc ở phòng 'Kỹ Thuật' và làm công việc 'Giám sát':
+A.
+```
+SELECT TenNV FROM NhanVien, PhongBan, CongViec
+WHERE NhanVien.MaPhong = PhongBan.MaPhong
+  AND NhanVien.MaCV = CongViec.MaCV
+  AND TenPhong = 'Kỹ Thuật' AND TenCV = 'Giám sát';
+```
+B.
+```
+SELECT TenNV FROM NhanVien
+WHERE TenPhong = 'Kỹ Thuật' AND TenCV = 'Giám sát';
+```
+C.
+```
+SELECT TenNV FROM PhongBan JOIN CongViec
+WHERE TenPhong = 'Kỹ Thuật';
+```
+D.
+```
+SELECT TenNV FROM CongViec
+WHERE TenCV = 'Giám sát';
+```
+Đáp án: A
+Chủ đề: SQL
+Loại: Vận dụng
+Giải thích: Tên phòng ở PhongBan, tên công việc ở CongViec, tên nhân viên ở NhanVien, nên phải có đủ ba bảng và hai điều kiện nối.
+B dùng TenPhong, TenCV mà không có hai bảng đó trong FROM. C và D không có bảng NhanVien nên không có cột TenNV.
+Đọc lại: Giáo trình 2 mục 4.3; bg 05 tr. 12–16
+
+Câu 17. Cho cơ sở dữ liệu:
+NhanVien(**MaNV**, TenNV, DiaChi, NamSinh, *MaPhong*, *MaCV*)
+PhongBan(**MaPhong**, TenPhong, DiaChi, Tel)
+CongViec(**MaCV**, TenCV, Cap, KinhPhi)
+
+Đưa ra tên các phòng không có nhân viên nào có địa chỉ ở 'Đà Nẵng'.
+A.
+```
+SELECT TenPhong FROM PhongBan
+WHERE MaPhong NOT IN
+  (SELECT MaPhong FROM NhanVien
+   WHERE DiaChi LIKE 'Đà Nẵng');
+```
+B.
+```
+SELECT TenPhong FROM PhongBan
+WHERE MaPhong IN
+  (SELECT MaPhong FROM NhanVien
+   WHERE DiaChi <> 'Đà Nẵng');
+```
+C.
+```
+SELECT TenPhong FROM NhanVien
+WHERE DiaChi <> 'Đà Nẵng';
+```
+D.
+```
+SELECT TenPhong FROM PhongBan
+NATURAL JOIN NhanVien
+WHERE DiaChi = 'Đà Nẵng';
+```
+Đáp án: A
+Chủ đề: SQL
+Loại: Hiểu
+Giải thích: Câu con lấy các phòng có ít nhất một người ở Đà Nẵng, NOT IN loại các phòng đó ra. LIKE không có ký tự % thì giống dấu bằng.
+B là cái bẫy chính: nó ra các phòng có ít nhất một người không ở Đà Nẵng, phòng đó vẫn có thể có người khác ở Đà Nẵng. C không có cột TenPhong. D hỏi ngược lại, và NATURAL JOIN còn khớp nhầm cả cột DiaChi có ở hai bảng.
+Đọc lại: Giáo trình 2 mục 4.5; bg 05 tr. 22
+
+Câu 18. Cho sơ đồ ER sau:
+![Sơ đồ ER: Khách hàng (MãKH khóa, TênKH, Địa chỉ) liên kết 1–N Lập với Hóa đơn (MãHĐ khóa, Ngày lập, MãKH)](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABIgAAAF4CAMAAAAIWDJPAAAAkFBMVEX////9/Pz5+vn09fT98OHy8O7v6+jm5uXV5urm4dzW3N3V1NLSzMbE1Ni2zNC1y9DDx8jFvLOutri+p5CgpaeYusGVnaCOlZi3hlqEiox5gYRwd3q3ayW1ZR1nbW9Ydn1AY2pXXmFPWV1OVVgLVWNJT1JASEs7Q0Y0PD8tNjknMDMhKi4eJyscJSkcJCgXMTd342I9AAAru0lEQVR42u2d6WKjOJRGvRQmhqSKqGkooFozwLCj7vd/u5HEYjsmXtlsf+dHVRYnMehydHUlxGIBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYDTWOrEc16N+GKcZY1kahz71XMci2vrBD23THFoQxWnOWJ7GUVAfnL5B0yNiZ4SqG/ywPHFg/Mh4wGYiYrM0kTHLj891bJPo6hM2qG46NOQt+T1ZSG1Tf8AjI7brxwU7SRH7rk10XNiI2OlQdMKPKUhydjF5ElBXOGn1DE2qmrQ59oRfj5ZJDENXFX5muJkNYlr8Sk6aI6fmA6UPutUeWR5Xh0YMXauOTePdTnVwcfsiakFGiNjRDWTYnp8UrVwintSJlMcyRbyKgN3w9G694SErDo+Y/AAdz4/SPSUl1DYeOkMynEj2HtQxje2pF24NrmvZA0WO8QAHppnVu82oywdfytnOyHL9+vWmhksdETsOK95XJk1WTl1+RMurFKbJMZwf1w7z3cdM61VHtFPhWxdfeprlC3Nnzrztu7Fl66ZXSoXLS/YysYWqESJ28K6SuFElkJA79b63t9JNN6gGqoVv68uHalTDL2VnceX4cmU4XMAlnW1atCLiwG7NbKpMqvTJCpc9Inaw0RjxpDbK2DP704Zq2DQuZWr0MDUGxeI5Q+7e6GHN5WP0xFLmOCRzeQvn3l1BZ3j88DIXQzRE7BDodljKfN0yBpjaWxM3eZgag+qJAYh5R6e/NsW41JtbvmuKZNc3727ftRmI2oKJ638mbJ8lYnVXpkKBtR3y+q4LpKk768Ro7RSsuD9RNWjJCmdGyzWWJu8KErunUFPtlP82soQEZpANuc8RsRs7lhN5ZITMTK+KYzOud5pclm4v7051eQY4m6yBcA35vdYBDF+oCB6YGit/ioglPru7anAVK1ljYP4sQ1gL+ZCjt4RN50OhQJ3Lcfm9J6I6j50AtaJpW1Z0MNqjR+xalrjo2HMgK0ILURyb2zrzpV303CPw/KqwJh+/rN2SJYN0NUbCSmcNHUyXDhUsNh49Ytc2T03SaXSwtlKuQHtWs8DrgJVuz+NThTvAn/hK1VJWDHWmV07BUiRFE7GifFS2fPCIXYlqyF2V9nv/fsw1aM6n3LmJWDFA2mAULJp0XpTkLBlwekBPWY5K0SQo4SCnftyI1ePpS42igBrPZQpNSVg+zPAlZ/GEORFhjA765xXeLWMmf4quPGKx9uARu3JKlk2fjYisrJzH+Iy3ajbQEEPPWDDZMXIP2UP/DQcmmiJi/cF0MVrEinTInUWNce2xgbR+JR5LB1tEtU2ZO9FhGaM4wmTMgBlGhrJMffCI5YPAW6sGtt33CiAjHaQ0c/0F+1WHhvHefqwZRjVqXpv8vZqkfsF6/5Xtp0vj6/0++lQXqpox6+hrxg69Spryjq5AMeq3vDYMTfxU85qtcfxqi2W4E3bsVPdLqynGXsPoTeuppr5Y2vpBi/KP9LplRQx0ZSSjRCz3UPBNOlS/w+pQNp1Z+IlEn/h11C8DRi9PisLpTbTq6AEKxvTdt6t2WUaMUTVz6hdo9TmR77/5dKEw9vXUuSydZBxMO9rB3tuoJRKhmtM0XHaoOW1GAKkqfoq2IeBe9ofAsBFrHvWl6WrnEVZ5KGfMMqrgbVpUSCyW3WsTBfaxDkaIWP7e6OrbxKBs0oCIdZWy11n+/ZDOZl7zgXvFiGBFWT7xsj+TZesOEdHd0KNqS50ZpGClvi8imxVkcUZESj5JFUXvOKyFYXMoi8V/pug0so3BnO9EJDy0XZwV0Tpj77DDiNitVfZE1Ka/tBGRmasOF9T6GxGVPAbEDkbHA6ThI5Z36sHyxAglWZ8SEb8mrbMi0kt34eeXV36WIQsnLZzz7uX4YAtW1CmRSIgqESl80KXZ2mJPRGbtoZMi4q+aIiWKvg0mk/lNk4s17o6vdotoSeva2RkR8cFZBDuMxzI/iliDx2udEslUp8o6ePdg1DdUdYioqL4RdGQC5pHpesZhqXKqVNKE2TciWtrmWRF5vrJQ/SuqXZuso0setUJULDtE5NUXn8mSuGPILM3Teui0iJbFBFUineWrsyL6/pyklYe0xSUiWhUMG8mOGbHR8ZeSoO54PObXIuoabB+JSKS9/tgRu2GMnLwimypVxK5eZdQOza6GsHLKRX9O12XJr6y8FFfhkudLjYgMm3rW0vDt2jwmK8niAhEtwglUe6I99kQkD0lKRPO9henRKuMTYcs91KxpOCciHvw2/DAa7vHAhIvIqFKibVkYtYhWxKEuWdgi7f1eRAu1OJqrGTpiee++PNkNNhlTLaKl4fA4Veo69N5xqb5fdbemb38JfM2i1Nmovghd/oNrHtzO6R0jlsmkK1H8rnNeMLW6+kwWLysRiSX1cvMA+XXeeKRsPXRGRM7ZFKR/6Pd9Wiui+pBKU2ZQiSt39zVqEXm7tVVnRWSgXD0i4XGawEW0qFIij7lqJSK12q+ZeuLrJ0TEQ8UeOWLpySteKDWqIqoSkRJWl14VfQfHFdfnIm7PSS0iu5R7oBGWya+5flWa35z245RhHHdlf1xEikiJuCTJohKRwzJT3ZAkq0Vkl6W593qznhTvElHd9iMflnJWRA6LiKKaRaHJuZaUKLov61k8FFyW6bvsyq+PjnaLaIMi0YgkxwNhISKZEvGESK1FFLKQKJpVZJWIsroJ7SMRdQzVB47YiKlnCgN6IS/LSkQeD01VNbNcRt/BcdV9pM6y1YGI+HVo64rhZ7WIstzUFBKd9qs6aRjnXVcsF5E8IiLemhSRkjdzZ7WI2P7YZ//pYJuOA8xGP6yCLc+JSCmqMqUlcsJ68cg6F1EuyoV7ndb+pH+niFYshx9GbNpVl4hkSsQTokUlIoPlm6p1KxHtiOWae9a2MTm+/gaO2JytzoiIx5wITiki7sy6YCCi7/C41LJQ5GjVOaxJBNUX1mktoupI+Sj01PzueoLrdP+kbLpFJFIimS5JEbV9hF+LyN9ViMSnoV/RJaLNBNdpztbnRETq/zUWyuL2suqsDNl/hnt3vdgsrY8u6RbRGiKaNmKliPg/alFsahG5dVOti0pERd2EkQhkwxebVPnVxmBEtP+oEZsz5ZyIlqGITimitjIQiEM6PC5+OfJ/VxnTDkTET4Faf1ZnRMt6THiq9qVMKqKkq5giRMTffiKbSIqoLf46TY3I21uLebpGJMNk9MPSzomIH58MzUA0vF6/x4BVpU0l4mF9aY1Im+AAX5eOWdwqwnwesM6iFpHflByCczUi+7g0MnDERidnWav3us2ZVYmonQqRDjo8rqo33VepvFDb92/UIqKXVIH0SYdmYdfiKCkiPhqTTS4b3mlc2harl5Tl7xeJyD7ucqaoaH4VkVOLiHMsosUmZvHmQhERFsAPo+Efl3qrC4+PXXKlEVHQBAA9J6KO3zdwxNKTs6z1ezX5iKxDRIfHtVjl/FKlB3UEb2+Fg34oInKySGRPWqx2u/66FNHC9L22B2pd6jUiEiswmoLuaRHRCe57dc5P35v7LzkS0UJNmq1pLpi+d+CHKZu2zgA8Ob9diYg2HWxyRkQGKzcjR+zpBZPNe6Us6hiaHR6XuH5tpdi75UOKSKsLDYtm1iw8e1VwUjbl3khG1wRBsV/WlyLS6xrZKm1FJO6Uq5f8nRZRMsGCxvfvx7uNiNR6Ma5qky4Rid0dw/VFIsqwoHHcpl2dGkpVIrLqi09np0Wkxh1tOnDErrJTv795rxvx4B8ZjfvF6sPjEv/HBz2qFNGy+QO0KVbL37CMT60bMJpK0jQs086F019FxK9QqlRbl7QiWrSFlJMiMia6xYOcEZEo3fE3tpapeYeIxNY0cr3YORERzN6PyvG2Ch0i4pex2O1LDU+KSLEzFq1Hj1jS3k12QkRybo/IMoNIzZVEiujwuOTleXAFV8Vcp9p10WSNiMR9TKuTd5asEzbtZpEWS1YXiIiPVDLPTUu6J6K2kHJKRKvkxC16Q2Z66fqMiHhnmLh2JG/26xLR4j1ndHn+ptcUOxKNin3UdXeISG7449Ai878RUQM9ujZHiFjK/OVZEfEhv3QD7xBT38/iasLs4Ljk9XtQWa9EtKKspE7EmozIz3LPPbkP61W7hgyTJ+bHFY4OES1UsTgzM8x9ETWFlFMico4z6ZFSInpGRIuNLx96uVl8IyLR6N4F24CEkMOoEZt+FUWXiMRjVhiLVO+EiPLQfe8qQg0esUp2ahuQdNfFySRFlY+RVOzqQt0/LvHN8qD0XU9vr8R9AqW1bVZWa2I99om9qbm50qm3izRZedluAbpxwyO5tXKiO1i0/IJ+TTPu3pvSYjke5TEuhBWXFOVWhqHfMMQaJWK1jIUX3mK6ajZ1aybHDo9LyfLOGze2RrurGhfRYvluGN+fDGW43aKvyhMH3SqWThau5QiDXpMxPMhj/IjNHz1i1ZSll43oV1kVYdu8yzgren7K1j43CWiku1VzE7L+osOY3cX+LBwf3kaTbZ5vjrBptYnN86cYnPks3V2UCrub1fgRq/iMuRf9JcKYYxhmemwcw7ajb7ecNSm5TERiGEeVObTrl8cJ9Sci8XCWCY+QW8IbNKjEJCI8NEXfmbBUH0JEY0asWVz4cEO7upfTU45THZZ/+7ThrJ3MPSmiJTdcPpcgVg72ztb0u9glV6RgwdQPWBzy4XH6UM+DA+cQjwRtOvylfjfTRKxKebd9ycBeNT1qdQSyamjfi8xqn92oGt/Xf8QDFqk6m3aVD/Dt+5HTYs3RxA9u0+JhHzkdq3DChBG7evSINSKhomkfOR3Nqy/lWV7WZ4K2FI/1nn7jwjWP12SQMy1mUekKRphu4M3TXePhI1b80dSaZOZ8baf8b8+utCAurKi3cYweDSWAq4dnQhi9j890f/rHlr86YnWxrz16xK5M/odzOnZatCK04Be8Oceu1BEFsV4eFqjyHHc+N4LaOQ/YXkPM4BrKLahg8qSIpxPu40esIfYszr0RLWh4ORuif+6JrVeyghr3n9eSld6MqifijiKW2D29I1VktJmtwAPTs3aKp4hYxRJT1Tk1R3gPuuWLWbjImnMEa6JjSMw7hqxrS6xA97YzOzCR/7KA3D0WX5uBaETM2c9mfPYsEau74m57lrhDJkYbQuVfydzZ7xehiGbJ3RuH3prLU75klq7VnOzu/FdmtJmDWzoQsYO4yA7EwzeK0CUDaHFliAfb8l/vWw8SwKICwmL32vRBIS6PiLLfakyfLAnPwFlGzZt6A90UnUlByRLXPiJ2sLEm8VK5ejHzbaM3O6qGTWO5KjJyjEea6VVF9sDK8OJ3zW0bCplnzrwX1lRjcS4j65rbIZe6RXM2+3H1S4/QnihiVeKE1VrqLPRsot9TjV8bphvk1fLx1COPF74rww7EyShi6hD9RE+z1olT2fbffyPjAbIFlbhSRkXsu6axPf3wS423o1/1JbzDxerF54rYkmcdc41Y3fTaW63yiDqmoV1ukdXWIJbj+XGtIH5ObEN94KZ1wvpUZIFrWyYxDF0Vm8WpumEQ07K9IKtfwLsiUshtxB6irECcpGnlxJeHRgxdq45N0w0iDs7129eEDkEq9GwR67N/Z77V+EonNo32HhqYxT51bdMyRbyKgN1w4a43PGTF4RGTH6BDW/1UaZDPtfwMTfv1XHyF25pnjzIfNnLmP8oAlJT/uobFXVOeuhey5JayTt3PAx44Ys1yBkv/L6rwmG7y779X3cWbx75n8yzq2Zb+q4bluB71wzjlPUqWxqFPPdexDvM9nZto/RDHoxfthuNafWhBFKe8K8nTOArqg8Ps2HNHrMkew0TyBixL2eoiqXNcKg/MD3nAZiL5KfIsS9MkiaMoDCv/rF+89cW+c5sHeJ/b7GFGkWBArAcxkf0wxpzNFT6Prd7O9ZYJC3G7KpAmsh7iXcJD11/j6Xbm73EdswS1Z9CMeeChZ2QTz2Eb7lMs/fm7EsBE8NB9KD7LZz1f6OGxG+DARLO+c9BkeKD5baz8WW+g6rDSQCOBPROVMzaRWZ57BAf4duxD93fAnl2iW2I/M/Cla5qtieChO0c/c21aUjJsaAYOcWfbOfFw9dA+d3Uy87zejQIdDHgYEwkPYb3bnSOgOZbYtBwNC7pT+BmaCB7qY3DL5pdUqinz0bDgmOUcTQQP9XMaZ3cz/jpm8RoNA74xkTGzMkKJ+5D6OZEzuxlfPDAdOwqBb000r6leo4CHemJeN+Mv6dyXfIOJ42NOJoKHemRWN+O7rNDRJOAxTMQ9hHJmf8zoZnwbCxnBWRPN5ZaAR9pj8CGYzc34ZOZ3FIE5mGguNyfBQ70zk5vxjRJ3MIOzzOQ2SXhoAGZxM75YyIimABeZaPJo1XMWwEPP2MtsU8xAgEujNZvYRHrGAix3G2LkPfVshIKdYcHFJgomNhE8NBzT3oy/CrEzLLiYdTBpVVODhwZkypvxeUKGnWHBVSZKJzORlrIIHhqOCW/Gx86w4EoTRZOZSHgI2fuQTHYzvo2dYcGVKFOZCB4anoluxieMYUE1uMFEE9wRoKYshoeGZpJVWgQLGcFtJhr/3iQ1YfEG535wJrgZX8fOsOA2E8WjmwgeGm0EPPbN+HjEPbiVDTfRqMG6gYfGE8O4N+PzLga37IDbTTSmGEYX30sz6s342BkWPEyKsolns2HOq3QzYy1bXWJnWHBvtzmWieChsRnvZnwPO8OC+000ynS6Ag+Nzlg34zvYGRb0YKIxFhhOtGzpxRnnZnw84h70YaIxljor0YQ3t70yI9yMT0rsDAt6YISbUNfw0FQMfjO+UWBBNejLRMNuyzHxtiOvzcA342NnWNBfMA27QdA6mHxLyFdm0Jvx8Yh70CODbpkID03MgDfjr2MWYiEj6NVEA63QX8FDUzPYzfgrHzvDgr5NNFis5vDQ1K07zM344hH32BkW9B6rA5ho5c/m0bKvzDA347voY8Ag+XvvlYQlPDQPhrgZHzvDgoFM1HdNk+fu8NA86P9mfOwMex3v7zgHF5qo79mVyR/3B3b0fTM+HnF/1aXw/vuff36/Y6XDFCaCh2ZFvzfjazl2hr2Y1eeffyR/PrF73Ogmgofmdjn0WLDDI+6v6AH+khr6/Vuq6C+sd7jMRF5P8bX0UMuc2/igt65Bwc6wFytbaujP7+2PH9vf8sO/sOThopF/PyYSHkItc270dDP+KsTOsJfxXqdBXEOCbZ0cYdXDWUjZz51J8NAs6eVmfPGIe2wudcF5ajT0Y49aRahbX2CiHqqQLjw0T/q4GR87w16UNlYV6t+fP77w+Rt167FMBA/NlvtvxrexM+x5mgr1+48O3lG3vihU7zaRO/y+gODmjubOqVGCTuYsexXqbpq6NR6vdcZEd6XvDjw0Z+67GZ8nzBbO4Um+VKi/UVGdMmEK7bSJ7lg1azNsYjxr7rkZXy8G3fDx8emsUHeDuvUlhYSbTWQzdJljFSJ+3cbf6X8Rue0ns//+99c9PHlZ5NsKdTcvXbfWLokX97//3NsizbvwJzHvcj+//u/h+PnUHcOpCnU3L1y3/p95ROT/wCMQ0VNxtkKNujVE9LQisv9+IOwBRKS8z6Pcq19SoZ573Xr7/v6j/Wg7vIimD0mIqCcR/f32QPzdv4g2f/75/VAV6tN164mPgx/Fn2Xz0e/hRTR9SEJEEFFfRZnJRXRlhXrGdWvxHv6CiABEdPV1M7mIbqhQz7ZuLd/BFiICENGDiWjTl4b269Y/JhXRnxVEBCCi62qrvycV0fb2CvUs69aV2f+CiABEdPWlM5WI7q5Qz69uXYnon3eICEBEjyGiXirUc6tbi7PJD+vPGiICENEDiEjpszQ0n7o1/7N/vcuyG0QEIKK5i2gzrIamW28tRCTHZ+8QEYCI5i2i3ivU86lbSxGtxeAMIgIQ0YxFNFCFeiZ1aymihf7PKMsiICKICCKaXYX6dN16OaaIFn9BRAAimq2IlOFLQ9/Xrdcjimj5ByICENE8RbSZQkMj161rES22fyAiABHNUEQjVagnrls3IpKDM4gIQESzEtGoFeop69atiLCOCIwlop+EaLf8HCFkRiIag7Er1Kfq1r8/n2ar/atE9EHIB0T0eCLi7faz+YC34M8g8L6+JGFxxw+6QfDFM2YQWPufO4yRFxLRshbAdaUh/fPr612WbB+pbj2ZiNrQffu1Jx+fZWdF9DVSIaLpRWQzJs3zETMWaW+/GAu/tlq3T+jRl/mvcr8YzH8ZEd06UeYw+iWfYbSgj79PyAgiakJXxmIjlp8ls8+GF+8iHYhoniIKGIt5T9IhoojRt9tERFj58zVEtPnr1gr1VxFt0/iHzcyH3ydkKhF5nen7QVQGQcJYsp/P/7ygiAARjSIi3pSpyGiPRcQHax83iujNuz4DfkQR3VOh/ioiy//88YP628epW89LRH5wzikWq9gLTY9FENEsROQylv166xTRd1wiojnNmg1dGrqxQn00NEPd+i4RXVTN9hij+yVtekHQQ0QjiIj/k1dWESL6cKjvNGVAh1L3g2ez1cCb8G9R56MREfF8zzwQ0U/Xp3bdxER8/ObIojYNAs2ivlu768MWH390VMYfTER3r6E+GpqZnu++85yI/0bTt7c2/5S8eN36chGJkGti7E3jp9IjPEcKdj/zy+Ev0NoakWZ5/NuR7EFNHuT74QsRjS4is2RF3XpCRL5IXDNpIqcUH6dulet8+FVSm3xUje/K73r7vyoVX4m0Ojo4If+Pu4p/3dklxGYuPizsb9OvBxHR5rYnJZ4Q0ac8M6WVsnfxPa8649H2pevWl4roI6riM5Qq+ZnIT5ycFbupXtbEsxQRyaofKF1NDtnoXvhCRKOLKMx3me0v0Sw+LZic8CL8s9gL+GdSRLy9c98Lq+8Jz6SeaHqy+1Usp+LScaqZCRbK79ci4r+J/5vzVv7IxY/64pp7ZBG997GG+lBE25zRz+2nVxSViPLCet+SmPkvXbf+XkSRK4mqAOb/ZZTysAqqSRYRrSLwir0JYBHPZR2iP4vmU7uuHe3CFyIaX0Scdl7sV+UNUrVeUAmIlPJ/ssuFiPw3ql7i7H5V/lP2OjwQtKwylN2KiPdeH9UXvUplH8kpEf3H5k36Ty9rqA9F5LBQ/s8vBymiavpML9hnL3Xrf1L2iPzftyLaYVV9qlYtRDGldOT0i78noqgKVlLLxq/Du2D5hxSRCF+n9hhENLqI0soVjYgS8T//2sfbBx+yfby1LeZVPcfbT9clbTps7cZmdiW0n0zMoJqsnonIGhH9bHPorPpE/Oyji+h3vyKK64n7z1pEWfVlytx7RfT7+UUU1GFsyTikzfBrJ6IPnjG9vbW9Jw/vXNuN7KofEy+KIaJpakTcMPs1IvF/LEREGlFU82F8TPbraNbsUERu25JOM4XW1og0OU/Km1xr4uHXYw/Ntn/1kBMdiogxvflAiqgekll3js2edmh2UCPKauNUARg2NYOiFRFh9QrbqljdflrFsNWGbwIRTTRrFjTF6SMRtS3lysT24xoROd+I6O1JRNTMmd1VJfoqovpX5ZWI6u+Z94ho+9eLFKv5CKv6lKerMlp/1Sl5sSsR0eYnKxHRva9DRNOLSIvr8s+hiNo2qWbNmpVD1T0+Z0RkNa0cHosorWPk4WfNdjsx9jR9n9XFIL3OiKLmRR6m78+KKKk7yl+yKuDXA7WP3dDsV1Mu8KSI2k+rThMiml5EsoocHomoru+8faSyjey6jOfIZj8jIv6LRAVQFga/ioheUqx+mJXV7z0uaPTrYpDdFKvfD0pHWNB4SkRe/TmVcdgUnd29YnVexayYtXXkvZBteBOIaBYiEjMHMoM5FBFvzMIhZlxN32u8wQJCRMt+nBWRGO6lFrGyDhH9KuTEa8qeQkS7vdDuF9Eny4VyPrNGRKEu78fPtneUhl7lFg8RVpQQv+oChW0CuYh6JyIeurlNzKSeNbPb8A7fIKJ5iEgusXC/iuitXsFYLT19+9VMutjna0Qy3xErM+JjEb2ZhVzQ6DyJiNqVjTfd9NqyrT4NXZ+FWV2sznLqJiz/fL0K9fUierOK6kTmckxWBRmLd8XqNy2o1i/W0/j1mltunp8Q0VxEJBcgml9F9CY7FKtuo2ppdVHdVnhORG8foZjkJh3Fap6ARSyl5Nc3SzYecRuQ9c3bgByI6IctlnnSH83K6neRjSbvL1ihvkFEbz+FWQra3GIk+s3gY39ltSZfYLYzKUQsuM2cvRkZiGgiEV2wPePH23UbJuxv0aid+p0W695h5JU2RjtWyGe7VZqsUX9+fr5khfq8iLrQyC9t75PjaP31ZQPHD3LhTjUQ0bQiGgJTdFTtEtin2yr2T19bxd44WfbaW8Viz2qI6GL4UD0PgpR9u4Pjg4qol83zP6lzj4iepUINEUFEgyPLR2IArz2ZiBY9PE6ItqsabxDR81SoISKIaASIs7dxzFOJ6O4HLH4m7rcb619Wod48WfRCRBDRRDy0iF7hkdMQEYCIHoDV2I84qyrUf56nQg0RQUQQ0Uzq1q9coYaIICKIaCZ161euUENEEBFENJO69TVbUm+eN3ohIogIIpp33boZ/ynPHL0QEUQEEc25bt1UqFfPHb0QEUQEEc23bv3cFWqICCKCiOZft94+e4UaIoKIIKK5160f/6GJEBFEBBE9eN36JSrUEBFEBBHNuW79IhVqiAgigojmW7d+mQo1RPSkIrL/fiDsZxURR7+9bv1KFepDEU0fkhBRTyJ6NH4+b2vU23X83mIN9aUimgMQEUSEuvXLVaghoqcM/J8D8d9/Q/3mJ7/grqxbv16Feg9tHnGqwSPzhTGcg+Hr1k3+tMRZQ5wCNHDfvF9St37RCjXiFKCBR+Ns3fplK9SIU4AGHpGTdesXrlAjTgEaeFS+rVu/dIUacQrQwCPTWbdGhRpxCtDAI/Olbt1UqHWcGcQpQAOPyF7duqlQY6IMcQrQwGPT1K1RoUacAjTwhNR1a1SoEacADTwlsm6NCjXiFKCBJ+b9HecAcQrQwABxCtDAACBOARoYIE4BGhgAxClAAwPEKUADA4A4BWhggDgFaGAAEKcADQwQpwANDADiFKCBAeIUoIEBQJwCNDBAnAI0MACIU4AGBohTgAYGAHEK0MAAcQrQwAAgTgEaGCBOARoYAMQpQAMDxClAAwOAOAVoYIA4BWhgABCnAA0MEKcADQwA4hSggQHiFKCBAUCcAjQwQJwCNDAAiFOABgaIU4AGBgBxCtDAAHEK0MAAIE4BGhggTgEaGADEKUADA8QpQAMDgDgFaGCAOAVoYAAQpwANDBCnAA0MAOIUoIEB4hSggQFAnAI0MECcAjQwAIhTgAYGiFOABgYAcQpOsNYMYtmO61HqB1GcZjljeZYmcRT6PqWe6xBji9MEZhGsOrFEqPohD1TGsjQOfRGiFtHWODsPicL149Ig4dq5hDz2PYfoK5w4MAm66dAwOxWiWUhtU8eZeiQH2TTdNWAaUte2TJMQw9A1daPwjkdRt5puGMTk/Q+lYdK+OKHQERgZ1aRNf5n4IlZFpKo8ThW1ClLb9ZsQzam5wRmbf2prWLRuMqEf09CUy35woxu8S4rr1o5cgtYGo2A4kcx3qGOeLhFsRYTKnClyDJy3OXcsVlCKdipC19SXN/2KlUYcmsjfknimhnMKhg1ZR5il8K2LQ02z/EJ4y1Fx9mbasYh0pohudtC+jpq8KnUNDNPAYDHrlzK9WV0bniLWS4q0aG6siJf1rg3FsH05JieYrwD9o1i8r8vdGxMbzc150m4pOI/zgVCRq4b2ABMKayKriJTgLIN+x2Qej6vYvKPjXJtiCOBhhDajQTbPWgbrGlaGyLYwJAd9dnBOwYr7h1YGLVnhIGGfQTIkBk/e4GNlQ3RfPobkoB9M3rW5vUzLqi7vJE2c0UlZkoixyBxlmKyY4m+RJc46uBct5KHUWx1B54EZIF2fEIMPkf0RF5oaPPuKkRWBO7tPu+g5h+H5VWGhi5wIlY4/WDICxig6H3AH64CVbs9JvOKWzEelaJLmdAqWTJCdGAmKg+AONhErBohbo2ARZvInGGWnLLcnWWm44ol1igXX4MbcJWH5IP2nkbMYHeToeQn3/2QjpG00UCyBp2cVsWygXkzPWICbAMaFsNIZtjanBnnw7RrGpVOWWOAIbsBj6WA7X21T5uIMj5oPnfGAagi0tntQzIsSGGev9E0jw8+/719IWSInAtdHLmNf8yHDeN8VHAyjqvOsRcSapH7Bev+V7adL4+vtTDpjiMoxh0bFmXzErHbyKP36ZTZjl6wd89n+r1376YlEl5QF9nQE1w7MOnKWgjF99+3KJMtITM5mTv2Cyl1OVeRuPl0ox1HtshST+KPBW8lenBFRbNu2x5vVVyprRJe0z4GIlDg+uULJZhHaHFyHybJ1h4joXgdqVKmNQQpW6vsisllBFmdEpOQMa6xHw2bh8lx7+7KDIQmLZFajXlTEOxCRemal5HkdAnCUEB2n8gUr6pRIJESViBQ+6NJsbbEnIrP20EkR8VchJRqLdcHOLaauRcRtkl5jC59dU4F+ZwXmKMA1GKxYdojIq1MikyVxR5FHmqf10GkRLQtUicaCsPB8Buy3LxaFHt336khwqGcuiL+Xv+qWR11zWYtIdahb3U5GfOvMX4kYZs7ANThtXB54Rs9L4ZYlz5caERk29ayl4du1eUzWlkVPimgRMgfneRy889f/TkS8cQ3RE8Wy5QJZww6cXcVwRau6tr+SIpK7dlb9k312KpRgshRchd9liYKptgw5k8XLSkR1VMaW/Do3D9mbJj4tok7XgSEIz8+A7US0oGJsVovIYwnZqGaW7QzispSoa6MawfmMubpi5tJ050WksgCtAa4g7upDuYgUkRItE/7dSkQOy0x1Q5KsFpFdlube602joktEpAp1MDz5uYdfevVzOLSqh3AbEWn1PClhrWPUIteqwXu+FCIKqh+hF4lozTK0BrgqdJVOEfFg83hYRotKRErezJ3VImLM23/9jk1H74ignLI197H8mGW+76tVyuM0IrKbPClpHWM1LSzXhvnV3CeRrzsvIoXlaA1wVehuukUkUiKZLkkRtVmNX4vIZ3sL5woW+hVdItogKMfLb8/uQLQ3NJNyqUTkNTNoXusYj1kHQ3hSpUfBRSLSRRcGwMUkXVNaQkQ82hI5ByNFZDfdo9PUiLy9G/ZP14gMluA8j4PPzk1n7YlonQttNSKqf9DdE5F5u4isdiEaAJcQdoWuFBEfjUlJSRE5TU27LVYvKcvfLxKRfX5OGfSDdT4R2YnIli+uRNROlvmtY5yDaYwrRRRhFSu4Crer65IiWpjVChMpIrN5mdeIaLHyWaZfIiKKqdyxWBfs3D4KrYiMagasElG1pogPo/O2sYz6SytZeLpORBrLsf0LuAaja0qrElFbdzDEmD+XhlmlrYgW67DZBOu0iBIsaBwN++xSiVpEmldUo+0qAFYx87g6FLqbNVtGzOMGWlVd1XUi8nGLB7iOalXbWREtAkZ5VK49thPRQolYop4VkYFbPMZjlZyrEpnN9GZh7/dEWsZS18vy3dBsocYs87y06m2uEpHNEjQ5uLaskKwuEJGa8Kh005LuiWixiVm8OSOi85cG6DXDvWgbkNS31cOUWIv4lxN93zEiP2J59bDMa0RESqajJcCVfWh+vLa6Q0QLVTysLzPMfREJPYldqU+JyGEZ7n8ctWO59Tav96PNpBaaoV2f2hCGSjW4HpOVl20Uq7f7n12BViIqRzeRM+HAaOnAQ+Am6LBbxWJByciQgoWXb56v015vSVajdk8GAK5iPejm+REGZmOjpyy/+NmWLmP9Nf7KyvE4IXArgz5OCA82m6BrccuLH7Cox15/7Z2w0sUCInCzicJBHrDIxwgBPDRNUhRP8Mhpn7EY02XgnpRaLGTr+5HTYs0RxmUTseSDJOaPqAWhocsHhAB0YzOW9TnZsTQzhuW1U7JxuIoic5SUVDEjriFng7MOehjfs6i3HlTngXlplQIMxNoSjz6ggzeDIRY+piaKQ6AXHLHbWS+dmio2AsRG1TMYoBm04KkKJYPlRWviZeIvGBiUgb7YeiUr7u9ADVqy0lNxPueRFpnCRSywBphVV6rf7RMkQ6BXNJHKJPck2WsrEYkVHjk8I1aGK8ZoidNn2rI2nKiU2RYsBAbo5IRIcvfG7lNzcx7wFubsZ4dui5ta89A19ftnMmsJsdQ1MC0KhkJMxLLYvbanU4jLHVaOvXoFXMqmGkixIvJM48Y0RtGJ7UXy/n1qYs0QGBZVPkyvDJ1LO7yV4YSii8wclIZmPUjTievnciOQLKKuTYztZS280Q3TplFWbWUUuQTtDMYpK9iB6D6LmDpEP9F9rnXi0Fi+1LcxdfIY/Qyxado+/ymLfNe2TJMQw9A1dcMbe62oW003DGJatm3TIGlfnJwJBwAGkJETNsEaiFgVkaoqPD9X6yD1grqLZJcnT2AmravxHMfzk/1n0n1PFvueTXS0MZgsl+cZ+YlgzSOKAH1oNjoxbcf1KPWDKE6zfE8/SeRTl4/fcJbAPJJ5wxKh6oc8UHl8pnHoU891LAOlAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABegf8H6f150iNmsT4AAAAASUVORK5CYII=)
+Nhận xét nào sau đây hợp lý nhất?
+A. Không cần liên kết "Lập" vì Hóa đơn không liên quan đến Khách hàng
+B. Hóa đơn nên là thuộc tính đa trị của Khách hàng
+C. Sơ đồ đúng chuẩn, không có lỗi
+D. Thuộc tính MãKH gắn vào thực thể Hóa đơn là dư thừa
+Đáp án: D
+Chủ đề: ER, khóa ngoài
+Loại: Hiểu
+Giải thích: Liên kết Lập đã cho biết hóa đơn của khách nào. Vẽ thêm MãKH vào Hóa đơn là ghi cùng một thông tin hai lần. Khóa ngoài chỉ xuất hiện khi chuyển sang bảng, không vẽ trong sơ đồ ER.
+B không hợp lý vì hóa đơn có mã và ngày riêng, đủ để là một thực thể.
+Đọc lại: Giáo trình 4 mục 7.3 (khung Hay nhầm); bg 06 tr. 26
+
+Câu 19. Cho hai quan hệ R(A, B, C) và S(B, D). Xét biểu thức: $E = π_{A,D}(σ_{C>10}(R * S))$ (trong đó \* là phép nối tự nhiên theo thuộc tính chung B). Biểu thức nào sau đây tương đương với E?
+A. $π_{A,D}((σ_{C>10}(R)) * S)$
+B. $π_{A,D}(R * σ_{C>10}(S))$
+C. $σ_{C>10}(π_{A,D}(R * S))$
+D. $π_{A,D}(σ_{C>10}(R) ∩ S)$
+Đáp án: A
+Chủ đề: Đại số quan hệ
+Loại: Hiểu
+Giải thích: Điều kiện C > 10 chỉ dùng cột của R nên đẩy được xuống R, kết quả không đổi.
+B đẩy nhầm sang S, mà S không có cột C. C chiếu còn A, D rồi mới lọc theo C, lúc đó cột C đã mất. D lấy giao của hai bảng khác cột, không khả hợp.
+Đọc lại: Giáo trình 1 mục 2.6; bg 11 tr. 13–17
+
+Câu 20. Trong ER: SinhViên —(1:N)→ ĐăngKý ←(N:1)— Lớp. Ý nghĩa đúng là:
+A. Mỗi sinh viên đăng ký đúng 1 lớp, mỗi lớp có nhiều sinh viên đăng ký
+B. Mỗi sinh viên đăng ký nhiều lớp, mỗi lớp có nhiều sinh viên đăng ký
+C. Mỗi lớp chỉ có 1 sinh viên đăng ký
+D. Không biểu diễn được đăng ký học
+Đáp án: B
+Chủ đề: ER, khóa ngoài
+Loại: Hiểu
+Giải thích: Một sinh viên có nhiều dòng đăng ký, một lớp cũng có nhiều dòng đăng ký. Ghép lại là quan hệ nhiều–nhiều giữa sinh viên và lớp, tách qua thực thể trung gian ĐăngKý.
+Đọc lại: Giáo trình 4 mục 7.2; bg 06 tr. 17
+
+Câu 21. Cho R(ABCDE), F = {AB→E, BC→D, A→C}. Có thể suy ra phụ thuộc hàm nào?
+A. AB→D
+B. C→E
+C. B→A
+D. D→A
+Đáp án: A
+Chủ đề: Phụ thuộc hàm, khóa
+Loại: Vận dụng
+Giải thích: (AB)⁺ = AB, thêm E nhờ AB→E, thêm C nhờ A→C, rồi có B và C nên thêm D. Vậy (AB)⁺ = ABCDE, có D.
+C⁺ = C, B⁺ = B, D⁺ = D nên ba phương án còn lại không suy ra được.
+Đọc lại: Giáo trình 3 mục 5.3; bg 07 tr. 16–19
+
+Câu 22. Cho ba quan hệ:
+r
+| A | B | C |
+| 1 | 2 | 5 |
+| 2 | 3 | 5 |
+| 3 | 4 | 6 |
+s
+| D | E | C |
+| 7 | 8 | 5 |
+| 9 | 10 | 5 |
+| 7 | 8 | 6 |
+t
+| D | E |
+| 7 | 8 |
+| 9 | 10 |
+Kết quả của $(r * s) ÷ t$ là:
+A. (A, B, C) = (1, 2, 5)
+B. (A, B, C) = (3, 4, 6)
+C. (A, B, C) = (1, 2, 5), (2, 3, 5)
+D. (A, B, C) = (1, 2, 5), (2, 3, 5), (3, 4, 6)
+Đáp án: C
+Chủ đề: Đại số quan hệ
+Loại: Vận dụng
+Giải thích: r \* s nối theo C. Hai dòng có C = 5 của r ghép với (7, 8) và (9, 10). Dòng (3, 4, 6) chỉ ghép được với (7, 8).
+Chia cho t: giữ bộ (A, B, C) nào đi kèm đủ cả (7, 8) và (9, 10). Đó là (1, 2, 5) và (2, 3, 5). Bộ (3, 4, 6) thiếu (9, 10) nên bị loại.
+Đọc lại: Giáo trình 1 mục 2.3, 2.4; bg 03 tr. 20–25
+
+Câu 23. Quan hệ MedicalVisit(patientID, name, addr, date, time, doctorID, doctorName, note). Tập phụ thuộc hàm: {patientID → name, addr; doctorID → doctorName; patientID, date, time → doctorID, note}. Tập lược đồ nào đạt 3NF?
+A. Không tách, vẫn ở dạng 3NF
+B. Visit(patientID, date, time, doctorID, note), Patient(patientID, name, addr), Doctor(doctorID, doctorName)
+C. Patient(patientID, name, addr, date, time), Doctor(doctorID, doctorName, note)
+D. Visit(patientID, date, time, doctorID, doctorName, note), Patient(patientID, name, addr)
+Đáp án: B
+Chủ đề: Dạng chuẩn, phép tách
+Loại: Vận dụng
+Giải thích: Khóa là (patientID, date, time). Gom theo vế trái được đúng ba bảng ở B, và bảng Visit chứa khóa.
+A sai vì name phụ thuộc vào một phần khóa. C: trong Patient, khóa là (patientID, date, time) mà name chỉ phụ thuộc patientID, lại mất liên hệ với bác sĩ. D: trong Visit còn doctorID → doctorName, là phụ thuộc bắc cầu, nên mới đạt 2NF.
+Đọc lại: Giáo trình 3 mục 6.2, 6.5; bg 08 tr. 17, 22–25
+
+Câu 24. Cho r(ABCDEF), G = {AB→C, C→B, ABD→E, F→A}, r1(BC), r2(AC), r3(ABDE), r4(ABDF). Phép tách nào không mất mát thông tin?
+A. r1, r2
+B. r1, r3
+C. r1, r2, r3, r4
+D. r1, r2, r3
+Đáp án: C
+Chủ đề: Dạng chuẩn, phép tách
+Loại: Vận dụng
+Giải thích: Cột F chỉ có trong r4, nên phương án nào thiếu r4 là thiếu hẳn cột F, loại A, B, D.
+Kiểm tra C bằng cách kẻ bảng: hàng r4 có sẵn A, B, D, F. Dùng AB→C với hàng r2, r3 (sau khi C→B cho hàng r2 có B) thì hàng r4 có C, dùng ABD→E với hàng r3 thì có E. Hàng r4 toàn a, vậy không mất mát.
+Đọc lại: Giáo trình 3 mục 6.3; Ch4 s.43–46; bg 08 tr. 20
+
+Câu 25. Khẳng định đúng về 2NF:
+A. Trong 2NF, mọi thuộc tính không khóa phụ thuộc đầy đủ vào khóa chính
+B. Trong 2NF, tồn tại thuộc tính không khóa phụ thuộc bộ phận vào khóa chính
+C. Trong 2NF, không có phụ thuộc bắc cầu
+D. 2NF mạnh hơn BCNF
+Đáp án: A
+Chủ đề: Dạng chuẩn, phép tách
+Loại: Nhớ
+Giải thích: A là định nghĩa của 2NF. B mô tả đúng cái mà 2NF cấm. C là điều kiện của 3NF. D ngược: BCNF chặt hơn 3NF, 3NF chặt hơn 2NF.
+Đọc lại: Giáo trình 3 mục 6.2; bg 08 tr. 16–17
+
+Câu 26. R(A, B, C, D, E), F = {AB→E, E→C, AC→D, D→B}. Tập khóa tối thiểu là:
+A. {AB, AC}
+B. {AB, AC, AD}
+C. {AB, AC, AD, AE}
+D. {AC, AE}
+Đáp án: C
+Chủ đề: Phụ thuộc hàm, khóa
+Loại: Vận dụng
+Giải thích: A chỉ nằm ở vế trái nên mọi khóa đều có A. A⁺ = A, chưa đủ, ghép thêm từng cột: (AB)⁺, (AC)⁺, (AD)⁺, (AE)⁺ đều bằng ABCDE. Vậy có bốn khóa.
+Đề hỏi tập khóa nên phải liệt kê hết, A, B, D đều thiếu.
+Đọc lại: Giáo trình 3 mục 5.4; bg 07 tr. 24
+
+Câu 27. Cho đoạn mã sau:
+```
+DROP TABLE IF EXISTS dbo.AuditLog;
+DROP TABLE IF EXISTS dbo.SinhVien;
+CREATE TABLE dbo.SinhVien(
+  MaSV CHAR(6) NOT NULL PRIMARY KEY,
+  HoTen NVARCHAR(50) NOT NULL,
+  DiemTB DECIMAL(4,2) NOT NULL
+);
+CREATE TABLE dbo.AuditLog(
+  LogID INT IDENTITY(1,1) PRIMARY KEY,
+  Action VARCHAR(10) NOT NULL,
+  MaSV CHAR(6) NULL,
+  OldDiemTB DECIMAL(4,2) NULL,
+  NewDiemTB DECIMAL(4,2) NULL,
+  LogTime DATETIME2 NOT NULL
+          DEFAULT SYSDATETIME()
+);
+INSERT INTO dbo.SinhVien(MaSV, HoTen, DiemTB)
+VALUES ('SV0001', N'Nguyễn An', 7.50),
+       ('SV0002', N'Trần Bình', 8.20),
+       ('SV0003', N'Lê Chi', 6.90);
+```
+Đoạn mã trigger như sau:
+```
+CREATE OR ALTER TRIGGER dbo.trg_SinhVien_Insert
+ON dbo.SinhVien
+AFTER INSERT
+AS
+BEGIN
+  SET NOCOUNT ON;
+  INSERT INTO dbo.AuditLog(Action, MaSV, NewDiemTB)
+  SELECT 'INSERT', i.MaSV, i.DiemTB
+  FROM inserted i;
+END;
+```
+Sau khi chạy các đoạn mã trên và thực hiện câu lệnh insert sau, nhận định nào đúng?
+```
+INSERT INTO dbo.SinhVien(MaSV, HoTen, DiemTB)
+VALUES ('SV0004', N'Phạm Dũng', 9.10);
+```
+A. Trigger chỉ chạy nếu INSERT 1 dòng; nếu INSERT nhiều dòng thì không chạy.
+B. Trigger chạy trước INSERT nên inserted sẽ rỗng.
+C. Trigger chạy sau INSERT và sẽ thêm 1 dòng vào AuditLog với Action='INSERT', MaSV='SV0004', NewDiemTB=9.10.
+D. Trigger tạo đúng 1 dòng log nhưng MaSV sẽ NULL vì không truy cập được inserted.
+Đáp án: C
+Chủ đề: Trigger
+Loại: Hiểu
+Giải thích: AFTER INSERT nghĩa là chạy sau khi thêm. Lúc đó bảng inserted chứa dòng vừa thêm, nên AuditLog có đúng một dòng với mã SV0004 và điểm 9.10. Ba sinh viên đầu được thêm trước khi có trigger nên không được ghi.
+A sai: thêm nhiều dòng thì trigger vẫn chạy, inserted có nhiều dòng. B và D sai vì inserted có dữ liệu và trigger đọc được.
+Đọc lại: Giáo trình 4 mục 8.2; bg 13 Constraints tr. 24–29
+
+Câu 28. Câu lệnh để người dùng uA có thể xem dữ liệu bảng KhachHang, và uA được phép cấp lại quyền đó cho người dùng khác là?
+A. `GRANT SELECT KhachHang TO uA;`
+B. `GRANT VIEW ON KhachHang TO uA WITH GRANT OPTION;`
+C. `GRANT SELECT ON KhachHang TO PUBLIC;`
+D. `GRANT SELECT ON KhachHang TO uA WITH GRANT OPTION;`
+Đáp án: D
+Chủ đề: Phân quyền
+Loại: Nhớ
+Giải thích: Quyền xem là SELECT, và muốn cấp tiếp được thì phải có WITH GRANT OPTION.
+A thiếu chữ ON. B dùng quyền VIEW, không có quyền nào tên như vậy. C cho mọi người xem nhưng không ai được cấp tiếp.
+Đọc lại: Giáo trình 4 mục 8.3; bg 05 tr. 51–53
+
+Câu 29. Biện pháp tăng hiệu quả tổng thể khi thiết kế giao dịch:
+A. Giảm phạm vi và thời gian giữ khóa (lock)
+B. Đặt nhập liệu người dùng bên trong transaction
+C. Luôn dùng mức SERIALIZABLE
+D. Đọc/ghi càng nhiều bản ghi càng tốt trong transaction
+Đáp án: A
+Chủ đề: Giao dịch
+Loại: Hiểu
+Giải thích: Giữ khóa ít và nhanh thì các giao dịch khác đỡ phải chờ. Ba phương án còn lại đều làm khóa bị giữ lâu hơn hoặc nhiều hơn: chờ người dùng gõ, mức cô lập chặt nhất, đụng vào nhiều dòng.
+Đọc lại: Giáo trình 4 mục 9.5 (phần này ngoài slide)
+
+Câu 30. Người dùng u1 từng được cấp quyền SELECT trên bảng KhachHang với tuỳ chọn "WITH GRANT OPTION", và đã cấp quyền này lại cho người khác. Lệnh nào cho phép thu hồi quyền SELECT từ u1 và từ các người dùng khác mà u1 đã cấp quyền?
+A. `REVOKE SELECT ON KhachHang FROM u1 WITH GRANT OPTION;`
+B. `DENY SELECT ON KhachHang TO u1;`
+C. `REVOKE SELECT ON KhachHang FROM u1 CASCADE;`
+D. `REMOVE SELECT ON KhachHang FROM u1;`
+Đáp án: C
+Chủ đề: Phân quyền
+Loại: Nhớ
+Giải thích: CASCADE thu hồi cả những quyền được cấp nhờ quyền của u1.
+A sai cú pháp: WITH GRANT OPTION chỉ đi với GRANT. B chỉ cấm u1. D không phải là lệnh SQL.
+Đọc lại: Giáo trình 4 mục 8.3; bg 05 tr. 54
+
+Câu 31. Cho sơ đồ quan hệ R(U) với tập thuộc tính U = {A, B, C, D, E, G, H}, tập phụ thuộc hàm F = {AB→CD, ABC→GH, AD→EG}, hãy cho biết tập phụ thuộc hàm nào dưới đây không thể được suy diễn ra từ F?
+A. {AB→C, AB→D, AB→G, AB→H}
+B. {AB→D, AB→G, AD→E, AD→G}
+C. {AD→A, AD→D, AD→E, AD→G}
+D. {AB→G, AB→H, AD→G, AD→H}
+Đáp án: D
+Chủ đề: Phụ thuộc hàm, khóa
+Loại: Vận dụng
+Giải thích: (AB)⁺ = ABCDEGH, có tất cả. (AD)⁺ = ADEG, không có H. Vậy AD→H không suy ra được, và chỉ D có chứa nó.
+Chỉ cần tính hai bao đóng rồi đối chiếu, không phải xét từng phụ thuộc hàm.
+Đọc lại: Giáo trình 3 mục 5.3; bg 07 tr. 19
+
+Câu 32. Cho sơ đồ quan hệ R(U) với tập thuộc tính U = {A, B, C, D, E}, tập phụ thuộc hàm F = {AB→C, BC→D, CD→B, BD→A, AD→E}, hãy cho biết tập thuộc tính nào dưới đây không phải là khóa của R(U).
+A. AB
+B. BC
+C. CD
+D. AD
+Đáp án: D
+Chủ đề: Phụ thuộc hàm, khóa
+Loại: Vận dụng
+Giải thích: (AB)⁺: thêm C, D, E, đủ. (BC)⁺: thêm D, A, E, đủ. (CD)⁺: thêm B, A, E, đủ. (AD)⁺ = ADE, thiếu B và C nên không phải khóa.
+Đọc lại: Giáo trình 3 mục 5.4; bg 07 tr. 21–24
+
+Câu 33. Cho sơ đồ quan hệ R(U) với tập thuộc tính U = {A, B, C, D, E, G}, tập phụ thuộc hàm F = {AC→BD, ACD→EG, AD→EG}, hãy cho biết tập phụ thuộc hàm nào dưới đây có thể suy diễn ra tập F?
+A. G1 = {ACE→BD, ACD→EG, AD→EG}
+B. G2 = {AC→BDE, AD→EG}
+C. G3 = {AC→BD, ACD→EG, ABD→EG}
+D. G4 = {AC→BDE, ABD→EG}
+Đáp án: B
+Chủ đề: Phụ thuộc hàm, khóa
+Loại: Vận dụng
+Giải thích: Với từng G, tính bao đóng theo G và kiểm tra ba phụ thuộc hàm của F. Theo G2: (AC)⁺ = ABCDEG có B, D; (ACD)⁺ cũng đủ; (AD)⁺ = ADEG có E, G. Được cả ba.
+G1: (AC)⁺ = AC, không ra BD. G3 và G4: (AD)⁺ = AD vì thiếu B, không ra EG.
+Đọc lại: Giáo trình 3 mục 5.5; bg 07 tr. 26–27
+
+Câu 34. Cho sơ đồ quan hệ R(U) với tập thuộc tính U = {A, B, C, D, E, G, H}, tập phụ thuộc hàm F = {AC→BD, ACD→EG, AD→EG}, hãy cho biết tập thuộc tính nào dưới đây là khóa tối thiểu của R(U).
+A. ACD
+B. ACDH
+C. ACH
+D. BDEG
+Đáp án: C
+Chủ đề: Phụ thuộc hàm, khóa
+Loại: Vận dụng
+Giải thích: H không có mặt trong phụ thuộc hàm nào nên mọi khóa phải có H, loại A và D. (ACH)⁺ = ABCDEGH, đủ. ACDH cũng đủ nhưng thừa D, nên không tối thiểu.
+Đọc lại: Giáo trình 3 mục 5.4; bg 07 tr. 21–24
+
+Câu 35. Cho sơ đồ quan hệ R(U) với tập thuộc tính U = {A, B, C, D}, phép tách ρ = (AB, ACD). Với tập phụ thuộc hàm nào dưới đây thì phép tách ρ từ R(U) thỏa mãn bảo toàn tập phụ thuộc hàm và không mất mát thông tin?
+A. F = {AB→C, BC→D}
+B. F = {AC→D, B→A, C→A}
+C. F = {A→C, C→D, D→A}
+D. F = {A→C, CD→B, C→D}
+Đáp án: C
+Chủ đề: Dạng chuẩn, phép tách
+Loại: Vận dụng
+Giải thích: Phần chung là A. Không mất mát khi A⁺ chứa B, hoặc A⁺ chứa cả C và D.
+C: A⁺ = ACD, không mất mát. Ba phụ thuộc hàm đều nằm trong ACD nên được bảo toàn. Đạt cả hai.
+A và B: A⁺ = A, mất mát. D: A⁺ = ABCD, không mất mát, nhưng CD→B có C, D ở một bảng và B ở bảng kia. Hình chiếu lên ACD không cho C→A hay D→A, nên không suy lại được CD→B.
+Đọc lại: Giáo trình 3 mục 6.3, 6.4; Ch4 s.42, 47; bg 08 tr. 20
+
+Câu 36. Cho cơ sở dữ liệu:
+NhanVien(**MaNV**, TenNV, Luong, *MaPhong*)
+PhongBan(**MaPhong**, TenPhong)
+Tạo view hiển thị nhân viên lương > 30 và tên phòng:
+A.
+```
+CREATE VIEW V AS
+SELECT TenNV, Luong, TenPhong
+FROM NhanVien, PhongBan WHERE Luong > 30;
+```
+B.
+```
+CREATE VIEW V AS
+SELECT TenNV, Luong, TenPhong
+FROM NhanVien JOIN PhongBan
+  ON NhanVien.MaPhong = PhongBan.MaPhong
+WHERE Luong > 30;
+```
+C.
+```
+CREATE VIEW V AS
+SELECT TenNV, Luong FROM NhanVien
+WHERE Luong > 30;
+```
+D.
+```
+CREATE VIEW V AS
+SELECT * FROM NhanVien WHERE Luong > 30;
+```
+Đáp án: B
+Chủ đề: SQL
+Loại: Vận dụng
+Giải thích: Cần tên phòng nên phải nối hai bảng, và phải có điều kiện nối.
+A thiếu điều kiện nối, mỗi nhân viên bị ghép với mọi phòng. C và D không có TenPhong.
+Đọc lại: Giáo trình 2 mục 4.3, 4.7; bg 05 tr. 42
+
+Câu 37. Cho sơ đồ quan hệ R(ABCDEGHK), tập phụ thuộc hàm F = {ABK→DG, AB→DK, BH→ACG, BEG→CK}. Hãy cho biết, phụ thuộc hàm nào không thuộc vào phủ tối thiểu $F_{c}$ của F?
+A. AB→G
+B. AB→K
+C. BEG→K
+D. BH→G
+Đáp án: D
+Chủ đề: Phụ thuộc hàm, khóa
+Loại: Vận dụng
+Giải thích: Tách vế phải và bỏ K thừa trong ABK (vì AB→K) thì có AB→D, AB→G, AB→K, BH→A, BH→C, BH→G, BEG→C, BEG→K.
+Xét cái thừa: bỏ BH→G ra, BH vẫn suy được A, rồi có AB→G nên vẫn ra G. Vậy BH→G thừa. Ba phụ thuộc hàm kia không suy lại được nếu bỏ đi.
+Đọc lại: Giáo trình 3 mục 5.5; bg 07 tr. 29–31
+
+Câu 38. Bảng R(**A1, A2**, A3) rất lớn. Truy vấn thường xuyên:
+```
+SELECT * FROM R WHERE A3 BETWEEN 100 AND 200;
+```
+Chọn giải pháp hợp lý nhất:
+A. Đánh Index B-tree trên A3
+B. Đánh Index hash trên A3
+C. Không đánh index, dùng heap file
+D. Chỉ đánh index khóa chính (A1, A2)
+Đáp án: A
+Chủ đề: Chỉ mục
+Loại: Hiểu
+Giải thích: Đây là tìm theo khoảng trên A3. Cây B giữ khóa theo thứ tự nên tìm khoảng tốt. Băm chỉ giúp tìm bằng. Tệp đống phải quét cả bảng. Chỉ mục trên (A1, A2) không liên quan đến điều kiện trên A3.
+Đọc lại: Giáo trình 4 mục 9.2; bg 10 tr. 18, 22
+
+Câu 39. Phát biểu nào sau đây đúng nhất về clustered index trong SQL Server?
+A. Một bảng có thể có nhiều clustered index nếu nhiều cột có index.
+B. Clustered index quyết định thứ tự lưu trữ vật lý của các dòng dữ liệu trong bảng theo key.
+C. Clustered index chỉ là cấu trúc logic, không liên quan vật lý lưu trữ.
+D. Clustered index chỉ được tạo trên khóa chính.
+Đáp án: B
+Chủ đề: Chỉ mục
+Loại: Nhớ
+Giải thích: Chỉ mục phân cụm điều khiển cách đặt các dòng trên đĩa, nên mỗi bảng chỉ có tối đa một, A và C sai. D sai: SQL Server mặc định đặt nó trên khóa chính, nhưng có thể tạo trên cột khác.
+Đọc lại: Giáo trình 4 mục 9.2; bg 10 tr. 25
+
+Câu 40. Tính chất nào đảm bảo giao dịch không "thấy" trạng thái trung gian của giao dịch khác?
+A. Atomicity
+B. Consistency
+C. Isolation
+D. Durability
+Đáp án: C
+Chủ đề: Giao dịch
+Loại: Nhớ
+Giải thích: Isolation là tính cô lập: các giao dịch chạy cùng lúc không thấy kết quả dở dang của nhau. Atomicity là làm hết hoặc không làm gì, Consistency là dữ liệu luôn hợp lệ, Durability là đã COMMIT thì không mất.
+Đọc lại: Giáo trình 4 mục 9.3; Ch9 s.4–5

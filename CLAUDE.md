@@ -4,6 +4,7 @@ Trang tĩnh thi thử trắc nghiệm, chạy từ nhánh `main`, thư mục g�
 
 ## Chủ trang đã chốt
 - Mỗi môn, mỗi đề phải tự đổi được: thêm đề là thêm file, không sửa mã.
+- Trang chủ gom đề theo môn, môn sắp thi đứng trên, môn thi rồi gập lại ở cuối; có ô tìm và nút lọc Chưa thi / Đã thi. Thêm đề của môn mới thì ghi thêm ngày giờ thi vào `exams/lich-thi.json`. Chủ trang đồng ý để ngày giờ thi công khai, không ghi phòng thi hay mã lớp.
 - Giao diện và cách thi giống soict.daotao.ai. Không dùng tên và logo của trường.
 - Cách thi mặc định (`DEFAULTS` trong `js/app.js`): cả đề trên một trang, mỗi câu có nút "Gửi" riêng, chỉ câu đã gửi mới tính, gửi rồi không đổi được. Luôn có bảng số câu để nhảy nhanh.
 - Đếm ngược theo giờ thật và tự nộp khi hết giờ. Tải lại trang không mất bài và không dừng đồng hồ.
@@ -21,6 +22,7 @@ Chỉ xem giao diện. Không bắt đầu, làm tiếp hay nộp bài nào ở 
 
 ## Đề trong `exams/`
 - Chép đúng nguyên văn bản gốc. Thêm hay sửa đề thì so lại từng câu với bản gốc, kể cả số mũ, chỉ số dưới, hình và đáp án.
+- `it3030-2`, `it3090-1`, `it3090-2` gõ lại từ đề cuối kỳ 20251, 20252. Chủ trang đã chọn để công khai (2/1/2027).
 - `it3160-1`: câu 1 đến 36 là đề 20231, không có đáp án chính thức. Đáp án do Claude giải và đối chiếu slide.
 - Sửa đáp án thì các lần thi cũ tự chấm lại theo đáp án mới. Sửa nội dung câu hỏi thì trang báo là đề đã đổi. Đừng đổi số câu của đề đã có người thi, vì lần thi cũ sẽ không xem lại được từng câu.
 

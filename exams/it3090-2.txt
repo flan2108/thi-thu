@@ -1,0 +1,761 @@
+# Đề thi thử lần 2
+Môn: Cơ sở dữ liệu (IT3090)
+Thời gian: 60 phút
+Bài: 2
+Ghi chú: Gõ lại từ đề cuối kỳ 20252 (đề gốc mã IT3292, cùng dạng). 10 câu trùng với đề lần 1 đã thay bằng câu khác. In đậm là khóa chính, in nghiêng là khóa ngoài. Mỗi câu chọn một phương án đúng nhất, hợp lý nhất. Không dùng tài liệu.
+Về đáp án: Đề gốc không có đáp án chính thức, đáp án ở đây do Claude giải. Câu phụ thuộc hàm và đại số đã tính lại bằng chương trình, câu SQL đã chạy thử trên PostgreSQL. 10 câu trùng đề lần 1 đã thay. Câu 21, 33 lấy từ đề 20241. Câu 22 từ đề 20231 và 20241, hình vẽ lại. Câu 31, 32, 34, 36 từ đề 20231. Câu 37 từ đề 20202, các phương án bị cắt trong ảnh nên mình viết lại. Câu 23 và 35 mình soạn, không phải của trường. Câu 13: đề gốc ghi TênNV ở phương án C và D, bảng chỉ có HọTên, mình sửa thành HọTên. Câu 18: đề gốc viết SELECT (MãNZ, TênNhóm) có ngoặc, mình bỏ ngoặc cho đúng cú pháp. Trong phần Đọc lại, "bg 05" là bài giảng số 05 của bộ slide IT3090(E), "Ch4", "Ch9" là slide của thầy Nguyễn Hồng Phương.
+Đọc lại chủ đề:
+- Phụ thuộc hàm, khóa: Giáo trình 3 chương 5; bg 07
+- Dạng chuẩn, phép tách: Giáo trình 3 chương 6; bg 08
+- SQL: Giáo trình 2 chương 3, 4; bg 04, 05
+- Đại số quan hệ: Giáo trình 1 chương 2; bg 03
+- ER, khóa ngoài: Giáo trình 1 mục 1.2; Giáo trình 4 chương 7; bg 06
+- Phân quyền: Giáo trình 4 mục 8.3; bg 05 tr. 51–54
+- Giao dịch: Giáo trình 4 mục 9.3 đến 9.5; Ch9 thầy Phương
+- Chỉ mục: Giáo trình 4 mục 9.1, 9.2; bg 10
+- Khái niệm, an toàn dữ liệu: Giáo trình 1 mục 1.4; Giáo trình 4 mục 8.4
+
+Câu 1. Cho sơ đồ quan hệ R(ABCDEGH), tập phụ thuộc hàm F = {AB→H, BC→D, CD→H, AE→D, AB→E, BD→G}, (AB)⁺ là?
+A. ABCDEGH
+B. ABDEGH
+C. ABDEH
+D. ABEH
+Đáp án: B
+Chủ đề: Phụ thuộc hàm, khóa
+Loại: Vận dụng
+Giải thích: Bắt đầu AB. AB→H, AB→E thêm H, E. AE→D thêm D. BD→G thêm G. Không có phụ thuộc hàm nào có C ở vế phải nên dừng ở ABDEGH.
+C dừng sớm, quên dùng BD→G sau khi đã có D. Cứ thêm được cột mới thì phải duyệt lại từ đầu.
+Đọc lại: Giáo trình 3 mục 5.3; bg 07 tr. 16–19
+
+Câu 2. Cho sơ đồ quan hệ R(ABCDEGHK), tập phụ thuộc hàm F = {ABC→GH, AB→CH, BD→AGK, BEG→CK}, một khóa tối thiểu của R là?
+A. BDH
+B. BDEH
+C. BEH
+D. BDE
+Đáp án: D
+Chủ đề: Phụ thuộc hàm, khóa
+Loại: Vận dụng
+Giải thích: B, D, E không có ở vế phải nào nên khóa nào cũng phải có cả ba. (BDE)⁺: BD→AGK thêm A, G, K; AB→CH thêm C, H. Đủ tám cột, vậy BDE là khóa.
+A thiếu E, C thiếu D. B đủ cột nhưng thừa H nên không tối thiểu.
+Đọc lại: Giáo trình 3 mục 5.4; bg 07 tr. 21–24
+
+Câu 3. Cho sơ đồ quan hệ R(ABCDEGHK), tập phụ thuộc hàm F = {A→D, AB→DE, CE→G, AE→H, AD→E}, V1 = (CDK)⁺, V2 = (AB)⁺, V3 = (AC)⁺, V4 = (AD)⁺. Sắp xếp V1, V2, V3, V4 theo số lượng thuộc tính giảm dần:
+A. V4, V3, V2, V1
+B. V3, V2, V4, V1
+C. V2, V1, V4, V3
+D. V1, V2, V3, V4
+Đáp án: B
+Chủ đề: Phụ thuộc hàm, khóa
+Loại: Vận dụng
+Giải thích: V1 = CDK (3 cột). V2 = ABDEH (5 cột). V3 = ACDEGH (6 cột). V4 = ADEH (4 cột). Giảm dần là V3, V2, V4, V1.
+Mẹo: A kéo theo D, rồi E, rồi H, nên cái nào có A đều có sẵn ADEH.
+Đọc lại: Giáo trình 3 mục 5.3; bg 07 tr. 16–19
+
+Câu 4. Cho sơ đồ quan hệ R(ABCDE), tập phụ thuộc hàm F = {A→D, BE→CD, C→A, E→B}, tập phụ thuộc hàm nào là phủ tối thiểu của F?
+A. {A→D, E→B, E→C, E→D, C→A}
+B. {A→D, E→B, E→C, E→D}
+C. {A→D, E→B, E→C, C→A}
+D. {E→B, E→C, E→D, C→A}
+Đáp án: C
+Chủ đề: Phụ thuộc hàm, khóa
+Loại: Vận dụng
+Giải thích: Tách vế phải: BE→C, BE→D. Vì E→B nên B thừa, còn E→C, E→D. Xét thừa: E→C→A→D nên E→D bỏ được. Còn lại {A→D, E→B, E→C, C→A}.
+A chưa bỏ E→D. B mất C→A, D mất A→D.
+Đọc lại: Giáo trình 3 mục 5.5; bg 07 tr. 29–31
+
+Câu 5. Cho sơ đồ quan hệ R(ABCD) với tập phụ thuộc hàm F = {AB→C, AC→B, BC→D}, dạng chuẩn cao nhất của R đối với F là?
+A. Dạng chuẩn 1
+B. Dạng chuẩn 2
+C. Dạng chuẩn 3
+Đáp án: B
+Chủ đề: Dạng chuẩn, phép tách
+Loại: Vận dụng
+Giải thích: Khóa là AB và AC, nên A, B, C là thuộc tính khóa, chỉ D không khóa. D không phụ thuộc vào riêng A, B hay C nên đạt 2NF. BC→D có BC không phải siêu khóa và D không phải thuộc tính khóa, nên trượt 3NF.
+Đọc lại: Giáo trình 3 mục 6.2; bg 08 tr. 16–17
+
+Câu 6. Cho sơ đồ quan hệ R(ABCDEGH), tập phụ thuộc hàm F = {A→D, AB→DE, CE→G, AE→H, AD→E}.
+
+Cho phép tách ρ = {R1(ADEH), R2(ABC), R3(CEG)}. Khi kiểm tra tính bảo toàn dữ liệu (kẻ bảng và đổi giá trị theo thuật toán) thì có hàng số mấy toàn giá trị aj (j = 1..7)?
+A. Hàng tương ứng với R1(ADEH)
+B. Hàng tương ứng với R2(ABC)
+C. Hàng tương ứng với R3(CEG)
+D. Không có hàng nào có toàn giá trị aj (j = 1..7)
+Đáp án: B
+Chủ đề: Dạng chuẩn, phép tách
+Loại: Vận dụng
+Giải thích: Hàng R2 có sẵn a ở A, B, C. A→D: trùng A với hàng R1 nên được a ở D. AD→E cho a ở E. AE→H cho a ở H. CE→G: trùng C, E với hàng R3 nên được a ở G. Hàng R2 toàn a, phép tách không mất mát.
+Hàng R1 không bao giờ có a ở B vì không phụ thuộc hàm nào suy ra B.
+Đọc lại: Giáo trình 3 mục 6.3; Ch4 s.43–46
+
+Câu 7. Cho sơ đồ quan hệ R(ABCDEGH), tập phụ thuộc hàm F = {A→D, AB→DE, CE→G, AE→H, AD→E}.
+
+Tập phụ thuộc hàm nào không thuộc tập hình chiếu của F vào sơ đồ con S(ABE)?
+A. {A→E, AB→E}
+B. {A→E, B→E}
+C. {AB→E, AB→B}
+D. {AB→A, A→E}
+Đáp án: B
+Chủ đề: Phụ thuộc hàm, khóa
+Loại: Vận dụng
+Giải thích: Hình chiếu gồm mọi phụ thuộc hàm suy ra được từ F mà chỉ dùng A, B, E. A⁺ = ADEH nên A→E có, AB→E cũng có, AB→A và AB→B là hiển nhiên. B⁺ = B nên B→E không có.
+Đọc lại: Giáo trình 3 mục 5.6; Ch4 s.47
+
+Câu 8. Cho sơ đồ quan hệ R(ABC) với tập phụ thuộc hàm F = {A→B, B→C, C→A}, tách thành R1(AB) và R2(BC). Phép tách này là:
+A. Mất mát thông tin và không bảo toàn tập phụ thuộc hàm
+B. Mất mát thông tin và bảo toàn tập phụ thuộc hàm
+C. Không mất mát thông tin và không bảo toàn tập phụ thuộc hàm
+D. Không mất mát thông tin và bảo toàn tập phụ thuộc hàm
+Đáp án: D
+Chủ đề: Dạng chuẩn, phép tách
+Loại: Vận dụng
+Giải thích: Phần chung B xác định được C nên không mất mát.
+Bẫy nằm ở C→A: nhìn qua thì A và C không chung bảng. Nhưng hình chiếu lên AB có B→A (vì B→C→A), hình chiếu lên BC có C→B (vì C→A→B). Ghép lại C→B→A, nên C→A vẫn được bảo toàn.
+Đọc lại: Giáo trình 3 mục 6.4; Ch4 s.47–48
+
+Câu 9. Cho sơ đồ quan hệ R(ABCDE), tập phụ thuộc hàm F = {AB→E, E→C, ABC→D, D→B}, lựa chọn nào chứa các khóa tối thiểu?
+A. AB, AD
+B. AD, AC
+C. AC, AB
+D. ED, AB
+Đáp án: A
+Chủ đề: Phụ thuộc hàm, khóa
+Loại: Vận dụng
+Giải thích: A không có ở vế phải nào nên khóa phải có A, loại D. (AB)⁺: thêm E, C, D, đủ. (AD)⁺: thêm B, rồi E, C, đủ. (AC)⁺ = AC nên không phải khóa, loại B và C.
+Đọc lại: Giáo trình 3 mục 5.4; bg 07 tr. 24
+
+Câu 10. Cho sơ đồ quan hệ R(ABCDE), F = {A→BC, CD→E}. Phép tách về dạng chuẩn 3 không làm mất mát thông tin và bảo toàn tập phụ thuộc hàm là:
+A. r1(ABC), r2(CDE), r3(AD)
+B. r1(AB), r2(AC), r3(CE), r4(AD)
+C. r1(ABC), r2(CDE)
+D. r1(ABC), r2(CDE), r3(ACD)
+Đáp án: A
+Chủ đề: Dạng chuẩn, phép tách
+Loại: Vận dụng
+Giải thích: Khóa là AD. Gom theo vế trái được ABC và CDE, chưa bảng nào chứa khóa nên thêm bảng khóa AD.
+C thiếu bảng khóa nên mất mát. B không có bảng nào chứa C, D, E nên mất CD→E. D vẫn không mất mát và bảo toàn, nhưng bảng ACD có A→C mà khóa là AD, tức C phụ thuộc một phần khóa, không đạt 2NF.
+Đọc lại: Giáo trình 3 mục 6.5; Ch4 s.60–64
+
+Câu 11. Cho sơ đồ quan hệ R(ABCDEF) và hai tập phụ thuộc hàm G = {AB→CE, D→EF, C→D, E→F}, H = {AB→CD, D→EF, C→DF}. Phát biểu nào sau đây là đúng?
+A. Bổ sung phụ thuộc hàm C→F vào tập G thì G tương đương H
+B. Bổ sung phụ thuộc hàm E→F vào tập H thì G tương đương H
+C. Bổ sung phụ thuộc hàm AB→E vào tập H thì G tương đương H
+D. Hai tập G và H tương đương nhau
+Đáp án: B
+Chủ đề: Phụ thuộc hàm, khóa
+Loại: Vận dụng
+Giải thích: Kiểm tra từng chiều. Mọi phụ thuộc hàm của H đều suy được từ G. Ngược lại, từ H suy được AB→CE, D→EF, C→D, chỉ thiếu E→F (theo H thì E⁺ = E). Thêm E→F vào H là hai tập tương đương.
+C→F đã suy được từ G, còn AB→E đã suy được từ H, nên A và C thêm vào cũng như không.
+Đọc lại: Giáo trình 3 mục 5.5; bg 07 tr. 26–27
+
+Câu 12. Cho cơ sở dữ liệu gồm các quan hệ sau:
+NgườiDùng(**MãND**, HọTên, NămSinh, Email, ĐiệnThoại)
+NhómZalo(**MãNZ**, TênNhóm, NgàyTạo)
+ThamGia(**MãTG**, *MãND*, *MãNZ*, NgàyBắtĐầu)
+BàiĐăng(**MãBD**, TiêuĐề, NgàyĐăng, *MãND*)
+Các bảng được định nghĩa khoá chính và khoá ngoài đầy đủ, không có tùy chọn khác. Các khoá ngoài tham chiếu đến thuộc tính cùng tên của các bảng tương ứng. Giả sử year(<dữ liệu kiểu date>) là hàm trả ra năm của dữ liệu kiểu ngày, getdate() là hàm trả ra ngày hiện thời.
+
+Tìm biểu thức tương đương và tối ưu hơn biểu thức đại số quan hệ sau:
+$Π_{HọTên,TênNhóm}(σ_{NămSinh=2007 ∧ NgàyTạo='30/06/2026'}(NgườiDùng * ThamGia * NhómZalo))$
+A. $Π_{HọTên,TênNhóm}(σ_{NămSinh=2007}(NgườiDùng) * ThamGia * σ_{NgàyTạo='30/06/2026'}(NhómZalo))$
+B. $Π_{HọTên,TênNhóm}(σ_{NămSinh=2007}(NgườiDùng * ThamGia) * σ_{NgàyTạo='30/06/2026'}(NhómZalo))$
+C. $Π_{HọTên,TênNhóm}(σ_{NămSinh=2007}(NgườiDùng) * σ_{NgàyTạo='30/06/2026'}(NhómZalo) * ThamGia)$
+D. $Π_{HọTên,TênNhóm}(σ_{NămSinh=2007 ∧ NgàyTạo='30/06/2026'}(NgườiDùng * NhómZalo) * ThamGia)$
+Đáp án: A
+Chủ đề: Đại số quan hệ
+Loại: Hiểu
+Giải thích: Cả bốn đều cho kết quả đúng, khác nhau ở chỗ tốn công. A đẩy mỗi phép chọn xuống sát bảng của nó và chỉ nối các bảng có cột chung.
+B nối NgườiDùng với ThamGia rồi mới lọc năm sinh. C và D ghép NgườiDùng với NhómZalo trước, mà hai bảng này không có cột chung nên thành tích Đề các, rất nhiều dòng.
+Đọc lại: Giáo trình 1 mục 2.6; bg 11 tr. 13–17
+
+Câu 13. Cho cơ sở dữ liệu gồm các quan hệ sau:
+NgườiDùng(**MãND**, HọTên, NămSinh, Email, ĐiệnThoại)
+NhómZalo(**MãNZ**, TênNhóm, NgàyTạo)
+ThamGia(**MãTG**, *MãND*, *MãNZ*, NgàyBắtĐầu)
+BàiĐăng(**MãBD**, TiêuĐề, NgàyĐăng, *MãND*)
+Các bảng được định nghĩa khoá chính và khoá ngoài đầy đủ, không có tùy chọn khác. Các khoá ngoài tham chiếu đến thuộc tính cùng tên của các bảng tương ứng. Giả sử year(<dữ liệu kiểu date>) là hàm trả ra năm của dữ liệu kiểu ngày, getdate() là hàm trả ra ngày hiện thời.
+
+Câu truy vấn nào đưa ra tên và tuổi của các người dùng tại thời điểm truy vấn?
+A. `SELECT HọTên, YEAR(NămSinh) AS Tuoi FROM NgườiDùng`
+B. `SELECT HọTên, NămSinh - 2026 AS Tuoi FROM NgườiDùng`
+C. `SELECT HọTên, YEAR(GETDATE()) - NămSinh AS Tuoi FROM NgườiDùng`
+D. `SELECT HọTên, YEAR(GETDATE()) - 2026 AS Tuoi FROM NgườiDùng`
+Đáp án: C
+Chủ đề: SQL
+Loại: Vận dụng
+Giải thích: Tuổi bằng năm hiện tại trừ năm sinh, và năm hiện tại phải lấy từ GETDATE() để lúc nào chạy cũng đúng.
+A không trừ gì. B trừ ngược và cố định năm 2026. D không dùng đến năm sinh nên ai cũng ra một số.
+Đọc lại: Giáo trình 2 mục 3.1; bg 05 tr. 29
+
+Câu 14. Cho cơ sở dữ liệu gồm các quan hệ sau:
+NgườiDùng(**MãND**, HọTên, NămSinh, Email, ĐiệnThoại)
+NhómZalo(**MãNZ**, TênNhóm, NgàyTạo)
+ThamGia(**MãTG**, *MãND*, *MãNZ*, NgàyBắtĐầu)
+BàiĐăng(**MãBD**, TiêuĐề, NgàyĐăng, *MãND*)
+Các bảng được định nghĩa khoá chính và khoá ngoài đầy đủ, không có tùy chọn khác. Các khoá ngoài tham chiếu đến thuộc tính cùng tên của các bảng tương ứng. Giả sử year(<dữ liệu kiểu date>) là hàm trả ra năm của dữ liệu kiểu ngày, getdate() là hàm trả ra ngày hiện thời.
+
+Câu truy vấn nào đưa ra (MãND, HọTên) các người dùng tham gia đồng thời cả hai nhóm 'Hoàn Kiếm' và 'Đống Đa', nhưng không tham gia nhóm 'Tây Hồ'?
+A.
+```
+SELECT MãND, HọTên
+FROM NgườiDùng, ThamGia, NhómZalo
+WHERE NgườiDùng.MãND = ThamGia.MãND
+  AND ThamGia.MãNZ = NhómZalo.MãNZ
+  AND TênNhóm = 'Hoàn Kiếm'
+  AND TênNhóm = 'Đống Đa'
+  AND TênNhóm <> 'Tây Hồ'
+```
+B.
+```
+(SELECT MãND, HọTên FROM NgườiDùng
+ WHERE MãND IN (SELECT MãND FROM ThamGia
+   WHERE MãNZ IN (SELECT MãNZ FROM NhómZalo
+     WHERE TênNhóm = 'Hoàn Kiếm')))
+UNION
+(SELECT MãND, HọTên FROM NgườiDùng
+ WHERE MãND IN (SELECT MãND FROM ThamGia
+   WHERE MãNZ IN (SELECT MãNZ FROM NhómZalo
+     WHERE TênNhóm = 'Đống Đa')))
+MINUS
+(SELECT MãND, HọTên FROM NgườiDùng
+ WHERE MãND IN (SELECT MãND FROM ThamGia
+   WHERE MãNZ IN (SELECT MãNZ FROM NhómZalo
+     WHERE TênNhóm = 'Tây Hồ')))
+```
+C.
+```
+(SELECT MãND, HọTên
+ FROM NgườiDùng JOIN NhómZalo
+   ON MãND = MãNZ
+ WHERE TênNhóm = 'Hoàn Kiếm')
+INTERSECT
+(SELECT MãND, HọTên
+ FROM NgườiDùng JOIN NhómZalo
+   ON MãND = MãNZ
+ WHERE TênNhóm = 'Đống Đa')
+MINUS
+(SELECT MãND, HọTên
+ FROM NgườiDùng JOIN NhómZalo
+   ON MãND = MãNZ
+ WHERE TênNhóm = 'Tây Hồ')
+```
+D.
+```
+SELECT MãND, HọTên FROM NgườiDùng
+WHERE MãND IN (SELECT MãND
+      FROM ThamGia NATURAL JOIN NhómZalo
+      WHERE TênNhóm = 'Hoàn Kiếm')
+  AND MãND IN (SELECT MãND
+      FROM ThamGia NATURAL JOIN NhómZalo
+      WHERE TênNhóm = 'Đống Đa')
+  AND MãND NOT IN (SELECT MãND
+      FROM ThamGia NATURAL JOIN NhómZalo
+      WHERE TênNhóm = 'Tây Hồ')
+```
+Đáp án: D
+Chủ đề: SQL
+Loại: Hiểu
+Giải thích: D xét riêng ba danh sách: có trong nhóm thứ nhất, có trong nhóm thứ hai, không có trong nhóm thứ ba.
+A bắt một dòng có TênNhóm vừa là 'Hoàn Kiếm' vừa là 'Đống Đa', không bao giờ có (cột MãND trong SELECT cũng không rõ của bảng nào). B dùng UNION nên lấy cả người chỉ ở một trong hai nhóm. C nối người dùng với nhóm bằng MãND = MãNZ, hai mã này không liên quan, phải đi qua ThamGia.
+Đọc lại: Giáo trình 2 mục 4.5, 4.6; bg 05 tr. 20–27
+
+Câu 15. Cho cơ sở dữ liệu gồm các quan hệ sau:
+NgườiDùng(**MãND**, HọTên, NămSinh, Email, ĐiệnThoại)
+NhómZalo(**MãNZ**, TênNhóm, NgàyTạo)
+ThamGia(**MãTG**, *MãND*, *MãNZ*, NgàyBắtĐầu)
+BàiĐăng(**MãBD**, TiêuĐề, NgàyĐăng, *MãND*)
+Các bảng được định nghĩa khoá chính và khoá ngoài đầy đủ, không có tùy chọn khác. Các khoá ngoài tham chiếu đến thuộc tính cùng tên của các bảng tương ứng. Giả sử year(<dữ liệu kiểu date>) là hàm trả ra năm của dữ liệu kiểu ngày, getdate() là hàm trả ra ngày hiện thời.
+
+Câu truy vấn nào đưa ra mã nhóm Zalo và số lượng thành viên của mỗi nhóm?
+A. `SELECT MãNZ, SUM(MãND) FROM ThamGia GROUP BY MãNZ`
+B. `SELECT MãNZ, COUNT(MãNZ) FROM ThamGia GROUP BY MãNZ`
+C. `SELECT MãNZ, COUNT(*) FROM NhómZalo GROUP BY MãNZ`
+D. `SELECT MãNZ, SUM(*) FROM NhómZalo GROUP BY MãNZ`
+Đáp án: B
+Chủ đề: SQL
+Loại: Vận dụng
+Giải thích: Mỗi dòng ThamGia là một lượt tham gia, nên đếm số dòng trong từng nhóm. COUNT(MãNZ) đếm các dòng có MãNZ, mà trong một nhóm thì cột này luôn có giá trị.
+A cộng các mã lại, vô nghĩa. C đếm trong NhómZalo nên nhóm nào cũng ra 1. D sai cú pháp, không có SUM(\*).
+Đọc lại: Giáo trình 2 mục 4.4; bg 05 tr. 28–33
+
+Câu 16. Cho cơ sở dữ liệu gồm các quan hệ sau:
+NgườiDùng(**MãND**, HọTên, NămSinh, Email, ĐiệnThoại)
+NhómZalo(**MãNZ**, TênNhóm, NgàyTạo)
+ThamGia(**MãTG**, *MãND*, *MãNZ*, NgàyBắtĐầu)
+BàiĐăng(**MãBD**, TiêuĐề, NgàyĐăng, *MãND*)
+Các bảng được định nghĩa khoá chính và khoá ngoài đầy đủ, không có tùy chọn khác. Các khoá ngoài tham chiếu đến thuộc tính cùng tên của các bảng tương ứng. Giả sử year(<dữ liệu kiểu date>) là hàm trả ra năm của dữ liệu kiểu ngày, getdate() là hàm trả ra ngày hiện thời.
+
+Lựa chọn nào hợp lý nhất cho phép xóa hoàn toàn nhóm Zalo có tên 'Lĩnh Nam'?
+A.
+```
+DELETE FROM ThamGia WHERE MãNZ IN
+  (SELECT MãNZ FROM NhómZalo
+   WHERE TênNhóm = 'Lĩnh Nam');
+DELETE FROM NhómZalo WHERE TênNhóm = 'Lĩnh Nam';
+```
+B.
+```
+DELETE * FROM BàiĐăng WHERE MãND IN
+  (SELECT MãND FROM ThamGia WHERE MãNZ IN
+    (SELECT MãNZ FROM NhómZalo
+     WHERE TênNhóm = 'Lĩnh Nam'));
+DELETE FROM NhómZalo WHERE TênNhóm = 'Lĩnh Nam';
+```
+C.
+```
+DELETE FROM NhómZalo WHERE TênNhóm = 'Lĩnh Nam';
+```
+D.
+```
+DELETE * FROM NgườiDùng WHERE MãND IN
+  (SELECT MãND FROM ThamGia WHERE MãNZ IN
+    (SELECT MãNZ FROM NhómZalo
+     WHERE TênNhóm = 'Lĩnh Nam'));
+DELETE FROM NhómZalo WHERE TênNhóm = 'Lĩnh Nam';
+```
+Đáp án: A
+Chủ đề: SQL
+Loại: Hiểu
+Giải thích: ThamGia có khóa ngoài trỏ tới NhómZalo và không có CASCADE, nên xóa các dòng ThamGia của nhóm trước, rồi xóa nhóm.
+C bị từ chối nếu nhóm còn thành viên. B và D xóa nhầm bài đăng hoặc cả người dùng, còn dòng ThamGia thì vẫn nguyên. Viết DELETE \* cũng sai cú pháp.
+Đọc lại: Giáo trình 2 mục 3.3, 3.5; bg 04 tr. 20, 28–29
+
+Câu 17. Cho cơ sở dữ liệu gồm các quan hệ sau:
+NgườiDùng(**MãND**, HọTên, NămSinh, Email, ĐiệnThoại)
+NhómZalo(**MãNZ**, TênNhóm, NgàyTạo)
+ThamGia(**MãTG**, *MãND*, *MãNZ*, NgàyBắtĐầu)
+BàiĐăng(**MãBD**, TiêuĐề, NgàyĐăng, *MãND*)
+Các bảng được định nghĩa khoá chính và khoá ngoài đầy đủ, không có tùy chọn khác. Các khoá ngoài tham chiếu đến thuộc tính cùng tên của các bảng tương ứng. Giả sử year(<dữ liệu kiểu date>) là hàm trả ra năm của dữ liệu kiểu ngày, getdate() là hàm trả ra ngày hiện thời.
+
+Câu truy vấn nào tính số thành viên bắt đầu tham gia nhóm 'Tây Hồ' từ đầu năm 2026?
+A.
+```
+SELECT COUNT(MãND) FROM NhómZalo
+WHERE TênNhóm = 'Tây Hồ' AND YEAR(NgàyTạo) = 2026
+```
+B.
+```
+SELECT SUM(MãND) FROM ThamGia
+WHERE MãNZ IN (SELECT MãNZ FROM NhómZalo
+  WHERE TênNhóm = 'Tây Hồ'
+    AND YEAR(NgàyBắtĐầu) = 2026)
+```
+C.
+```
+SELECT COUNT(MãND) FROM ThamGia
+WHERE MãNZ IN (SELECT MãNZ FROM NhómZalo
+  WHERE TênNhóm = 'Tây Hồ' AND YEAR() = 2026)
+```
+D.
+```
+SELECT COUNT(MãND) FROM ThamGia
+WHERE MãNZ IN (SELECT MãNZ FROM NhómZalo
+               WHERE TênNhóm = 'Tây Hồ')
+  AND YEAR(NgàyBắtĐầu) = 2026
+```
+Đáp án: D
+Chủ đề: SQL
+Loại: Vận dụng
+Giải thích: Đếm thì dùng COUNT. Ngày bắt đầu là cột của ThamGia nên điều kiện năm đặt ở câu ngoài, câu con chỉ tìm mã nhóm.
+A dùng NgàyTạo của nhóm và NhómZalo không có cột MãND. B cộng mã thay vì đếm. C gọi YEAR() mà không đưa ngày vào.
+Đọc lại: Giáo trình 2 mục 4.4, 4.5; bg 05 tr. 20–31
+
+Câu 18. Cho cơ sở dữ liệu gồm các quan hệ sau:
+NgườiDùng(**MãND**, HọTên, NămSinh, Email, ĐiệnThoại)
+NhómZalo(**MãNZ**, TênNhóm, NgàyTạo)
+ThamGia(**MãTG**, *MãND*, *MãNZ*, NgàyBắtĐầu)
+BàiĐăng(**MãBD**, TiêuĐề, NgàyĐăng, *MãND*)
+Các bảng được định nghĩa khoá chính và khoá ngoài đầy đủ, không có tùy chọn khác. Các khoá ngoài tham chiếu đến thuộc tính cùng tên của các bảng tương ứng. Giả sử year(<dữ liệu kiểu date>) là hàm trả ra năm của dữ liệu kiểu ngày, getdate() là hàm trả ra ngày hiện thời.
+
+Câu truy vấn nào đưa ra danh sách (MãNZ, TênNhóm) của các nhóm Zalo mà người dùng với MãND = '1756498' tham gia?
+A.
+```
+SELECT MãNZ, TênNhóm FROM NhómZalo
+WHERE MãNZ IN (SELECT MãNZ FROM ThamGia
+               WHERE MãND = '1756498')
+```
+B.
+```
+SELECT * FROM ThamGia
+WHERE MãND = '1756498'
+```
+C.
+```
+SELECT MãNZ, TênNhóm FROM NhómZalo, ThamGia
+WHERE MãND = '1756498'
+```
+D.
+```
+SELECT MãNZ, TênNhóm
+FROM NhómZalo NATURAL JOIN NgườiDùng
+WHERE MãND = '1756498'
+```
+Đáp án: A
+Chủ đề: SQL
+Loại: Vận dụng
+Giải thích: Câu con lấy mã các nhóm người đó tham gia, câu ngoài lấy tên nhóm.
+B không có tên nhóm. C thiếu điều kiện nối và MãNZ có ở cả hai bảng nên không rõ lấy của bảng nào. D nối hai bảng không có cột chung, thành tích Đề các, ra tất cả các nhóm.
+Đọc lại: Giáo trình 2 mục 4.5; bg 05 tr. 20–22
+
+Câu 19. Cho cơ sở dữ liệu gồm các quan hệ sau:
+NgườiDùng(**MãND**, HọTên, NămSinh, Email, ĐiệnThoại)
+NhómZalo(**MãNZ**, TênNhóm, NgàyTạo)
+ThamGia(**MãTG**, *MãND*, *MãNZ*, NgàyBắtĐầu)
+BàiĐăng(**MãBD**, TiêuĐề, NgàyĐăng, *MãND*)
+Các bảng được định nghĩa khoá chính và khoá ngoài đầy đủ, không có tùy chọn khác. Các khoá ngoài tham chiếu đến thuộc tính cùng tên của các bảng tương ứng. Giả sử year(<dữ liệu kiểu date>) là hàm trả ra năm của dữ liệu kiểu ngày, getdate() là hàm trả ra ngày hiện thời.
+
+Câu truy vấn nào lấy ra danh sách các nhóm được tạo trong tháng 6/2026 mà có số thành viên lớn hơn 500?
+A.
+```
+SELECT nz.MãNZ, nz.TênNhóm
+FROM NhómZalo nz JOIN ThamGia tg
+  ON nz.MãNZ = tg.MãNZ
+WHERE nz.NgàyTạo >= '2026-06-01'
+  AND nz.NgàyTạo < '2026-07-01'
+HAVING COUNT(*) > 500
+GROUP BY nz.MãNZ, nz.TênNhóm;
+```
+B.
+```
+SELECT nz.MãNZ, nz.TênNhóm
+FROM NhómZalo nz JOIN ThamGia tg
+  ON nz.MãNZ = tg.MãNZ
+WHERE nz.NgàyTạo >= '2026-06-01'
+  AND nz.NgàyTạo < '2026-07-01'
+  AND COUNT(*) > 500
+GROUP BY nz.MãNZ, nz.TênNhóm;
+```
+C.
+```
+SELECT nz.MãNZ, nz.TênNhóm
+FROM NhómZalo nz JOIN ThamGia tg
+  ON nz.MãNZ = tg.MãNZ
+WHERE nz.NgàyTạo >= '2026-06-01'
+  AND nz.NgàyTạo < '2026-07-01'
+HAVING COUNT(*) > 500;
+```
+D. Không có đáp án đúng
+Đáp án: D
+Chủ đề: SQL
+Loại: Hiểu
+Giải thích: Thứ tự đúng là WHERE, GROUP BY, HAVING. A viết HAVING trước GROUP BY. B để COUNT trong WHERE, mà WHERE chạy trước khi gom nhóm nên không được dùng hàm gộp. C thiếu GROUP BY.
+Viết đúng là lấy câu A rồi đổi chỗ hai dòng cuối.
+Đọc lại: Giáo trình 2 mục 4.1, 4.4; bg 05 tr. 34–36
+
+Câu 20. So với hệ thống xử lý tệp truyền thống, ưu điểm quan trọng của hệ quản trị cơ sở dữ liệu là gì?
+A. Dữ liệu được lưu trong nhiều tệp riêng biệt, mỗi chương trình ứng dụng tự quản lý cấu trúc tệp của mình.
+B. Dữ liệu được quản lý tập trung hơn, giảm dư thừa, tăng khả năng chia sẻ, bảo đảm an toàn và toàn vẹn dữ liệu tốt hơn.
+C. Mỗi ứng dụng phải tự viết toàn bộ chương trình kiểm tra quyền truy cập, sao lưu và phục hồi dữ liệu.
+D. Dữ liệu không cần có cấu trúc rõ ràng, nên có thể lưu trữ tùy ý mà không cần mô hình dữ liệu.
+Đáp án: B
+Chủ đề: Khái niệm, an toàn dữ liệu
+Loại: Nhớ
+Giải thích: A và C mô tả chính nhược điểm của cách lưu bằng tệp. D sai vì cơ sở dữ liệu quan hệ phải có cấu trúc khai báo trước.
+Đọc lại: Giáo trình 1 mục 1.4; bg 01 tr. 14–32
+
+Câu 21. Cho cơ sở dữ liệu:
+KhánGiả(**MãKG**, HọTên, Tuổi, ĐịaChỉ)
+Phim(**MãPh**, TênPhim, ThểLoại, NămSảnXuất)
+XemPhim(**MãXem**, *MãKG*, *MãPh*, ĐiểmĐánhGiá)
+Loại liên kết giữa Phim và XemPhim là:
+A. Liên kết nhiều – 1
+B. Liên kết 1 – nhiều
+C. Liên kết nhiều – nhiều
+D. Liên kết 1 – 1
+Đáp án: B
+Chủ đề: ER, khóa ngoài
+Loại: Hiểu
+Giải thích: Khóa ngoài MãPh nằm ở XemPhim, nên mỗi lượt xem thuộc một phim, còn một phim có nhiều lượt xem. Đọc theo thứ tự Phim rồi XemPhim là 1 – nhiều.
+Nhiều – nhiều là giữa KhánGiả và Phim, qua bảng trung gian XemPhim. A là đọc ngược thứ tự.
+Đọc lại: Giáo trình 4 mục 7.2, 7.3; bg 06 tr. 17, 26
+
+Câu 22. Một nhà máy sản xuất ô-tô sản xuất nhiều mẫu xe khác nhau. Mỗi mẫu xe được lắp ráp từ nhiều linh kiện khác và một linh kiện có thể sử dụng được trong nhiều mẫu xe khác nhau. Mỗi mẫu xe được sản xuất tại một phân xưởng được đặt tại 1 thành phố, mỗi thành phố chỉ có 1 phân xưởng. Mỗi linh kiện chỉ được sản xuất tại một phân xưởng. Trong các sơ đồ ER sau, sơ đồ nào phù hợp nhất với mô tả trên?
+![Bốn sơ đồ ER A, B, C, D với FACTORY, MODEL, PARTS](data:image/png;base64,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)
+A. Sơ đồ A
+B. Sơ đồ B
+C. Sơ đồ C
+D. Sơ đồ D
+Đáp án: A
+Chủ đề: ER, khóa ngoài
+Loại: Vận dụng
+Giải thích: Tìm đủ ba câu trong mô tả. Một phân xưởng làm nhiều mẫu xe: FACTORY 1–m MODEL. Một phân xưởng làm nhiều linh kiện: FACTORY 1–m PARTS. Mẫu xe và linh kiện: m–m. Chỉ sơ đồ A có cả ba.
+B thiếu nơi sản xuất linh kiện. C gộp cả ba vào một liên kết nên không nói được linh kiện làm ở đâu. D thêm thực thể CAR MANUFACTURER và cho hãng xe làm mẫu xe, không nói mẫu xe làm ở phân xưởng nào.
+Đọc lại: Giáo trình 4 mục 7.2; bg 06 tr. 9–17
+
+Câu 23. Cho sơ đồ ER:
+![Sơ đồ ER: PhongBan (MaPB khóa, TenPB) 1–N LamViec (NgayVao) với NhanVien (MaNV khóa, HoTen)](data:image/png;base64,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)
+Khi chuyển sang mô hình quan hệ, cách nào sau đây là hợp lý nhất?
+A. PhongBan(**MaPB**, TenPB, *MaNV*, NgayVao)
+NhanVien(**MaNV**, HoTen)
+B. PhongBan(**MaPB**, TenPB)
+NhanVien(**MaNV**, HoTen)
+LamViec(NgayVao)
+C. PhongBan(**MaPB**, TenPB)
+NhanVien(**MaNV**, HoTen, *MaPB*, NgayVao)
+D. PhongBan(**MaPB**, TenPB, NgayVao)
+NhanVien(**MaNV**, HoTen, *MaPB*)
+Đáp án: C
+Chủ đề: ER, khóa ngoài
+Loại: Vận dụng
+Giải thích: Liên kết 1–N thì đưa khóa của bên 1 sang bảng của bên N làm khóa ngoài, thuộc tính của liên kết cũng đi theo sang bên N. Ở đây mỗi nhân viên có một phòng và một ngày vào.
+A đặt khóa ngoài ở bên 1, mỗi phòng chỉ ghi được một nhân viên. B không nối được ngày vào với ai. D ghi ngày vào ở phòng, cả phòng chung một ngày.
+Đọc lại: Giáo trình 4 mục 7.3; bg 06 tr. 26
+
+Câu 24. Cho các sơ đồ quan hệ sau:
+SinhVien(**MaSV**, HoTen, NgaySinh, *MaLop*)
+Lop(**MaLop**, TenLop, *MaKhoa*)
+Khoa(**MaKhoa**, TenKhoa)
+Phát biểu nào sau đây là đúng nhất?
+A. SinhVien.MaLop là khóa chính của bảng SinhVien.
+B. Lop.MaKhoa là khóa ngoài tham chiếu đến bảng Khoa.
+C. Khoa.MaKhoa là khóa ngoài tham chiếu đến bảng Lop.
+D. SinhVien.MaSV là khóa ngoài tham chiếu đến bảng Lop.
+Đáp án: B
+Chủ đề: ER, khóa ngoài
+Loại: Nhớ
+Giải thích: MaKhoa là khóa chính của Khoa, xuất hiện ở Lop để cho biết lớp thuộc khoa nào, nên Lop.MaKhoa là khóa ngoài. C đảo ngược chiều tham chiếu. Khóa chính của SinhVien là MaSV, không phải MaLop.
+Đọc lại: Giáo trình 1 mục 1.2; bg 01 tr. 47–49
+
+Câu 25. Cho quan hệ R(ABCF), S(BDEG), T(ACHK), hãy cho biết sơ đồ quan hệ của phép toán: $(S × T) ÷ R$
+A. ABCD
+B. EGHK
+C. BDEG
+D. Không có đáp án đúng
+Đáp án: D
+Chủ đề: Đại số quan hệ
+Loại: Hiểu
+Giải thích: S × T có các cột A, B, C, D, E, G, H, K. Muốn chia cho R thì mọi cột của R phải có trong bảng bị chia, mà F không có. Phép chia không thực hiện được.
+B là kết quả nếu R là (A, B, C, D). Trước khi chia luôn kiểm tra cột trước.
+Đọc lại: Giáo trình 1 mục 2.4, 2.5; bg 03 tr. 20–23
+
+Câu 26. Cho các quan hệ R(ABCD), S(BDEG), T(ACHK), và các quan hệ V1 = (S \* T) ÷ R, V2 = R \* S, $V3 = S * Π_{CHK}(T)$, $V4 = Π_{AB}(R) * Π_{BD}(S) * Π_{CH}(T)$, hãy sắp xếp các quan hệ {V1, V2, V3, V4} theo thứ tự giảm dần về bậc.
+A. V1, V2, V3, V4
+B. V2, V3, V4, V1
+C. V3, V2, V4, V1
+D. V4, V1, V3, V2
+Đáp án: C
+Chủ đề: Đại số quan hệ
+Loại: Vận dụng
+Giải thích: Bậc là số cột. S \* T có 8 cột A, B, C, D, E, G, H, K, chia cho R(ABCD) còn EGHK: V1 bậc 4. V2 gồm A, B, C, D, E, G: bậc 6. V3 gồm B, D, E, G, C, H, K: bậc 7. V4 gồm A, B, D, C, H: bậc 5.
+Đọc lại: Giáo trình 1 mục 2.5; bg 03 tr. 20–25
+
+Câu 27. Cho ba quan hệ:
+r
+| A | B | C |
+| 1 | 5 | 8 |
+| 9 | 9 | 9 |
+| 6 | 5 | 7 |
+| 2 | 6 | 7 |
+s
+| D | E | C |
+| 2 | 3 | 8 |
+| 4 | 6 | 8 |
+| 6 | 5 | 7 |
+t
+| D | E |
+| 2 | 3 |
+| 4 | 6 |
+Kết quả của $(r * s) ÷ t$ là:
+A. (A, B, C) = (1, 5, 8)
+B. (A, B, C) = (6, 5, 7)
+C. (A, B, C) = (9, 9, 9)
+D. (A, B, C) = (6, 5, 7), (2, 6, 7)
+Đáp án: A
+Chủ đề: Đại số quan hệ
+Loại: Vận dụng
+Giải thích: Nối theo C: (1, 5, 8) đi với (2, 3) và (4, 6); (6, 5, 7) và (2, 6, 7) chỉ đi với (6, 5); (9, 9, 9) không khớp dòng nào. Chia cho t giữ bộ đi kèm đủ cả (2, 3) và (4, 6), chỉ có (1, 5, 8).
+Đọc lại: Giáo trình 1 mục 2.3, 2.4; bg 03 tr. 20–25
+
+Câu 28. Cho hai quan hệ:
+SinhVien(**MaSV**, HoTen, *MaLop*)
+Lop(**MaLop**, TenLop)
+Trong đó MaLop trong bảng SinhVien là khóa ngoài tham chiếu đến MaLop trong bảng Lop. Ràng buộc này chủ yếu nhằm đảm bảo loại toàn vẹn nào?
+A. Toàn vẹn thực thể.
+B. Toàn vẹn tham chiếu.
+C. Toàn vẹn miền giá trị.
+D. Toàn vẹn người dùng.
+Đáp án: B
+Chủ đề: ER, khóa ngoài
+Loại: Nhớ
+Giải thích: Khóa ngoài bảo đảm giá trị tham chiếu phải có thật ở bảng kia, đó là toàn vẹn tham chiếu. Toàn vẹn thực thể là việc của khóa chính, toàn vẹn miền là việc của kiểu dữ liệu, NOT NULL, CHECK.
+Đọc lại: Giáo trình 4 mục 8.1; bg 13 Constraints tr. 11
+
+Câu 29. Phát biểu nào sau đây thể hiện đúng nhất ý nghĩa của an toàn dữ liệu?
+A. Đảm bảo dữ liệu luôn được lưu trữ ở dạng chuẩn 3NF.
+B. Đảm bảo chỉ những người dùng được cấp quyền phù hợp mới có thể truy cập hoặc thao tác trên dữ liệu.
+C. Đảm bảo mọi bảng đều phải có khóa chính và khóa ngoài.
+D. Đảm bảo dữ liệu không bị dư thừa trong quá trình thiết kế cơ sở dữ liệu.
+Đáp án: B
+Chủ đề: Khái niệm, an toàn dữ liệu
+Loại: Nhớ
+Giải thích: An toàn là chống truy nhập trái phép, tức là "đúng người". A và D là chuyện chuẩn hóa. C là chuyện ràng buộc, thuộc về toàn vẹn.
+Đọc lại: Giáo trình 4 mục 8.4; bài 7 cô Trinh s.6, 16
+
+Câu 30. Trong hệ quản trị cơ sở dữ liệu, khung nhìn (VIEW) được hiểu đúng nhất là gì?
+A. Một bảng vật lý được lưu riêng trên đĩa, luôn chứa bản sao đầy đủ dữ liệu từ các bảng gốc.
+B. Một bảng ảo được định nghĩa bởi một câu truy vấn, cho phép người dùng xem hoặc thao tác với dữ liệu theo một góc nhìn nhất định từ một hoặc nhiều bảng.
+C. Một loại chỉ mục đặc biệt dùng để tăng tốc mọi câu truy vấn SELECT.
+D. Một cơ chế sao lưu dữ liệu tự động khi bảng gốc bị thay đổi.
+Đáp án: B
+Chủ đề: SQL
+Loại: Nhớ
+Giải thích: View chỉ lưu câu SELECT, không lưu dữ liệu. Mỗi lần dùng view thì dữ liệu lấy từ bảng gốc, nên A và D sai. View cũng không phải chỉ mục.
+Đọc lại: Giáo trình 2 mục 4.7; bg 05 tr. 42–49
+
+Câu 31. Câu lệnh phân quyền `GRANT x ON y TO z WITH GRANT OPTION`. Phát biểu nào đúng về x, y, z?
+A. x là một hoặc nhiều thao tác, y là một hoặc nhiều đối tượng, z là một hoặc một nhóm người sử dụng
+B. x là một hoặc nhiều đối tượng, y là một hoặc nhiều thao tác, z là một hoặc một nhóm người sử dụng
+C. x là một hoặc nhiều thao tác, y là một hoặc một nhóm người sử dụng, z là một hoặc nhiều đối tượng
+D. x là một hoặc một nhóm người sử dụng, y là một hoặc nhiều thao tác, z là một hoặc nhiều đối tượng
+Đáp án: A
+Chủ đề: Phân quyền
+Loại: Nhớ
+Giải thích: Thử thay bằng ví dụ: GRANT SELECT ON SinhVien TO tom. SELECT là thao tác, SinhVien là đối tượng, tom là người dùng.
+Đọc lại: Giáo trình 4 mục 8.3; bg 05 tr. 51–53
+
+Câu 32. Phát biểu nào dưới đây là SAI?
+A. Định nghĩa tốt giao dịch cho phép đảm bảo tính nhất quán và đúng đắn của dữ liệu.
+B. Một giao dịch cụ thể do hệ quản trị cơ sở dữ liệu tự phát hiện và định nghĩa.
+C. Các tính chất của giao dịch (ACID) được đảm bảo bởi mô đun quản trị giao dịch của hệ quản trị cơ sở dữ liệu.
+D. Giao dịch là một tập các thao tác được xử lý như một đơn vị không thể chia cắt được.
+Đáp án: B
+Chủ đề: Giao dịch
+Loại: Hiểu
+Giải thích: Giao dịch bắt đầu và kết thúc ở đâu là do người lập trình viết ra bằng BEGIN TRANSACTION và COMMIT. Hệ quản trị chỉ bảo đảm ACID cho giao dịch đã được khai báo.
+Đọc lại: Giáo trình 4 mục 9.3; Ch9 s.3–5
+
+Câu 33. Chỉ những dữ liệu hợp lệ được lưu trữ là tính chất nào của một giao dịch?
+A. Tính cô lập
+B. Tính nguyên tố
+C. Tính nhất quán
+D. Tính bền vững
+Đáp án: C
+Chủ đề: Giao dịch
+Loại: Nhớ
+Giải thích: Nhất quán (Consistency): trước và sau giao dịch dữ liệu đều thỏa mọi ràng buộc, tức là hợp lệ. Nguyên tố là làm hết hoặc không làm gì, cô lập là không thấy việc dở dang của nhau, bền vững là đã COMMIT thì không mất.
+Đọc lại: Giáo trình 4 mục 9.3; Ch9 s.4–5
+
+Câu 34. Cho cơ sở dữ liệu gồm các quan hệ sau:
+CongDan(**CCCD**, HoTen, Tuoi, DiaChi)
+Tiem(**CCCD, MaV**, NgayTiem, MuiTiem)
+Vaccine(**MaV**, TenVaccine)
+Biểu thức đại số quan hệ nào KHÔNG đúng với yêu cầu: liệt kê họ tên những công dân dưới 11 tuổi đã tiêm vaccine Pfizer ở mũi tiêm thứ hai?
+A. $π_{HoTen}(σ_{Tuoi<11}(CongDan) * σ_{MuiTiem=2}(Tiem) * σ_{TenVaccine='Pfizer'}(Vaccine))$
+B. $π_{HoTen}(σ_{Tuoi<11}(CongDan) * σ_{MuiTiem=2}(π_{MuiTiem}(Tiem)) * σ_{TenVaccine='Pfizer'}(Vaccine))$
+C. $π_{HoTen}(σ_{Tuoi<11}(CongDan) * σ_{MuiTiem=2}(Tiem) * π_{MaV}(σ_{TenVaccine='Pfizer'}(Vaccine)))$
+D. $π_{HoTen}(π_{CCCD,HoTen}(σ_{Tuoi<11}(CongDan)) * σ_{MuiTiem=2}(Tiem) * σ_{TenVaccine='Pfizer'}(Vaccine))$
+Đáp án: B
+Chủ đề: Đại số quan hệ
+Loại: Hiểu
+Giải thích: B chiếu Tiem còn mỗi cột MuiTiem nên mất CCCD và MaV, hai cột dùng để nối. Phép \* thành tích Đề các và ra mọi công dân dưới 11 tuổi.
+C và D cũng chiếu sớm nhưng vẫn giữ cột nối (MaV, CCCD) nên đúng.
+Đọc lại: Giáo trình 1 mục 2.3, 2.6; bg 03 tr. 15–25
+
+Câu 35. Quản trị viên đã chạy lệnh `GRANT SELECT ON KhachHang TO u1 WITH GRANT OPTION;`. Sau đó u1 chạy lệnh `GRANT SELECT ON KhachHang TO u2;`. Bây giờ quản trị viên chạy lệnh:
+```
+REVOKE SELECT ON KhachHang FROM u1 RESTRICT;
+```
+Điều gì xảy ra?
+A. Cả u1 và u2 đều mất quyền SELECT.
+B. Chỉ u1 mất quyền SELECT, u2 vẫn giữ.
+C. u1 vẫn có quyền SELECT nhưng không được cấp cho người khác nữa.
+D. Lệnh bị từ chối vì u1 đã cấp quyền này cho u2.
+Đáp án: D
+Chủ đề: Phân quyền
+Loại: Hiểu
+Giải thích: RESTRICT chỉ cho thu hồi khi chưa ai được cấp tiếp. Ở đây u2 đang có quyền nhờ u1 nên lệnh không được thực hiện, không ai mất quyền.
+A là kết quả nếu dùng CASCADE. C là kết quả của REVOKE GRANT OPTION FOR … CASCADE (lúc đó u2 cũng mất quyền).
+Đọc lại: Giáo trình 4 mục 8.3; bg 05 tr. 54
+
+Câu 36. Giả sử có chỉ mục được tạo trên thuộc tính A của quan hệ R, phát biểu nào dưới đây đúng?
+A. Khi thực hiện câu lệnh truy vấn trên thuộc tính A, chỉ mục này có thể không được sử dụng.
+B. Mọi phép so sánh áp dụng trên thuộc tính A đều có thể sử dụng chỉ mục này.
+C. Chỉ mục này không làm phát sinh không gian lưu trữ của hệ thống.
+D. Không thể tạo thêm 1 chỉ mục khác trên quan hệ R.
+Đáp án: A
+Chủ đề: Chỉ mục
+Loại: Hiểu
+Giải thích: Bộ tối ưu tự quyết định có dùng chỉ mục hay không. Bảng nhỏ hoặc truy vấn lấy gần hết bảng thì quét thẳng còn nhanh hơn.
+B sai, chẳng hạn chỉ mục băm không giúp được phép > hay <. C sai vì chỉ mục là cấu trúc riêng, tốn chỗ trên đĩa. D sai, một bảng có nhiều chỉ mục được.
+Đọc lại: Giáo trình 4 mục 9.2; bg 10 tr. 20–27
+
+Câu 37. Cho cơ sở dữ liệu gồm các quan hệ:
+Kháchhàng(**MãKH**, Họtên, Sốđiệnthoại, Cơquan)
+Nhàchothuê(**MãN**, Địachỉ, Giáthuê, Tênchủnhà)
+Hợpđồng(**MãN, MãKH**, Ngàybắtđầu, Ngàykếtthúc)
+Các lệnh tạo các bảng trên như sau:
+```
+CREATE TABLE Kháchhàng(
+  MãKH char(8) primary key;
+  Họtên char(30) NOT NULL;
+  Sốđiệnthoại char(11);
+  Cơquan char(30);
+);
+CREATE TABLE Nhàchothuê(
+  MãN char(6) primary key,
+  Địachỉ varchar(70),
+  Giáthuê int,
+  Tênchủnhà char(30),
+);
+CREATE TABLE Hợpđồng(
+  MãN char(6) primary key,
+  MãKH char(8) primary key,
+  Ngàybắtđầu date,
+  Ngàykếtthúc date,
+  foreign key references Nhàchothuê(MãN),
+  foreign key references Kháchhàng(MãKH)
+);
+```
+Hỏi lệnh tạo bảng nào có lỗi (xét theo cú pháp SQL chuẩn)?
+A. Chỉ lệnh tạo bảng Hợpđồng
+B. Lệnh tạo bảng Kháchhàng và Hợpđồng
+C. Cả ba lệnh
+D. Lệnh tạo bảng Kháchhàng và Nhàchothuê
+Đáp án: C
+Chủ đề: SQL
+Loại: Vận dụng
+Giải thích: Kháchhàng: dùng dấu chấm phẩy giữa các cột, phải là dấu phẩy. Nhàchothuê: thừa dấu phẩy sau cột cuối cùng. Hợpđồng: hai lần primary key trong một bảng, trong khi khóa gồm hai cột phải viết một dòng PRIMARY KEY (MãN, MãKH); ngoài ra foreign key thiếu tên cột, phải là FOREIGN KEY (MãN) REFERENCES Nhàchothuê(MãN).
+Lỗi dễ sót nhất là dấu phẩy thừa ở bảng thứ hai.
+Đọc lại: Giáo trình 2 mục 3.2; bg 04 tr. 11, 16–21
+
+Câu 38. Cho bảng SinhVien(MaSV, HoTen, Lop, DiemTB). Người quản trị cấp quyền cho người dùng GiangVien bằng lệnh:
+```
+GRANT SELECT, UPDATE(DiemTB) ON SinhVien
+TO GiangVien WITH GRANT OPTION;
+```
+Sau đó, người dùng GiangVien muốn cấp cho TroGiang quyền xem dữ liệu sinh viên bằng lệnh:
+```
+GRANT SELECT ON SinhVien TO TroGiang;
+```
+Phát biểu nào sau đây là đúng nhất?
+A. Lệnh thứ hai sai vì GiangVien chỉ được quyền sử dụng bảng, không được cấp quyền cho người khác.
+B. Lệnh thứ hai đúng vì GiangVien được cấp quyền SELECT kèm theo WITH GRANT OPTION.
+C. Lệnh thứ hai sai vì muốn cấp quyền cho người khác thì bắt buộc phải có quyền UPDATE trên tất cả các cột.
+D. Lệnh thứ hai đúng, nhưng TroGiang sẽ tự động có cả quyền UPDATE(DiemTB).
+Đáp án: B
+Chủ đề: Phân quyền
+Loại: Hiểu
+Giải thích: WITH GRANT OPTION cho GiangVien được cấp tiếp những quyền mình có. Lệnh thứ hai chỉ cấp SELECT nên TroGiang chỉ có SELECT, không tự có thêm UPDATE(DiemTB), vì vậy D sai.
+Đọc lại: Giáo trình 4 mục 8.3; bg 05 tr. 51–54
+
+Câu 39. Quan hệ R có bậc m, lực lượng k, quan hệ S có bậc n, lực lượng h, phát biểu nào đúng về $R × S$?
+A. Bậc m\*n và lực lượng k+h
+B. Bậc max{m, n} và lực lượng k\*h
+C. Bậc m+n và lực lượng k+h
+D. Bậc m+n và lực lượng k\*h
+Đáp án: D
+Chủ đề: Đại số quan hệ
+Loại: Nhớ
+Giải thích: Bậc là số cột, lực lượng là số dòng. Tích Đề các đặt cột của hai bảng cạnh nhau nên cột cộng lại, và ghép mỗi dòng của R với mọi dòng của S nên dòng nhân lên.
+Đọc lại: Giáo trình 1 mục 1.1, 2.3; bg 03 tr. 13
+
+Câu 40. Cho hai quan hệ R và S khả hợp, biểu thức nào không tương đương với R ∩ S?
+A. R \ (R \ S)
+B. S \ (S \ R)
+C. (R ∪ S) \ (R \ S) \ (S \ R)
+D. R \ R \ S
+Đáp án: D
+Chủ đề: Đại số quan hệ
+Loại: Hiểu
+Giải thích: Không có ngoặc thì làm từ trái sang: R \ R rỗng, rỗng trừ S vẫn rỗng.
+A: bỏ khỏi R những dòng chỉ R có, còn lại phần chung. B tương tự, tính từ phía S. C lấy tất cả rồi bỏ phần riêng của mỗi bên, cũng còn phần chung.
+Đọc lại: Giáo trình 1 mục 2.2; bg 03 tr. 10–12

@@ -1,8 +1,8 @@
 // Mock exam site: router, views and the timer. All text on screen is Vietnamese.
-import { parseExam, fingerprint, blocks, inline, esc, imageNames } from './format.js?v=e6677fef91';
-import { grade, resultText, hhmm, dayMonth, num, countdown, span, givenOf, unsentOf } from './score.js?v=e6677fef91';
-import { store, RUNNING_KEY } from './store.js?v=e6677fef91';
-import { claudePrompt } from './prompt.js?v=e6677fef91';
+import { parseExam, fingerprint, blocks, inline, esc, imageNames } from './format.js?v=3eacc5e88f';
+import { grade, resultText, hhmm, dayMonth, num, countdown, span, givenOf, unsentOf } from './score.js?v=3eacc5e88f';
+import { store, RUNNING_KEY } from './store.js?v=3eacc5e88f';
+import { claudePrompt } from './prompt.js?v=3eacc5e88f';
 
 // How the real exam works, unless an exam file says otherwise:
 // every question on one page (0), each answer sent on its own, and a sent answer is final.
@@ -19,10 +19,10 @@ const icon = (name) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">$
   eyeOff: '<path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3 3.8M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/>',
   list: '<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
   check: '<path d="M4 12.5l5.5 5.5L20 7"/>', calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
-  copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>', plus: '<path d="M12 5v14M5 12h14"/>',
+  copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>', plus: '<path d="M12 5v14M5 12h14"/>', search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
 }[name]}</svg>`;
 
-const state = { exams: [], loadError: '', filter: null, critical: false, low: false, unsaved: null };
+const state = { exams: [], dates: {}, find: '', show: 'all', loadError: '', filter: null, critical: false, low: false, unsaved: null };
 let running = store.running();
 
 /* ---------- Exams ---------- */
@@ -32,6 +32,7 @@ async function loadExams() {
   try {
     const get = async (path) => { const r = await fetch(path, { cache: 'no-cache' }); if (!r.ok) throw new Error(path); return r; };
     const ids = await (await get('exams/index.json')).json();
+    state.dates = await get('exams/lich-thi.json').then((r) => r.json()).catch(() => ({})); // optional: when each subject's real exam is
     const texts = await Promise.all(ids.map((id) => get(`exams/${id}.txt`).then((r) => r.text())));
     ids.forEach((id, i) => list.push({ id, text: texts[i], images: null, ...parseExam(texts[i]) }));
   } catch { state.loadError = 'Không tải được danh sách đề. Kiểm tra mạng rồi tải lại trang.'; }
@@ -122,20 +123,50 @@ const gradeAgain = (a) => { const exam = findExam(a.examId)?.exam; return exam &
 const scoreOf = (a) => gradeAgain(a) ?? a;
 const attemptLine = (a) => { const { score, max } = scoreOf(a); return `${num(score)}/${num(max)} điểm`; };
 const outOfTen = ({ score, max }) => (max ? num((score / max) * 10) : '–');
-const codeOf = (exam) => exam.subject.match(/\(([^)]{2,12})\)/)?.[1] || exam.subject.split(/\s+/).slice(0, 3).join(' ') || 'Đề thi';
+const subjectCode = ({ subject }) => subject?.match(/\(([^)]{2,12})\)/)?.[1] ?? '';
 
-function viewHome() {
-  const history = store.history();
-  const cards = state.exams.map(({ id, exam, problems, own }) => {
+// Exams are grouped by subject. The subject whose real exam comes next stands first; subjects already sat go to the end, folded.
+const WEEKDAYS = ['Chủ nhật', 'thứ Hai', 'thứ Ba', 'thứ Tư', 'thứ Năm', 'thứ Sáu', 'thứ Bảy'];
+const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+function subjects() {
+  const map = new Map(), nameOf = (exam) => exam.subject.replace(/\s*\([^)]*\)\s*$/, '') || 'Chưa ghi môn';
+  const codes = new Map(state.exams.filter(({ exam }) => subjectCode(exam)).map(({ exam }) => [plain(nameOf(exam)), subjectCode(exam)])); // an own exam may give the name only
+  for (const entry of state.exams) {
+    const name = nameOf(entry.exam), code = subjectCode(entry.exam) || codes.get(plain(name)) || '', key = code || plain(name);
+    const when = Date.parse(String(state.dates[code] ?? '').replace(' ', 'T')) || null;
+    if (!map.has(key)) map.set(key, { code, name, when, past: !!when && when + 2 * 3600000 < Date.now(), sample: entry.id === 'mau', list: [] });
+    map.get(key).list.push(entry);
+  }
+  const rank = (s) => (s.sample ? 3 : s.past ? 2 : s.when ? 0 : 1);
+  return [...map.values()].sort((a, b) => rank(a) - rank(b) || (a.when ?? 0) - (b.when ?? 0));
+}
+const FILTER_HOME = { all: 'Tất cả', todo: 'Chưa thi', done: 'Đã thi' };
+function homeList() {
+  const history = store.history(), want = plain(state.find).split(/\s+/).filter(Boolean);
+  const row = ({ id, exam, problems, own }) => {
     const past = history.filter((a) => a.examId === id), last = past.at(-1), on = running?.examId === id;
     const status = on ? `Đang làm, hết giờ lúc ${hhmm(running.endsAt)}` : last ? `Đã thi ${past.length} lần, gần nhất ${attemptLine(last)}` : 'Chưa thi';
-    const button = on ? '<a class="btn" href="#/thi">Làm tiếp</a>' : `<a class="btn" href="#/de/${esc(id)}">${last ? 'Thi lại' : 'Vào thi'}</a>`;
-    return `<article class="exam-card"><div class="cover" aria-hidden="true"><b>${esc(codeOf(exam))}</b><span>${own ? 'Đề bạn thêm' : 'Đề có sẵn'}</span></div><div class="info"><h2>${esc(exam.title)}</h2>
-      <p class="meta"><span>${esc(exam.subject || 'Chưa ghi môn')}</span><span>${icon('list')}${exam.questions.length} câu</span><span>${icon('clock')}${exam.minutes} phút</span><span>${icon('calendar')}${status}</span></p>
-      <div class="row">${button}${last ? `<a class="btn plain" href="#/ket-qua/${esc(last.id)}">Xem kết quả</a>` : ''}</div>${problems.some((p) => p.level === 'error') ? '<p class="missing">Đề này có chỗ chưa đọc được.</p>' : ''}</div></article>`;
+    const button = on ? '<a class="btn small" href="#/thi">Làm tiếp</a>' : `<a class="btn small${last ? ' plain' : ''}" href="#/de/${esc(id)}">${last ? 'Thi lại' : 'Vào thi'}</a>`;
+    return `<li class="exam-row"><div class="info"><h3><a href="#/de/${esc(id)}">${esc(exam.title)}</a>${own ? '<em class="own">Đề bạn thêm</em>' : ''}</h3>
+      <p class="meta"><span>${icon('list')}${exam.questions.length} câu</span><span>${icon('clock')}${exam.minutes} phút</span><span class="${last && !on ? 'done' : ''}">${icon(last && !on ? 'check' : 'calendar')}${status}</span></p>${problems.some((p) => p.level === 'error') ? '<p class="missing">Đề này có chỗ chưa đọc được.</p>' : ''}</div>
+      <div class="row">${last && !on ? `<a class="btn small plain" href="#/ket-qua/${esc(last.id)}">Xem kết quả</a>` : ''}${button}</div></li>`;
+  };
+  const html = subjects().map((s) => {
+    const list = s.list.filter(({ id, exam }) => want.every((w) => plain(`${s.code} ${exam.subject} ${exam.title} ${id}`).includes(w)) && (state.show === 'all' || history.some((a) => a.examId === id) === (state.show === 'done')));
+    if (!list.length) return '';
+    const d = s.when && new Date(s.when), day = d && `${WEEKDAYS[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1}`;
+    const head = `${s.code ? `<b class="code">${esc(s.code)}</b>` : ''}<h2>${esc(s.name)}</h2><span class="count">${list.length} đề</span>${d ? `<span class="when">${icon('calendar')}${s.past ? `Đã thi ${day}` : `Thi ${hhmm(s.when)}, ${day}`}</span>` : ''}`;
+    const folded = s.past && !want.length && state.show === 'all' && !list.some(({ id }) => id === running?.examId);
+    return `<details class="subject"${folded ? '' : ' open'}><summary>${head}${icon('right')}</summary><ul>${list.map(row).join('')}</ul></details>`;
   }).join('');
-  const recent = history.slice(-6).reverse().map((a) => `<li><a href="#/ket-qua/${esc(a.id)}"><span>${esc(a.title)}: ${attemptLine(a)}<small>${dayMonth(a.startedAt)}, ${hhmm(a.startedAt)}</small></span></a></li>`).join('');
-  view.innerHTML = `<h1 class="home-title">Đề thi của tôi</h1><div class="columns"><div>${state.loadError ? `<p class="missing">${esc(state.loadError)}</p>` : ''}${cards || '<p class="empty">Chưa có đề nào.</p>'}</div>
+  return html || `<p class="empty">${state.exams.length ? 'Không có đề nào khớp. Thử gõ mã môn, ví dụ IT3090.' : 'Chưa có đề nào.'}</p>`;
+}
+function viewHome() {
+  const recent = store.history().slice(-6).reverse().map((a) => `<li><a href="#/ket-qua/${esc(a.id)}"><span>${esc([subjectCode(a), a.title].filter(Boolean).join(' '))}: ${attemptLine(a)}<small>${dayMonth(a.startedAt)}, ${hhmm(a.startedAt)}</small></span></a></li>`).join('');
+  view.innerHTML = `<h1 class="home-title">Đề thi của tôi</h1><div class="columns"><div>${state.loadError ? `<p class="missing">${esc(state.loadError)}</p>` : ''}
+      <div class="finder"><label class="search">${icon('search')}<span class="sr">Tìm đề</span><input type="search" id="find" placeholder="Tìm theo môn, mã môn hoặc tên đề" value="${esc(state.find)}"></label>
+      <div class="filters" role="group" aria-label="Lọc đề">${Object.entries(FILTER_HOME).map(([k, t]) => `<button data-do="show" data-show="${k}" aria-pressed="${k === state.show}">${t}</button>`).join('')}</div></div>
+      <div id="exams">${homeList()}</div></div>
     <aside class="side"><h2>Công cụ</h2><ul><li><a href="#/them-de">${icon('plus')} Thêm đề khác</a></li></ul><h2>Các lần thi gần đây</h2><ul>${recent || '<li class="muted">Chưa có lần nào.</li>'}</ul></aside></div>`;
 }
 
@@ -401,6 +432,7 @@ const actions = {
   send(b) { const i = Number(b.closest('.problem').dataset.i), a = answer(i); if (!a.pick || locked(a)) return; a.sent = a.pick; save(); redraw(i); },
   clear(b) { const i = Number(b.closest('.problem').dataset.i), a = answer(i); if (locked(a)) return; a.pick = ''; a.sent = ''; save(); redraw(i); },
   mark(b) { const i = Number(b.closest('.problem').dataset.i), a = answer(i); a.mark = a.mark === b.dataset.mark ? '' : b.dataset.mark; save(); redraw(i); },
+  show(b) { state.show = b.dataset.show; $$('.finder button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); $('#exams').innerHTML = homeList(); },
   filter(b) { state.filter = b.dataset.filter; const y = scrollY; render(); window.scrollTo({ top: y, behavior: 'instant' }); },
   'jump-review'(b, e) { e.preventDefault(); if (!$(`#xem-${b.dataset.i}`)) { state.filter = 'all'; render(); } scrollTo(`#xem-${b.dataset.i}`); },
   copy(b) { copy($(b.dataset.from).textContent); },
@@ -419,6 +451,7 @@ document.addEventListener('change', (e) => {
   if (card && running && t.type !== 'text') { const i = Number(card.dataset.i), a = answer(i); if (locked(a)) return; a.pick = $$('input:checked', card).map((x) => x.value).sort().join(''); save(); redraw(i); }
 });
 document.addEventListener('input', (e) => {
+  if (e.target.id === 'find') { state.find = e.target.value; $('#exams').innerHTML = homeList(); return; }
   const card = e.target.type === 'text' && running && e.target.closest('.problem[data-i]'); if (!card) return;
   const i = Number(card.dataset.i), a = answer(i); if (locked(a)) return;
   a.pick = e.target.value.trim(); save(); refreshTyped(i);

@@ -23,6 +23,11 @@ test('every exam on the site reads cleanly and has its pictures', () => {
   }
 });
 
+test('every real exam date belongs to a subject on the site', () => {
+  const codes = JSON.parse(read('exams/index.json')).map((id) => parseExam(read(`exams/${id}.txt`)).exam.subject.match(/\(([^)]+)\)/)?.[1]);
+  for (const [code, when] of Object.entries(JSON.parse(read('exams/lich-thi.json')))) { assert.ok(codes.includes(code), code); assert.match(when, /^\d{4}-\d\d-\d\d \d\d:\d\d$/); assert.ok(Date.parse(when.replace(' ', 'T')), when); }
+});
+
 test('the sample file shows every part of the format', () => {
   const { exam, problems } = parseExam(read('exams/mau.txt'));
   assert.deepEqual(problems, []);

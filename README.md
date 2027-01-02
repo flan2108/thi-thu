@@ -6,7 +6,7 @@ Trang thi thử trắc nghiệm, chạy ở https://flan2108.github.io/thi-thu/.
 
 ## Cách thi
 
-1. Chọn đề, bấm **Bắt đầu bài thi**. Đồng hồ chạy từ lúc đó và không dừng, kể cả khi tải lại hay đóng trang.
+1. Tìm đề theo môn ở trang chủ, hoặc gõ mã môn, tên đề vào ô tìm kiếm. Chọn đề, bấm **Bắt đầu bài thi**. Đồng hồ chạy từ lúc đó và không dừng, kể cả khi tải lại hay đóng trang.
 2. Chọn đáp án rồi bấm **Gửi** ở câu đó. Chưa gửi thì không được tính, gửi rồi thì không đổi được.
 3. Câu đoán thì bấm **? Đoán**, câu nhớ sẵn đáp án thì bấm **\* Nhớ sẵn**. Hai dấu này không ảnh hưởng tới điểm.
 4. Bấm **Kết thúc bài thi** để nộp. Vào nhầm thì bấm **Hủy lần thi này** ở màn hình đó, trang không chấm và không hiện đáp án. Trang kết quả có sẵn đoạn để chép sang dự án Ôn thi, dạng `chấm bài 1: 1A 2C? 3B* … Bắt đầu 10:00, xong 10:55`. Câu tự điền thì phần đã gõ nằm trong ngoặc kép, ví dụ `5"0x38"`.
@@ -25,6 +25,14 @@ Bài làm và kết quả nằm trong trình duyệt của máy đang dùng, kh�
 
 ```json
 ["it3160-1", "it3160-2", "mau"]
+```
+
+Trang chủ tự gom đề theo môn, dựa vào mã môn trong ngoặc ở dòng `Môn:`. Tên đề chỉ cần ghi "Đề thi thử lần 1", không nhắc lại tên môn.
+
+Ngày thi thật của từng môn nằm ở `exams/lich-thi.json`. Môn sắp thi đứng trên, môn thi rồi tự gập lại và xuống cuối. Môn không có ngày thì đứng sau các môn có ngày.
+
+```json
+{ "IT3160": "2027-01-04 12:30" }
 ```
 
 Cả hai cách dùng chung một dạng file.

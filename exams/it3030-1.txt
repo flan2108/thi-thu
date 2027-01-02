@@ -1,4 +1,4 @@
-# Kiến trúc máy tính, đề thi thử lần 1
+# Đề thi thử lần 1
 Môn: Kiến trúc máy tính (IT3030)
 Thời gian: 60 phút
 Bài: 1
