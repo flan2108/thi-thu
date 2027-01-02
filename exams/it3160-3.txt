@@ -1,0 +1,125 @@
+# Đề kiểm lại, 10 câu
+Môn: Nhập môn Trí tuệ nhân tạo (IT3160)
+Thời gian: 15 phút
+Bài: 3
+Ghi chú: 10 câu mới viết từ slide, về logic vị từ, hợp giải, cắt tỉa α–β và học máy. Nên có giấy nháp. Câu 5 ghi “Chọn nhiều phương án”, phải chọn đủ và đúng hết mới được điểm.
+Về đáp án: Câu hỏi và đáp án do Claude viết từ slide. Câu 1 đến 9 đã kiểm lại bằng chương trình, câu 10 đối chiếu với định nghĩa trong slide.
+Đọc lại chủ đề:
+- Logic vị từ: L11 tr. 8–12
+- Logic định đề: L10 tr. 6, 9–14
+- Đối kháng: L5 tr. 9, 13–20
+- Học máy: L12 tr. 10–12; L13 tr. 6, 13; L14 tr. 12–13, 17
+
+Câu 1. Biểu thức nào diễn đạt đúng câu “Bài tập nào cũng có ít nhất một sinh viên không nộp”? ($Bai(y)$: $y$ là bài tập. $SV(x)$: $x$ là sinh viên. $Nop(x,y)$: $x$ nộp bài $y$.)
+A. $∃x: SV(x) ∧ (∀y: Bai(y) → ¬Nop(x,y))$
+B. $∀y: Bai(y) → (∃x: SV(x) ∧ ¬Nop(x,y))$
+C. $∀y: Bai(y) → ¬(∃x: SV(x) ∧ Nop(x,y))$
+D. $∀y: Bai(y) ∧ (∃x: SV(x) ∧ ¬Nop(x,y))$
+Đáp án: B
+Chủ đề: Logic vị từ
+Loại: Vận dụng
+Giải thích: “Bài tập nào cũng” là $∀y$ đi với $→$. “Có ít nhất một sinh viên” là $∃x$ đi với $∧$, nằm bên trong, nên mỗi bài có thể là một sinh viên khác nhau. A đổi chỗ hai lượng từ: có một sinh viên không nộp bài nào cả. C nói bài nào cũng không có ai nộp. D đòi mọi vật đều là bài tập. Câu văn là mình đặt, quy tắc dùng lượng từ là của slide.
+Đọc lại: L11 tr. 10–12
+
+Câu 2. Cho $KB = {P ∨ Q,  P → R,  Q → S}$. Kết luận nào chứng minh được từ KB bằng giải thuật hợp giải?
+A. $R$
+B. $S$
+C. $R ∧ S$
+D. $R ∨ S$
+Đáp án: D
+Chủ đề: Logic định đề
+Loại: Vận dụng
+Giải thích: Dạng CNF của KB: $P ∨ Q$, $¬P ∨ R$, $¬Q ∨ S$. Muốn chứng minh $R ∨ S$ thì thêm phủ định của nó, tức hai mệnh đề $¬R$ và $¬S$. $¬R$ với $¬P ∨ R$ ra $¬P$. $¬S$ với $¬Q ∨ S$ ra $¬Q$. $¬P$ với $P ∨ Q$ ra $Q$, gặp $¬Q$ thì mâu thuẫn, xong. Với A, thêm $¬R$ rồi hợp giải đến hết cũng không ra mâu thuẫn. Mô hình $P=0$, $Q=1$, $R=0$, $S=1$ làm KB đúng mà $R$ sai. B tương tự. C cần cả hai nên cũng không được.
+Đọc lại: L10 tr. 6, 9, 11–13
+
+Câu 3. Đang chạy minimax có cắt tỉa $α–β$, gốc là nút MAX, và nhánh đầu đã cho $α = 4$. Giờ xét một nút MIN có ba lá, từ trái sang phải. Lá thứ nhất bằng 6. Lá thứ hai bằng bao nhiêu thì lá thứ ba **bị bỏ qua**?
+A. 9
+B. 7
+C. 3
+D. 5
+Đáp án: C
+Chủ đề: Đối kháng
+Loại: Hiểu
+Giải thích: Nút MIN lấy giá trị nhỏ nhất, nên mỗi lá xét xong cho một chặn trên của nút. Lá 6 cho “nhiều nhất là 6”, vẫn lớn hơn 4 nên phải xét tiếp. Gặp 3 thì nút này nhiều nhất là 3, tồi hơn $α = 4$, MAX ở gốc sẽ không chọn, nên bỏ qua lá còn lại. Với 5, 7, 9 thì nút vẫn có thể lớn hơn 4, phải xem lá thứ ba mới biết. Số liệu là mình đặt.
+Đọc lại: L5 tr. 9, 18–20
+
+Câu 4. Tập học có hai lớp:
+Đỏ: $(3,3), (6,1)$
+Xanh: $(0,5), (5,4)$
+Phân lớp điểm $z = (0,0)$ bằng k-NN với $k=1$. Kết quả khi dùng khoảng cách Euclid và khi dùng khoảng cách Manhattan lần lượt là:
+A. Đỏ, Đỏ
+B. Xanh, Đỏ
+C. Xanh, Xanh
+D. Đỏ, Xanh
+Đáp án: D
+Chủ đề: Học máy
+Loại: Vận dụng
+Giải thích: Euclid, so bình phương cho nhanh: $(3,3)$ là 18, $(0,5)$ là 25, $(6,1)$ là 37, $(5,4)$ là 41. Gần nhất là $(3,3)$ nên ra Đỏ. Manhattan cộng trị tuyệt đối: $(0,5)$ là 5, $(3,3)$ là 6, $(6,1)$ là 7, $(5,4)$ là 9. Gần nhất là $(0,5)$ nên ra Xanh. Cùng dữ liệu, đổi hàm khoảng cách là kết quả có thể đổi. Số liệu là mình đặt.
+Đọc lại: L13 tr. 6, 9, 13
+
+Câu 5. **(Chọn nhiều phương án)** Xét phép diễn giải có miền giá trị $D = {1, 2, 3}$, trong đó $T(x,y)$ đúng khi và chỉ khi $x + y = 4$. Những biểu thức nào đúng với phép diễn giải này?
+A. $∀x∃y: T(x,y)$
+B. $∃y∀x: T(x,y)$
+C. $∀y∃x: T(x,y)$
+D. $∃x∀y: T(x,y)$
+Đáp án: A, C
+Chủ đề: Logic vị từ
+Loại: Vận dụng
+Giải thích: Các cặp đúng là $(1,3)$, $(2,2)$, $(3,1)$. A: với mỗi $x$ đều tìm được $y = 4 − x$ nằm trong $D$, đúng. C: tương tự với mỗi $y$, đúng. B đòi một $y$ dùng chung cho cả ba giá trị $x$, không có. D đòi một $x$ dùng chung cho cả ba $y$, cũng không có. Lượng từ đứng trước được chọn trước, nên $∀x∃y$ khác $∃y∀x$.
+Đọc lại: L11 tr. 8–12
+
+Câu 6. Cho cây trò chơi dưới đây, MAX đi trước ở gốc $A$. Duyệt từ trái sang phải bằng minimax có cắt tỉa $α–β$. Giá trị của nút gốc là bao nhiêu và những lá nào không cần xét?
+![Cây trò chơi bốn tầng. Gốc A là nút MAX, có hai con B và C là nút MIN. B có hai con D và E là nút MAX, C có hai con F và G là nút MAX. Lá từ trái sang: D có 3, 5; E có 6, 9; F có 1, 2; G có 7, 4.](it3160-3-cau-06.png)
+A. Giá trị gốc là 5; bỏ qua các lá 9, 7 và 4
+B. Giá trị gốc là 5; bỏ qua các lá 7 và 4
+C. Giá trị gốc là 5; chỉ bỏ qua lá 9
+D. Giá trị gốc là 6; bỏ qua các lá 9, 7 và 4
+Đáp án: A
+Chủ đề: Đối kháng
+Loại: Vận dụng
+Giải thích: $D$ là MAX, xét 3 rồi 5, được 5, nên ở $B$ (MIN) có $β = 5$. $E$ là MAX, lá đầu là 6, tức $E$ ít nhất là 6, lớn hơn $β = 5$, MIN ở $B$ sẽ không chọn, bỏ qua 9. Vậy $B = 5$ và ở gốc $α = 5$. Sang $C$ (MIN): $F$ xét 1 rồi 2, được 2, nên $C$ nhiều nhất là 2, tồi hơn $α = 5$, bỏ qua cả nút $G$ với hai lá 7 và 4. Gốc bằng 5. Cây này có cả hai kiểu cắt: cắt ở nút MAX nhờ $β$, và cắt ở nút MIN nhờ $α$.
+Đọc lại: L5 tr. 9, 13–20
+
+Câu 7. Cho KB gồm ba biểu thức: (1) $A ∨ B$, (2) $A → C$, (3) $B → (C ∧ D)$. Muốn chứng minh $C$ bằng giải thuật hợp giải. Tập mệnh đề nào dưới đây là đầu vào đúng của giải thuật (đã ở dạng chuẩn CNF)?
+A. ${A ∨ B,  ¬A ∨ C,  ¬B ∨ C ∨ D,  ¬C}$
+B. ${A ∨ B,  ¬A ∨ C,  ¬B ∨ C,  ¬B ∨ D,  C}$
+C. ${A ∨ B,  ¬A ∨ C,  ¬B ∨ C,  ¬B ∨ D,  ¬C}$
+D. ${A,  B,  ¬A ∨ C,  ¬B ∨ C,  ¬B ∨ D,  ¬C}$
+Đáp án: C
+Chủ đề: Logic định đề
+Loại: Vận dụng
+Giải thích: $B → (C ∧ D)$ thành $¬B ∨ (C ∧ D)$, phân phối ra hai mệnh đề $¬B ∨ C$ và $¬B ∨ D$. A gộp sai thành một. B quên phủ định điều cần chứng minh. D tách $A ∨ B$ thành $A$ và $B$, mà “hoặc” thì không được tách. Chạy thử C: $¬C$ với $¬A ∨ C$ ra $¬A$, $¬C$ với $¬B ∨ C$ ra $¬B$, rồi $¬A$ với $A ∨ B$ ra $B$, gặp $¬B$ là mâu thuẫn.
+Đọc lại: L10 tr. 6, 11–14
+
+Câu 8. Tập học có 10 ngày: 6 ngày Chơi và 4 ngày Nghỉ. Trong 6 ngày Chơi có 3 ngày nắng và 0 ngày gió mạnh. Trong 4 ngày Nghỉ có 1 ngày nắng và 2 ngày gió mạnh. Dùng phân loại Naïve Bayes, tính thẳng theo tần suất (không dùng công thức ước lượng với $m$), để phân lớp $z$ = (nắng, gió mạnh). Giá trị $P(c)·∏P(z_j|c)$ của hai lớp và kết luận nào là đúng?
+A. Chơi: 0,3; Nghỉ: 0,05. Kết luận: Chơi
+B. Chơi: 0; Nghỉ: 0,05. Kết luận: Nghỉ
+C. Chơi: 0; Nghỉ: 0,125. Kết luận: Nghỉ
+D. Chơi: 0,3; Nghỉ: 0,125. Kết luận: Chơi
+Đáp án: B
+Chủ đề: Học máy
+Loại: Vận dụng
+Giải thích: Chơi: $6/10 · 3/6 · 0/6 = 0$. Nghỉ: $4/10 · 1/4 · 2/4 = 0,05$. Nghỉ lớn hơn. A bỏ qua thừa số 0. C quên nhân xác suất tiên nghiệm $P(c)$ của lớp Nghỉ. D mắc cả hai lỗi. Slide nêu đúng vấn đề này: một giá trị thuộc tính không xuất hiện trong lớp thì cả tích bằng 0, và cách sửa là ước lượng với $m$. Số liệu là mình đặt.
+Đọc lại: L14 tr. 12–13, 17
+
+Câu 9. Xét miền giá trị gồm An, Bình và Miu. An và Bình là sinh viên, Miu là con mèo. Không ai trong cả ba thi đỗ. Biểu thức nào sau đây **đúng** trong tình huống này? ($SV(x)$: $x$ là sinh viên. $Do(x)$: $x$ thi đỗ.)
+A. $∃x: SV(x) → Do(x)$
+B. $∃x: SV(x) ∧ Do(x)$
+C. $∀x: SV(x) → Do(x)$
+D. $∀x: SV(x) ∧ Do(x)$
+Đáp án: A
+Chủ đề: Logic vị từ
+Loại: Hiểu
+Giải thích: Lấy $x$ là Miu: $SV(Miu)$ sai nên $SV(Miu) → Do(Miu)$ đúng, vậy A đúng dù không sinh viên nào đỗ. Vì thế câu “có sinh viên thi đỗ” phải viết bằng $∃$ với $∧$ như B, và B ở đây sai, hợp với thực tế. C sai vì An là sinh viên mà không đỗ. D sai vì Miu không phải sinh viên. Tình huống là mình đặt.
+Đọc lại: L11 tr. 8–11
+
+Câu 10. Một trường có dữ liệu của các khóa trước: số giờ tự học, số buổi vắng và điểm thi thật (số thực từ 0 đến 10) của từng sinh viên. Trường muốn học một hàm để đoán điểm thi của sinh viên khóa mới. Đây là bài toán gì?
+A. Học có giám sát, phân loại
+B. Học không giám sát, phân cụm
+C. Học có giám sát, hồi quy
+D. Học không giám sát, hồi quy
+Đáp án: C
+Chủ đề: Học máy
+Loại: Hiểu
+Giải thích: Tập học có sẵn cả đầu vào $x$ và điểm thật $y$, nên là học có giám sát. $y$ là số thực nên là hồi quy. Nếu chỉ đoán “đỗ” hay “trượt” thì $y$ thuộc một tập rời rạc, khi đó mới là phân loại. Nếu không có điểm thật mà chỉ muốn chia nhóm sinh viên thì mới là học không giám sát. Ví dụ là mình đặt, định nghĩa là của slide.
+Đọc lại: L12 tr. 10–12
