@@ -1,0 +1,626 @@
+# Kiến trúc máy tính, đề thi thử lần 1
+Môn: Kiến trúc máy tính (IT3030)
+Thời gian: 60 phút
+Bài: 1
+Ghi chú: Câu hỏi mới, theo khung của đề 20251: 40 câu, 29 câu chọn và 11 câu tự điền. Được mở bảng lệnh RISC-V, không dùng máy tính cầm tay. Số lẻ gõ dấu chấm.
+Về đáp án: Đề và đáp án do Claude soạn theo slide và giáo trình, đã chạy thử lại bằng chương trình mô phỏng. Cách đếm chu kỳ theo phiếu ôn P2 đã chấm.
+Đọc lại chủ đề:
+- Tập lệnh: Giáo trình 1, mục 3 và 4
+- Rẽ nhánh và vòng lặp: Giáo trình 1, mục 5
+- Mã máy: Giáo trình 1, mục 6
+- Số học: Giáo trình 1, mục 1 và 8
+- Đường dữ liệu: Giáo trình 2, mục 2, 3 và 4
+- Pipeline: Giáo trình 2, mục 5, 6 và 7
+- Cache: Giáo trình 3, mục 1, 2 và 3
+- Vào-ra: Giáo trình 3, mục 7 và 8
+
+Câu 1. Given the RISC-V machine code `0x40E58633`. Which instruction is it?
+A. `sub x12, x14, x11`
+B. `add x12, x11, x14`
+C. `sub x12, x11, x14`
+D. `sub x14, x11, x12`
+Đáp án: C
+Chủ đề: Mã máy
+Loại: Vận dụng
+Giải thích: Viết ra nhị phân: `0100000 01110 01011 000 01100 0110011`. Opcode 0110011 là kiểu R, funct3 = 000, funct7 = 0100000 nên là `sub`. rs2 = 01110 = x14, rs1 = 01011 = x11, rd = 01100 = x12. Viết theo thứ tự rd, rs1, rs2: `sub x12, x11, x14`.
+Đọc lại: Giáo trình 1, mục 6.1
+
+Câu 2. Given the C code below. The type `short` takes 2 bytes.
+```
+int i, sum = 0;
+short A[256];
+for (i = 0; i < 256; i++)
+    sum += A[i];
+```
+The code runs on a CPU with a direct-mapped cache of 2 KiB and a block size of 64 bytes. What is the miss rate when the CPU accesses array A? Assume that there is no conflict with other programs, and that `i` and `sum` are kept in registers.
+Note: give the answer in percentage, for example 10.5 if you mean 10.5%.
+Điền: 3.125
+Chủ đề: Cache
+Loại: Vận dụng
+Giải thích: Mỗi vòng địa chỉ tăng 2 byte, khối 64 byte chứa 32 phần tử. Trượt 1 lần rồi trúng 31 lần: 2/64 = 1/32 = 3.125%. Ai ra 6.25% là quen tay lấy `int` 4 byte.
+Đọc lại: Giáo trình 3, mục 3.2
+
+Câu 3. Variables a, b, c, d, e are in registers s0, s1, s2, s3, s4 respectively.
+```
+      blt  s2, s1, L1
+      bne  s3, s4, L2
+L1:   add  s0, s0, s3
+      jal  x0, L3
+L2:   sub  s0, s0, s3
+L3:   ...
+```
+The code is equivalent to `if (COND) { a = a + d; } else { a = a - d; }`. What is COND?
+A. `(b <= c) || (d != e)`
+B. `(b > c) || (d == e)`
+C. `(b > c) && (d == e)`
+D. `(b < c) || (d == e)`
+Đáp án: B
+Chủ đề: Rẽ nhánh và vòng lặp
+Loại: Hiểu
+Giải thích: `blt s2, s1, L1`: c < b, tức b > c, thì nhảy thẳng vào khối cộng. Không thì xét tiếp: `bne s3, s4, L2` nhảy sang khối trừ khi d khác e, còn d = e thì rơi xuống khối cộng. Chỉ cần một trong hai điều kiện là vào khối cộng, nên là phép "hoặc": `(b > c) || (d == e)`.
+Đọc lại: Giáo trình 1, mục 5.1 và bài 1.10
+
+Câu 4. The program below runs on a 5-stage pipelined RISC-V CPU with hazard detection and full forwarding paths. Each stage takes one clock cycle.
+```
+lw  t0, 0(s0)
+lw  t1, 4(s0)
+add s1, s2, s3
+add t2, t0, t1
+sub t3, s4, s5
+sw  t2, 8(s0)
+```
+How many clock cycles are required for the program to finish, including pipeline fill-up time?
+Điền: 10
+Chủ đề: Pipeline
+Loại: Vận dụng
+Giải thích: Đủ forwarding thì chỉ phải chờ khi lệnh ngay sau `lw` dùng luôn giá trị vừa nạp. `t1` được nạp ở lệnh 2, tới lệnh 4 mới dùng nên không phải chờ. 6 lệnh + 4 = 10 chu kỳ.
+Đọc lại: Giáo trình 2, mục 6.2
+
+Câu 5. A program needs a 4 KiB block from a disk. The CPU writes the start address and the number of words to a controller, then runs another program. The CPU is interrupted only once, after the whole block is already in main memory. Which I/O programming method is used?
+A. Polling
+B. Interrupt-driven I/O
+C. DMA
+Đáp án: C
+Chủ đề: Vào-ra
+Loại: Hiểu
+Giải thích: CPU chỉ giao địa chỉ đầu và số từ, còn bộ điều khiển tự chuyển cả khối vào bộ nhớ: đó là DMA. Nếu là vào-ra bằng ngắt thì CPU bị ngắt nhiều lần và phải tự chuyển dữ liệu mỗi lần. DMA cũng có ngắt, nhưng chỉ một lần để báo đã xong.
+Đọc lại: Giáo trình 3, mục 7.2 và 7.4
+
+Câu 6. What is the value of s1 after executing the following code?
+```
+.data
+  v: .half -200
+.text
+  la   t0, v
+  lhu  s1, 0(t0)
+```
+A. `0xFFFFFF38`
+B. `0x000000C8`
+C. `0x00000038`
+D. `0x0000FF38`
+Đáp án: D
+Chủ đề: Tập lệnh
+Loại: Vận dụng
+Giải thích: 200 = `0x00C8`, đảo bit rồi cộng 1 được `0xFF38`, là −200 viết bằng 16 bit. `lhu` nạp 2 byte và điền số 0 vào 16 bit trên: `0x0000FF38`. Nếu là `lh` thì mới ra `0xFFFFFF38`.
+Đọc lại: Giáo trình 1, mục 1.2 và 4.2
+
+Câu 7. Given the RISC-V code below.
+```
+      addi t1, zero, 6
+loop: beq  t1, zero, exit
+      add  s0, s0, t1
+      addi t1, t1, -1
+      j    loop
+exit:
+```
+Assume that the CPU has 5 pipeline stages and full support for data hazard detection and forwarding paths. It predicts every conditional branch as **not taken**, and each wrong prediction costs one extra clock cycle. The jump `j` costs no extra cycle. What is the total number of clock cycles required for the code to finish, including pipeline fill-up time?
+Điền: 31
+Chủ đề: Pipeline
+Loại: Vận dụng
+Giải thích: `t1` chạy 6, 5, 4, 3, 2, 1: 6 vòng, mỗi vòng 4 lệnh. Thêm `addi` đầu và lần `beq` cuối: 1 + 6×4 + 1 = 26 lệnh. `beq` chỉ rẽ ở lần cuối nên đoán "không rẽ" sai đúng 1 lần. 26 + 4 + 1 = 31.
+Đọc lại: Giáo trình 2, mục 7
+
+Câu 8. Given a CPU with 32-bit memory address A[31..0] and a 4-way set associative cache of 32 KiB with a block size of 64 bytes. Which address bits select the cache set?
+A. A[12..6]
+B. A[14..6]
+C. A[12..5]
+D. A[11..6]
+Đáp án: A
+Chủ đề: Cache
+Loại: Vận dụng
+Giải thích: Offset: 64 = $2^6$, dùng A[5..0]. Số line = $2^{15}$ / $2^6$ = 512. Số tập = 512 / 4 = 128 = $2^7$ nên Index dài 7 bit, nằm ngay trên Offset: A[12..6]. Chọn A[14..6] là quên chia cho 4 đường.
+Đọc lại: Giáo trình 3, mục 2.2
+
+Câu 9. x, y, z are 8-bit signed integer variables with x = -75 and y = -90. What is the value stored in z after the statement `z = x + y`? Write the answer as a decimal number.
+Điền: 91 | +91
+Chủ đề: Số học
+Loại: Vận dụng
+Giải thích: −75 + (−90) = −165, nhỏ hơn −128 nên tràn. Máy giữ 8 bit, tức là cộng thêm 256: −165 + 256 = 91. Hai số âm cộng ra số dương là dấu hiệu tràn.
+Đọc lại: Giáo trình 1, mục 8
+
+Câu 10. A 7-segment LED display has its data register mapped to address 0xFFFF0011. Each bit of the byte controls one segment as in the figure; a bit equal to 1 turns the segment on.
+![Byte điều khiển LED 7 đoạn: bit 0 là đoạn a, bit 6 là đoạn g, bit 7 là dấu chấm](it3030-1-led.png)
+Which code shows the digit 3?
+A.
+```
+li t0, 0xFFFF0011
+li t1, 3
+sb t1, 0(t0)
+```
+B.
+```
+li t0, 0xFFFF0011
+li t1, 0x5B
+sb t1, 0(t0)
+```
+C.
+```
+li t0, 0xFFFF0011
+li t1, 0x4F
+sb t1, 0(t0)
+```
+D.
+```
+li t0, 0xFFFF0011
+li t1, 0x66
+sb t1, 0(t0)
+```
+Đáp án: C
+Chủ đề: Vào-ra
+Loại: Vận dụng
+Giải thích: Số 3 sáng các đoạn a, b, c, d, g, tức là bit 0, 1, 2, 3, 6: `0100 1111` = `0x4F`. Ghi số 3 thì chỉ sáng đoạn a và b. `0x5B` là số 2, `0x66` là số 4.
+Đọc lại: Giáo trình 3, mục 8.1
+
+Câu 11. Given the single-cycle datapath with the control unit shown in the figure below.
+![Đường dữ liệu của bộ xử lý đơn chu kỳ với khối điều khiển](it3030-1-dp.png)
+Which instruction requires the control signal RegWrite to be 0?
+A. `add t0, t1, t2`
+B. `lw t0, 4(s0)`
+C. `addi t0, t1, 4`
+D. `sw t0, 4(s0)`
+Đáp án: D
+Chủ đề: Đường dữ liệu
+Loại: Hiểu
+Giải thích: RegWrite = 0 khi lệnh không ghi thanh ghi nào. `sw` chỉ ghi vào bộ nhớ. Ba lệnh kia đều có thanh ghi đích `t0`.
+Đọc lại: Giáo trình 2, mục 3
+
+Câu 12. Given the single-cycle datapath with the control unit shown in the figure below.
+![Đường dữ liệu của bộ xử lý đơn chu kỳ với khối điều khiển](it3030-1-dp.png)
+Which instruction requires ALUSrc = 1 and MemtoReg = 0?
+A. `sub t0, t1, t2`
+B. `addi t0, t1, 4`
+C. `lw t0, 4(s0)`
+D. `beq t0, t1, L1`
+Đáp án: B
+Chủ đề: Đường dữ liệu
+Loại: Hiểu
+Giải thích: ALUSrc = 1: ALU lấy hằng số, còn lại `addi` và `lw`. MemtoReg = 0: giá trị ghi về thanh ghi là kết quả của ALU, không phải dữ liệu đọc từ bộ nhớ, nên là `addi`.
+Đọc lại: Giáo trình 2, mục 3
+
+Câu 13. Given the single-cycle datapath with the control unit shown in the figure below.
+![Đường dữ liệu của bộ xử lý đơn chu kỳ với khối điều khiển](it3030-1-dp.png)
+The instruction `sub s0, s1, s2` is executed when s1 = s2, so the Zero output of the ALU is 1. What is the value of PCSrc?
+A. 1, because Zero = 1
+B. 1, because the ALU performs a subtraction
+C. 0, because RegWrite = 1
+D. 0, because Branch = 0
+Đáp án: D
+Chủ đề: Đường dữ liệu
+Loại: Hiểu
+Giải thích: PCSrc là đầu ra của cổng AND: PCSrc = Branch AND Zero. Với `sub` thì Branch = 0, nên dù Zero = 1, PCSrc vẫn bằng 0 và PC = PC + 4.
+Đọc lại: Giáo trình 2, mục 3
+
+Câu 14. Given the single-cycle datapath with the control unit shown in the figure below.
+![Đường dữ liệu của bộ xử lý đơn chu kỳ với khối điều khiển](it3030-1-dp.png)
+The instruction `lw t0, 12(s1)` is executed with s1 = 0x10010020. Which value is on the Address input of the data memory?
+A. `0x1001002C`
+B. `0x10010020`
+C. `0x0000000C`
+D. `0x10010032`
+Đáp án: A
+Chủ đề: Đường dữ liệu
+Loại: Vận dụng
+Giải thích: Address nhận kết quả của ALU, là địa chỉ nền cộng hằng số: `0x10010020` + 12 = `0x10010020` + `0xC` = `0x1001002C`. `0x10010032` là cộng nhầm 12 như số hexa.
+Đọc lại: Giáo trình 2, mục 2.2
+
+Câu 15. Given the single-cycle datapath with the control unit shown in the figure below.
+![Đường dữ liệu của bộ xử lý đơn chu kỳ với khối điều khiển](it3030-1-dp.png)
+For which instruction does the value of MemtoReg not matter?
+A. `sub t0, t1, t2`
+B. `lw t0, 0(s0)`
+C. `beq t0, t1, L1`
+D. `addi t0, t0, 1`
+Đáp án: C
+Chủ đề: Đường dữ liệu
+Loại: Hiểu
+Giải thích: MemtoReg chọn thứ được ghi về thanh ghi. `beq` có RegWrite = 0, không ghi gì, nên MemtoReg bằng mấy cũng được. Ba lệnh kia đều ghi `t0`.
+Đọc lại: Giáo trình 2, mục 3
+
+Câu 16. What is the value of register s4, in decimal, after the code below is executed?
+```
+addi s1, zero, 45
+addi s2, zero, 27
+and  s3, s1, s2
+slli s3, s3, 2
+sub  s4, s3, s1
+```
+Điền: -9
+Chủ đề: Tập lệnh
+Loại: Vận dụng
+Giải thích: 45 = `101101`, 27 = `011011`, `and` từng bit được `001001` = 9. Dịch trái 2 bit là nhân 4: 36. 36 − 45 = −9.
+Đọc lại: Giáo trình 1, mục 3.2
+
+Câu 17. Given the code fragment below:
+```
+add x5, x6, x7
+sub x8, x5, x6
+or  x9, x6, x7
+and x10, x8, x9
+```
+A 5-stage pipelined RISC-V CPU has hazard detection but no forwarding unit. In case of a data hazard the pipeline is stalled. The clock cycle is 200 ps. What is the minimum CPU time to complete the code?
+A. 8 × 200 (ps)
+B. 10 × 200 (ps)
+C. 11 × 200 (ps)
+D. 12 × 200 (ps)
+E. 14 × 200 (ps)
+Đáp án: D
+Chủ đề: Pipeline
+Loại: Vận dụng
+Giải thích: Không có forwarding: dùng ngay kết quả của lệnh liền trước thì chờ 2. `sub` cần `x5` của lệnh liền trước: chờ 2. `or` không phụ thuộc ai. `and` cần `x9` của lệnh liền trước: chờ 2 (lúc đó `x8` cũng đã xong). 4 + 4 + 2 + 2 = 12 chu kỳ.
+Đọc lại: Giáo trình 2, mục 6.1
+
+Câu 18. A 32-bit integer array B[] is allocated in memory at the base address 0x10012F00. Which element of B is held in t0 after the code below is executed?
+```
+lui  t1, 0x10013
+addi t1, t1, -236
+lw   t0, 8(t1)
+```
+A. B[5]
+B. B[7]
+C. B[2]
+D. B[28]
+Đáp án: B
+Chủ đề: Tập lệnh
+Loại: Vận dụng
+Giải thích: `lui` cho `t1` = `0x10013000`, lớn hơn địa chỉ đầu mảng `0x100` = 256 byte. Địa chỉ nạp cách đầu mảng 256 − 236 + 8 = 28 byte. Mỗi phần tử 4 byte: 28 / 4 = 7.
+Đọc lại: Giáo trình 1, mục 3.3 và 4.3
+
+Câu 19. In which DMA mode does the DMA controller take the bus away from the CPU for one bus cycle at a time and transfer one word in each of those cycles?
+A. Block transfer
+B. Cycle stealing
+C. Transparent DMA
+D. Daisy chain
+Đáp án: B
+Chủ đề: Vào-ra
+Loại: Nhớ
+Giải thích: Lấy chu kỳ (cycle stealing): DMAC bắt CPU nhường từng chu kỳ bus, mỗi lần một từ. Theo khối thì giữ bus đến khi xong cả khối. Trong suốt thì chỉ dùng chu kỳ CPU không dùng bus. Daisy chain là cách tìm mô-đun gây ngắt, không phải DMA.
+Đọc lại: Giáo trình 3, mục 7.4
+
+Câu 20. Each line below is one machine instruction, and the first instruction is at address 0x00400020.
+```
+       addi  s0, zero, -5
+       sltiu t1, s0, 100
+       bne   t1, zero, else
+       addi  t2, zero, 1
+       j     endif
+else:  addi  t2, zero, 2
+endif: nop
+```
+What is the value of the PC register, in hexadecimal, right after the instruction `bne` is executed? Write it with 0x.
+Điền: 0x0040002C
+Chủ đề: Rẽ nhánh và vòng lặp
+Loại: Vận dụng
+Giải thích: `sltiu` so không dấu: −5 = `0xFFFFFFFB` là số rất lớn, không nhỏ hơn 100, nên `t1` = 0. `bne` không rẽ. `bne` nằm ở `0x00400028`, lệnh kế tiếp ở `0x0040002C`. Ai coi là so có dấu thì ra `0x00400034`.
+Đọc lại: Giáo trình 1, ví dụ 3.3 và 6.3
+
+Câu 21. Given a CPU with a 32-bit memory address space and a 64 KiB direct-mapped cache with a block size of 16 bytes. What is the total size (in bits) of the whole cache, including the valid bit, tag and data fields?
+A. 4096 x (1 + 12 + 32 x 4)
+B. 4096 x (1 + 16 + 32 x 16)
+C. 1024 x (1 + 16 + 32 x 4)
+D. 4096 x (1 + 16 + 32 x 4)
+Đáp án: D
+Chủ đề: Cache
+Loại: Vận dụng
+Giải thích: Số line = $2^{16}$ / $2^4$ = $2^{12}$ = 4096. Offset 4 bit, Index 12 bit, Tag = 32 − 12 − 4 = 16 bit. Khối 16 byte có 4 từ 32 bit. Mỗi line: 1 bit V + 16 bit Tag + 32 × 4 bit dữ liệu.
+Đọc lại: Giáo trình 3, mục 2.3
+
+Câu 22. Which of the following stores the word in register t1 to memory address 0x10012008?
+A.
+```
+li t0, 0x10012008
+sw t0, 0(t1)
+```
+B.
+```
+lui t0, 0x10012
+sw  t1, 8(t0)
+```
+C.
+```
+sw t1, 0x10012008(zero)
+```
+D.
+```
+lui t0, 0x1001
+sw  t1, 0x2008(t0)
+```
+Đáp án: B
+Chủ đề: Tập lệnh
+Loại: Hiểu
+Giải thích: `lui t0, 0x10012` cho `t0` = `0x10012000`, cộng 8 là đúng địa chỉ. Phương án A viết ngược: cất `t0` vào địa chỉ nằm trong `t1`. Phương án C và D có hằng vượt quá 12 bit (tối đa 2047).
+Đọc lại: Giáo trình 1, mục 3.3 và 4.2
+
+Câu 23. The program below reads a key from the Keyboard MMIO simulator and writes a character to the Display MMIO simulator.
+```
+.eqv KEY_CODE      0xFFFF0004
+.eqv KEY_READY     0xFFFF0000
+.eqv DISPLAY_CODE  0xFFFF000C
+.eqv DISPLAY_READY 0xFFFF0008
+.text
+          li   a0, KEY_CODE
+          li   a1, KEY_READY
+          li   s0, DISPLAY_CODE
+          li   s1, DISPLAY_READY
+WaitKey:  lw   t1, 0(a1)
+          beq  t1, zero, WaitKey
+          lw   t0, 0(a0)
+WaitDis:  lw   t2, 0(s1)
+          beq  t2, zero, WaitDis
+          addi t0, t0, 0x11
+          sw   t0, 0(s0)
+          j    WaitKey
+```
+Which character is printed when the user presses the key '3'? The ASCII code of '0' is 0x30 and the code of 'A' is 0x41. Write only the character, without quotes.
+Điền: D
+Chủ đề: Vào-ra
+Loại: Vận dụng
+Giải thích: '3' có mã `0x30` + 3 = `0x33`. Cộng `0x11` được `0x44`. 'A' là `0x41`, nên `0x44` là chữ thứ tư: D.
+Đọc lại: Giáo trình 3, mục 8
+
+Câu 24. The code fragment below is executed on a 5-stage pipelined CPU.
+```
+lw  x5, 0(x10)
+add x6, x5, x7
+sub x8, x6, x5
+or  x9, x8, x7
+```
+The CPU has hazard detection but it only supports ALU to ALU forwarding. The clock cycle is 300 ps. What is the CPU time to complete the code?
+A. (4 + 4) × 300 (ps)
+B. (4 + 4 + 1) × 300 (ps)
+C. (4 + 4 + 2) × 300 (ps)
+D. (4 + 4 + 2 + 2 + 2) × 300 (ps)
+Đáp án: C
+Chủ đề: Pipeline
+Loại: Vận dụng
+Giải thích: Chỉ chuyển được kết quả của ALU, còn giá trị `lw` nạp về thì không. Vì vậy `add` phải chờ `lw` ghi xong `x5` như khi không có forwarding: chờ 2. `sub` lấy `x6`, `or` lấy `x8` từ ALU nên không chờ. Tổng (4 + 4 + 2). Nếu đủ forwarding thì chỉ chờ 1.
+Đọc lại: Giáo trình 2, mục 6.2
+
+Câu 25. What is the value of register t1, in decimal, after the following code is executed?
+```
+      li   s1, 6
+      li   s2, 3
+      li   t1, 0
+loop: beq  s2, zero, done
+      add  t1, t1, s1
+      addi s1, s1, 1
+      addi s2, s2, -1
+      j    loop
+done:
+```
+Điền: 21
+Chủ đề: Rẽ nhánh và vòng lặp
+Loại: Vận dụng
+Giải thích: `s2` = 3, 2, 1 rồi 0 thì thoát: 3 vòng. Mỗi vòng cộng `s1` trước rồi mới tăng `s1`: 6 + 7 + 8 = 21.
+Đọc lại: Giáo trình 1, mục 5.2
+
+Câu 26. Given the C code below. The type `double` takes 8 bytes, the type `int` takes 4 bytes.
+```
+int i;
+int B[128];
+double A[128];
+for (i = 0; i < 128; i++)
+    A[i] = B[i];
+```
+The code runs on a CPU with a fully associative cache of 8 KiB and a block size of 32 bytes. What is the average overall miss rate when the CPU accesses arrays A and B? Assume that there is no conflict with other programs.
+Note: give the answer in percentage, for example 10.5 if you mean 10.5%.
+Điền: 18.75
+Chủ đề: Cache
+Loại: Vận dụng
+Giải thích: Mảng B: bước 4 byte, 4/32 = 12.5%. Mảng A: bước 8 byte, 8/32 = 25%. Mỗi vòng đụng mỗi mảng một lần nên lấy trung bình: (12.5 + 25) / 2 = 18.75%.
+Đọc lại: Giáo trình 3, mục 3.2
+
+Câu 27. Given the C code below. C stores a two-dimensional array row by row.
+```
+int i, j, sum = 0;
+int A[64][64];
+for (i = 0; i < 64; i++)
+    for (j = 0; j < 64; j++)
+        sum += A[i][j];
+```
+Which statement is correct?
+A. Swapping the two `for` lines gives the access to A poorer spatial locality.
+B. Swapping the two `for` lines changes nothing for the cache, because the same elements are read.
+C. Access to `sum` demonstrates spatial locality, not temporal locality.
+D. Access to A[i][j] demonstrates temporal locality, because each element is read many times.
+Đáp án: A
+Chủ đề: Cache
+Loại: Hiểu
+Giải thích: Đang duyệt theo hàng nên hai lần đọc liền nhau ở cạnh nhau trong bộ nhớ. Đổi chỗ hai vòng lặp thì mỗi lần đọc nhảy cả một hàng, 64 × 4 = 256 byte, nên mất tính cục bộ không gian. `sum` dùng lại liên tục là cục bộ thời gian. Mỗi phần tử của A chỉ đọc một lần.
+Đọc lại: Giáo trình 3, mục 1 và 5
+
+Câu 28. The branch instruction `bne` with the machine code `0x02C59063` is stored at address 0x00400010. What is the address of the next instruction if the branch is taken?
+A. `0x00400030`
+B. `0x00400020`
+C. `0x00400050`
+D. `0x00400014`
+Đáp án: A
+Chủ đề: Mã máy
+Loại: Vận dụng
+Giải thích: Nhị phân: `0000001 01100 01011 001 00000 1100011`. Hằng ghép từ bit 31, bit 7, bit 30 đến 25 và bit 11 đến 8, rồi thêm một số 0: `0 0 000001 0000 0` = 32 = `0x20`. Đích = PC của lệnh rẽ nhánh + 32 = `0x00400030`. Chọn `0x00400020` là quên thêm số 0 ở cuối.
+Đọc lại: Giáo trình 1, mục 6.3
+
+Câu 29. Given a 5-stage pipelined RISC-V CPU without forwarding paths. Execution time of each stage is one clock cycle. The CPU has a hazard detection unit that stalls the pipeline to avoid data hazards. The program below is executed on that CPU.
+```
+lw   t0, 0(s0)
+addi t1, t0, 5
+lw   t2, 4(s0)
+add  t3, t1, t2
+sw   t3, 8(s0)
+```
+How many clock cycles are required for the program to finish, including the stalls?
+Điền: 15
+Chủ đề: Pipeline
+Loại: Vận dụng
+Giải thích: `addi` dùng ngay `t0` của lệnh liền trước: chờ 2. `add` cần `t2` của lệnh liền trước: chờ 2, lúc đó `t1` đã ghi xong. `sw` cần `t3` của lệnh liền trước: chờ 2. 5 + 4 + 6 = 15.
+Đọc lại: Giáo trình 2, mục 6.1
+
+Câu 30. Given the datapath of a single-cycle RISC-V CPU as below. Each line marked with X may be cut individually.
+![Đường dữ liệu có năm chỗ cắt đánh số 1 đến 5](it3030-1-cat-day.png)
+Only the line marked number **1** is cut. Select the instruction that will fail to execute.
+A. `lw t0, 0(s0)`
+B. `addi t0, t1, 5`
+C. `sub t0, t1, t2`
+D. `sw t0, 0(s0)`
+Đáp án: C
+Chủ đề: Đường dữ liệu
+Loại: Hiểu
+Giải thích: Dây 1 đưa Read data 2 vào đầu 0 của bộ chọn trước ALU. Chỉ lệnh có ALUSrc = 0 mới lấy đường này: kiểu R và `beq`. `sw` cũng dùng Read data 2 nhưng đi nhánh dưới, thẳng tới Write data của bộ nhớ, nên không sao.
+Đọc lại: Giáo trình 2, mục 4
+
+Câu 31. Given the datapath of a single-cycle RISC-V CPU as below. Each line marked with X may be cut individually.
+![Đường dữ liệu có năm chỗ cắt đánh số 1 đến 5](it3030-1-cat-day.png)
+Only the line marked number **2** is cut. Select the instruction that may fail to execute.
+A. `add t0, t1, t2`
+B. `beq t0, t1, L1`
+C. `lw t0, 0(s0)`
+D. `sw t0, 0(s0)`
+Đáp án: B
+Chủ đề: Đường dữ liệu
+Loại: Hiểu
+Giải thích: Dây 2 đưa PC vào bộ cộng tính địa chỉ đích PC + hằng. Chỉ lệnh rẽ nhánh dùng kết quả này, và chỉ sai khi phải rẽ. Các lệnh khác lấy PC + 4.
+Đọc lại: Giáo trình 2, mục 4
+
+Câu 32. Given the datapath of a single-cycle RISC-V CPU as below. Each line marked with X may be cut individually.
+![Đường dữ liệu có năm chỗ cắt đánh số 1 đến 5](it3030-1-cat-day.png)
+Only the line marked number **3** is cut. Select the instruction that **still executes correctly**.
+A. `lw t0, 0(s0)`
+B. `addi t0, t1, 5`
+C. `sub t0, t1, t2`
+D. `sw t0, 0(s0)`
+Đáp án: D
+Chủ đề: Đường dữ liệu
+Loại: Hiểu
+Giải thích: Dây 3 mang giá trị ghi về thanh ghi. Lệnh nào có thanh ghi đích đều hỏng: `lw`, `addi`, `sub`. `sw` không ghi thanh ghi nên vẫn đúng.
+Đọc lại: Giáo trình 2, mục 4
+
+Câu 33. Given the datapath of a single-cycle RISC-V CPU as below. Each line marked with X may be cut individually.
+![Đường dữ liệu có năm chỗ cắt đánh số 1 đến 5](it3030-1-cat-day.png)
+Only the line marked number **4** is cut, and the cut input of the AND gate is read as 0. What happens when `beq t0, t1, L1` is executed with t0 = t1?
+A. The CPU executes the next instruction at PC + 4 instead of jumping to L1.
+B. The CPU jumps to L1 as usual.
+C. The CPU jumps to a wrong address, because the sum PC + offset is wrong.
+D. A wrong value is written to register t0.
+Đáp án: A
+Chủ đề: Đường dữ liệu
+Loại: Hiểu
+Giải thích: PCSrc = Branch AND Zero. Zero bị đọc là 0 nên PCSrc luôn bằng 0, PC = PC + 4: đáng lẽ rẽ mà không rẽ. Bộ cộng địa chỉ đích vẫn tính đúng, chỉ là không được chọn.
+Đọc lại: Giáo trình 2, mục 3 và 4
+
+Câu 34. Given the datapath of a single-cycle RISC-V CPU as below. Each line marked with X may be cut individually.
+![Đường dữ liệu có năm chỗ cắt đánh số 1 đến 5](it3030-1-cat-day.png)
+Only the line marked number **5** is cut, between the ALU result and the Address input. Which group contains all the instructions of the list `add`, `addi`, `lw`, `sw`, `beq` that will fail?
+A. `lw` only
+B. `lw` and `sw`
+C. `add` and `addi`
+D. `lw`, `sw` and `beq`
+Đáp án: B
+Chủ đề: Đường dữ liệu
+Loại: Hiểu
+Giải thích: Dây 5 đưa địa chỉ vào bộ nhớ dữ liệu. Chỉ `lw` và `sw` dùng bộ nhớ dữ liệu. `add`, `addi` lấy kết quả ALU qua nhánh đi vòng xuống bộ chọn bên phải, nhánh này không bị cắt.
+Đọc lại: Giáo trình 2, mục 4
+
+Câu 35. Which of the following is **not** a valid RISC-V instruction?
+A. `addi t0, t0, -2048`
+B. `lw t0, 2047(t1)`
+C. `addi t0, t0, 2048`
+D. `sw t0, -4(t1)`
+Đáp án: C
+Chủ đề: Tập lệnh
+Loại: Nhớ
+Giải thích: Hằng trong `addi`, `lw`, `sw` có 12 bit, có dấu: từ −2048 đến 2047. Số 2048 vượt quá 1 đơn vị.
+Đọc lại: Giáo trình 1, mục 1.2 và 3.3
+
+Câu 36. Why is interrupt-driven I/O usually better than polling when the device is slow?
+A. The device writes its data directly into memory without the CPU.
+B. The CPU can execute other instructions while the device is not ready.
+C. The CPU checks the status register more often, so no data is lost.
+D. It needs no signal line between the I/O module and the CPU.
+Đáp án: B
+Chủ đề: Vào-ra
+Loại: Hiểu
+Giải thích: Với polling, CPU kẹt trong vòng lặp hỏi trạng thái. Với ngắt, CPU làm việc khác, khi thiết bị sẵn sàng mới bị gọi. Phương án A là DMA. Phương án D sai vì phải có đường yêu cầu ngắt.
+Đọc lại: Giáo trình 3, mục 7.2
+
+Câu 37. Given a CPU with 32-bit memory address A[31..0]. It has an 8-way set associative cache with a total data size of 64 KiB and a block size of 32 bytes. What is the size (in bits) of the cache, including the valid bits and tags?
+A. 256 x 8 x (1 + 16 + 32 x 8)
+B. 2048 x 8 x (1 + 19 + 32 x 8)
+C. 256 x 8 x (1 + 19 + 32 x 8)
+D. 256 x 8 x (1 + 19 + 32 x 32)
+Đáp án: C
+Chủ đề: Cache
+Loại: Vận dụng
+Giải thích: Số line = $2^{16}$ / $2^5$ = 2048. Số tập = 2048 / 8 = 256 nên Index 8 bit, Offset 5 bit, Tag = 32 − 8 − 5 = 19 bit. Khối 32 byte có 8 từ. Tổng = 256 tập × 8 đường × (1 + 19 + 32 × 8).
+Đọc lại: Giáo trình 3, mục 2.3
+
+Câu 38. The CPU is little-endian. Find the hexadecimal value stored in register s2 after executing the program below.
+```
+.data
+  A: .word 0x7E5D9C21
+.text
+  la   t0, A
+  lb   s1, 1(t0)
+  srli s2, s1, 4
+```
+A. `0x00000009`
+B. `0xFFFFFFF9`
+C. `0x00000005`
+D. `0x0FFFFFF9`
+Đáp án: D
+Chủ đề: Tập lệnh
+Loại: Vận dụng
+Giải thích: Little-endian: các byte từ địa chỉ A là `21 9C 5D 7E`, ô A + 1 chứa `9C`. `lb` có dấu, bit đầu của `9C` là 1 nên `s1` = `0xFFFFFF9C`. `srli` dịch phải 4 bit và điền 0 vào bên trái: `0x0FFFFFF9`. Dùng `srai` mới ra `0xFFFFFFF9`.
+Đọc lại: Giáo trình 1, mục 3.2, 4.1 và 4.2
+
+Câu 39. Given the RISC-V code below running on a 5-stage pipelined CPU. Execution time of each stage is one clock cycle.
+```
+      addi s2, s0, 40
+loop: lw   t2, 0(s0)
+      add  s1, s1, t2
+      addi s0, s0, 4
+      bne  s0, s2, loop
+```
+Assume that the CPU has full support for data hazard detection and forwarding paths. Also, it uses branch-taken branch prediction to solve control hazard. What is the total number of clock cycles required for the code to finish, including pipeline fill-up time?
+Điền: 56
+Chủ đề: Pipeline
+Loại: Vận dụng
+Giải thích: `s0` tăng 4 mỗi vòng cho tới khi bằng chỗ cũ + 40: 10 vòng. Số lệnh: 1 + 10×4 = 41. Mỗi vòng `add` dùng ngay `t2` vừa nạp: chờ 1, tổng 10. Đoán "luôn rẽ" sai ở lần `bne` cuối: 1. 41 + 4 + 10 + 1 = 56.
+Đọc lại: Giáo trình 2, mục 6.2 và 7
+
+Câu 40. Given a RISC-V computer with four I/O ports mapped to the following addresses: P1 at 0xFFFF0020, P2 at 0xFFFF0024, P3 at 0xFFFF0028, P4 at 0xFFFF002C. What does the following code do?
+```
+lui  s0, 0xFFFF0
+addi s0, s0, 0x24
+lw   t0, 4(s0)
+lw   t1, -4(s0)
+add  t0, t0, t1
+sw   t0, 8(s0)
+```
+A. Input data from P1 and P2, output their sum to P3
+B. Input data from P3 and P1, output their sum to P4
+C. Input data from P4, output it to P3 and P1
+D. Input data from P2 and P4, output their sum to P1
+Đáp án: B
+Chủ đề: Vào-ra
+Loại: Vận dụng
+Giải thích: `s0` = `0xFFFF0024`, là P2. 4(s0) là `0xFFFF0028` = P3, -4(s0) là `0xFFFF0020` = P1, 8(s0) là `0xFFFF002C` = P4. Đọc P3 và P1, cộng lại, ghi ra P4.
+Đọc lại: Giáo trình 3, mục 7.1 và 8
