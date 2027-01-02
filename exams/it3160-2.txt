@@ -1,0 +1,481 @@
+# Đề thi thử lần 2
+Môn: Nhập môn Trí tuệ nhân tạo (IT3160)
+Thời gian: 60 phút
+Bài: 2
+Ghi chú: Câu 1 đến 32 lấy từ đề 20211 (12 câu), 20221 (13 câu, dịch từ tiếng Anh) và 20232 (7 câu). Câu 33 đến 40 là câu mới viết từ slide. Có 7 câu ghi “Chọn nhiều phương án”, phải chọn đủ và đúng hết mới được điểm.
+Về đáp án: Ba đề cũ không có đáp án chính thức. Đáp án ở đây do Claude giải và đối chiếu với slide, các câu tính được đã kiểm lại bằng chương trình. Câu 24 đã sửa câu hỏi so với đề gốc.
+Đọc lại chủ đề:
+- Giới thiệu: L1 (bản 36 trang) tr. 20–23, 32–33
+- Tác tử: L2 tr. 17–30; TLĐ tr. 27
+- Tìm kiếm cơ bản: L3 tr. 36–40, 48–57
+- Heuristic, cục bộ: L4 tr. 6, 13, 21, 26, 30
+- Đối kháng: L5 tr. 8–20
+- CSP: L6 tr. 5–7, 16, 26–29, 35–38
+- Biểu diễn tri thức: L8 tr. 16–23
+- Logic định đề: L9 tr. 6–9, 20–24; L10 tr. 4–15
+- Logic vị từ: L11 tr. 5–13
+- Học máy: L12 tr. 10; L13 tr. 5–15, 19; L14 tr. 11–16
+
+## Phần 1. Câu từ đề cũ (câu 1–32)
+
+Câu 1. Mục tiêu chính của kiểm tra Turing (Turing test) là kiểm tra xem máy có khả năng:
+A. Suy nghĩ hợp lý
+B. Suy nghĩ như con người
+C. Hành động hợp lý
+D. Hành động như con người
+Đáp án: D
+Chủ đề: Giới thiệu
+Loại: Nhớ
+Giải thích: Slide ghi Turing đổi câu hỏi “Máy tính có thể suy nghĩ được không?” thành “Máy tính có thể hành động một cách thông minh được không?”. Người chấm chỉ nhìn câu trả lời của máy, không xét bên trong máy nghĩ thế nào, nên đây là quan điểm “hành động như con người”.
+Đọc lại: L1 (bản 36 trang) tr. 21–23
+
+Câu 2. Dò mìn (Minesweeper) là trò chơi một người. Mục tiêu là mở hết các ô trống trên bàn mà không đụng phải quả mìn nào, càng nhanh càng tốt: đụng mìn là thua, còn điểm thì tỉ lệ nghịch với thời gian chơi xong. Con số trong một ô cho biết có bao nhiêu quả mìn nằm ở các ô kề với ô đó. Môi trường này là:
+A. Động
+B. Tĩnh
+C. Bán động (semi-dynamic)
+Đáp án: C
+Chủ đề: Tác tử
+Loại: Hiểu
+Giải thích: Trong lúc bạn nghĩ, bàn mìn không đổi, nhưng điểm giảm dần theo thời gian. Đó đúng là định nghĩa bán động trong slide: môi trường không thay đổi khi thời gian trôi qua, còn hiệu quả hoạt động của tác tử thì thay đổi. Slide lấy ví dụ “các chương trình trò chơi có tính giờ”.
+Đọc lại: L2 tr. 18
+
+Câu 3. Trong logic định đề, mệnh đề $(P ∧ Q) ∧ ¬R → ¬Q$ là:
+A. thỏa mãn được (satisfiable)
+B. không thỏa mãn được (unsatisfiable)
+C. đúng đắn (valid)
+Đáp án: A
+Chủ đề: Logic định đề
+Loại: Vận dụng
+Giải thích: Với $P=1, Q=1, R=0$ thì vế trái đúng, vế phải $¬Q$ sai, nên cả câu sai. Vậy nó không đúng đắn. Với $P=0$ thì vế trái sai nên cả câu đúng. Có mô hình làm nó đúng, nên nó thỏa mãn được.
+Đọc lại: L9 tr. 20 và 24
+
+Câu 4. Tìm kiếm với chi phí tối thiểu mở rộng các node với:
+A. Chi phí đường đi ngắn nhất (từ node gốc)
+B. Chi phí ước lượng tới nút đích ngắn nhất
+C. Chi phí đường đi trung bình
+D. Chi phí đường đi lớn nhất
+Đáp án: A
+Chủ đề: Tìm kiếm cơ bản
+Loại: Nhớ
+Giải thích: UCS xét các nút theo thứ tự chi phí từ nút gốc đến nút đang xét tăng dần, tức là theo $g(n)$. Phương án B là cách làm của Greedy best-first search, dùng $h(n)$.
+Đọc lại: L3 tr. 37; L4 tr. 6
+
+Câu 5. Phát biểu nào sau đây là đúng về thuật toán K-NN?
+A. Số lượng mẫu (tham số K) được sử dụng càng lớn thì độ chính xác càng cao
+B. Chi phí lớn nhất của thuật toán nằm ở pha học mô hình
+C. Càng nhiều thuộc tính được sử dụng để biểu diễn mỗi điểm dữ liệu thì càng khó thu được độ chính xác cao
+D. k-NN chỉ sử dụng cho phân loại
+Đáp án: C
+Chủ đề: Học máy
+Loại: Hiểu
+Giải thích: A sai: slide khuyên lấy nhiều hàng xóm nhưng không quá nhiều, vì quá nhiều sẽ phá vỡ cấu trúc của dữ liệu. B sai: pha học chỉ lưu lại các ví dụ, chi phí cao nằm ở lúc phân loại. D sai: k-NN còn dùng cho hồi quy. Còn lại C. Slide chỉ nói k-NN có thể cho kết quả kém khi có thuộc tính không liên quan. Lý do tổng quát hơn là mình thêm từ ngoài tài liệu: càng nhiều chiều thì khoảng cách giữa các điểm càng giống nhau, nên “gần nhất” kém ý nghĩa.
+Đọc lại: L13 tr. 7, 11, 19
+
+Câu 6. **(Chọn nhiều phương án)** Xét vị từ $∃x: Car(x) ∧ Flat(RightTyre(x))$. Phát biểu nào sau đây đúng?
+A. $x$ là hằng số
+B. $x$ là biến
+C. $RightTyre(x)$ là phần tử (term)
+D. $RightTyre(x)$ là vị từ (predicate)
+E. $RightTyre$ là ký hiệu hàm bậc 1
+F. $RightTyre$ là ký hiệu quan hệ bậc 1
+Đáp án: B, C, E
+Chủ đề: Logic vị từ
+Loại: Hiểu
+Giải thích: $x$ đứng sau lượng từ nên là biến. $RightTyre(x)$ nằm bên trong $Flat(…)$, tức là nó chỉ ra một đối tượng (bánh xe bên phải của $x$) chứ không đúng hay sai. Vì vậy $RightTyre$ là ký hiệu hàm có 1 tham số, và $RightTyre(x)$ là phần tử. $Car$ và $Flat$ thì cho giá trị đúng hoặc sai nên mới là vị từ.
+Đọc lại: L11 tr. 5–7
+
+Câu 7. Sáu bang nước Úc được biểu diễn trên đồ thị, với hai bang có chung biên giới là hai đỉnh được nối với nhau như hình vẽ. Bài toán đặt ra là tô màu bản đồ các bang, mỗi bang được tô một trong ba màu (đỏ, xanh lá cây, xanh da trời), với ràng buộc hai bang có chung đường biên giới thì được tô bằng hai màu khác nhau.
+![Đồ thị ràng buộc gồm 6 bang WA, NT, SA, Q, NSW, V. Các cặp nối nhau: WA–NT, WA–SA, NT–SA, NT–Q, SA–Q, SA–NSW, SA–V, Q–NSW, NSW–V.](it3160-2-cau-07.png)
+Xác định số các lời giải (cách tô màu) thỏa mãn ràng buộc của bài toán:
+A. 30
+B. 6
+C. 4
+D. 15
+Đáp án: B
+Chủ đề: CSP
+Loại: Vận dụng
+Giải thích: WA có 3 cách, NT khác WA nên còn 2 cách. SA giáp cả WA và NT nên chỉ còn 1 màu. Q giáp NT và SA, còn 1 màu. NSW giáp SA và Q, còn 1 màu. V giáp SA và NSW, còn 1 màu. Tổng cộng $3 · 2 · 1 · 1 · 1 · 1 = 6$.
+Đọc lại: L6 tr. 5–7
+
+Câu 8. Tìm kiếm nào tương tự như tìm kiếm minimax (trong duyệt cây tìm kiếm)?
+A. Tìm kiếm theo chiều rộng
+B. Tất cả các câu trả lời trên (dưới) đây
+C. Tìm kiếm theo chiều sâu
+D. Tìm kiếm leo đồi
+Đáp án: C
+Chủ đề: Đối kháng
+Loại: Nhớ
+Giải thích: Muốn biết giá trị của một nút, minimax phải đi xuống tận lá rồi mới tính ngược lên, xong nhánh này mới sang nhánh khác. Slide ghi độ phức tạp bộ nhớ của nó là $O(bm)$, “khám phá theo chiến lược tìm kiếm theo chiều sâu”.
+Đọc lại: L5 tr. 10–11
+
+Câu 9. **(Chọn nhiều phương án)** Trong các biểu thức sau đây, hãy cho biết các biểu thức nào luôn đúng?
+A. $(A → B) ↔ (B → A)$
+B. $(A → B) ↔ (¬B → ¬A)$
+C. $(A ∨ ¬A) ∧ B$
+D. $(A ∨ B) → (B ∨ A)$
+Đáp án: B, D
+Chủ đề: Logic định đề
+Loại: Vận dụng
+Giải thích: B là luật phản đảo, hai vế có cùng bảng chân lý. D là tính giao hoán của phép HOẶC, hai vế như nhau nên phép suy ra luôn đúng. A sai khi $A=1, B=0$: vế trái 0, vế phải 1. C rút gọn còn $B$, nên sai khi $B=0$.
+Đọc lại: L9 tr. 20–21, 23–24
+
+Câu 10. **(Chọn nhiều phương án)** Xét cây tìm kiếm như trong hình vẽ.
+![Cây tìm kiếm. A (ước lượng 2) nối tới B chi phí 2, C chi phí 1, D chi phí 3. B (ước lượng 1) nối tới E chi phí 2, F chi phí 1. C (ước lượng 1) nối tới G chi phí 1, H chi phí 3. D (ước lượng 0) nối tới J chi phí 1, K chi phí 1. E, F, G, H, J, K có ước lượng 0. Các nút nền mờ là D, F, G.](it3160-2-cau-10.png)
+$A$ là trạng thái (nút) đầu và các trạng thái (các nút) bị đổ nền mờ là các trạng thái đích. Các mũi tên thể hiện các dịch chuyển có thể giữa các trạng thái, và giá trị số trên một mũi tên biểu diễn chi phí dịch chuyển. Các dịch chuyển là có hướng: $A → B$ là dịch chuyển hợp lệ, nhưng $B → A$ không phải là một dịch chuyển hợp lệ. Giá trị số trong một hình thoi là giá trị ước lượng chi phí (tối thiểu) di chuyển từ trạng thái đó đến trạng thái đích. Đối với các trạng thái có cùng giá trị ước lượng, thì ưu tiên xét theo thứ tự trong bảng chữ cái. Những phát biểu nào sau đây là đúng?
+A. Giải thuật tìm kiếm A* trả về đường đi: A, C, G
+B. Giải thuật tìm kiếm A* trả về đường đi tìm được: A, B, F
+C. Giải thuật tìm kiếm tham lam (Greedy Best-First Search) trả về đường đi: A, D
+D. Giải thuật tìm kiếm tham lam (Greedy Best-First Search) trả về đường đi: A, B, F
+E. Giải thuật tìm kiếm theo chiều sâu (Depth-First Search) trả về đường đi: A, B, F
+F. Giải thuật tìm kiếm với chi phí cực tiểu (Uniform-Cost Search) trả về đường đi: A, C, G
+Đáp án: A, C, E, F
+Chủ đề: Heuristic, cục bộ
+Loại: Vận dụng
+Giải thích: A*: $f(B)=2+1=3$, $f(C)=1+1=2$, $f(D)=3+0=3$. Xét $C$ trước, sinh ra $G$ với $f=2+0=2$, nhỏ nhất, nên lấy $G$: đường đi A, C, G. Tham lam chỉ nhìn $h$: $h(D)=0$ nhỏ nhất, mà $D$ là đích, nên A, D. Chiều sâu: vào $B$, xét $E$ không phải đích, sang $F$ là đích, nên A, B, F. Chi phí cực tiểu: $C$ (1), rồi $B$ và $G$ cùng chi phí 2, rồi mới tới $D$ và $F$ (3), nên gặp đích $G$ trước: A, C, G.
+Đọc lại: L3 tr. 37, 40; L4 tr. 6, 13
+
+Câu 11. Trong các hệ thống lập luận dựa trên luật, quy tắc giải quyết xung đột là gì?
+A. Để sửa đổi hoặc loại bỏ các luật có thể dẫn đến kết luận mâu thuẫn từ cơ sở tri thức
+B. Một cải tiến hiệu quả hơn đối với phương pháp chứng minh dựa trên phương pháp hợp giải
+C. Khi không có các luật nào có thể áp dụng ở bước suy luận, các ràng buộc đối với các biến xung đột cần được loại bỏ
+D. Khi có một luật có thể được áp dụng ở bước suy diễn, cần phải chọn một trong những luật đó để áp dụng
+Đáp án: D
+Chủ đề: Biểu diễn tri thức
+Loại: Nhớ
+Giải thích: Slide: xung đột xảy ra khi có nhiều hơn một luật có thể áp dụng được, và cần một chiến lược để quyết định luật nào được áp dụng. Bẫy ở phương án A: slide lưu ý “một xung đột không phải là một mâu thuẫn của tập luật”. Phương án D chép đúng đề gốc, chữ “có một luật” ở đó phải hiểu là có nhiều luật cùng áp dụng được.
+Đọc lại: L8 tr. 17–18
+
+Câu 12. Câu nào sau đây là dạng logic vị từ của câu “All students study at least one branch”?
+A. $∀x∀y: Student(x) ∧ Branch(y) → StudyBranch(x,y)$
+B. $∀x∃y: Student(x) ∧ Branch(y) → StudyBranch(x,y)$
+C. $∀x: Student(x) → (∃y: Branch(y) ∧ StudyBranch(x,y))$
+D. $∀x: Student(x) → (∀y: Branch(y) ∧ StudyBranch(x,y))$
+Đáp án: C
+Chủ đề: Logic vị từ
+Loại: Vận dụng
+Giải thích: “Mọi sinh viên” là $∀x$ đi với $→$. “Ít nhất một ngành” là $∃y$ đi với $∧$. A nói mọi sinh viên học mọi ngành. B nhìn giống nhưng sai: chỉ cần chọn $y$ là thứ không phải ngành học thì vế trái sai và cả câu đúng, dù sinh viên không học ngành nào. D đòi mọi vật đều là ngành học.
+Đọc lại: L11 tr. 10–13
+
+Câu 13. Phát biểu nào sau đây là không chính xác về Naive Bayes?
+A. Thuộc tính có miền giá trị rời rạc
+B. Các thuộc tính phụ thuộc khi biết thông tin lớp của dữ liệu
+C. Các thuộc tính có vai trò ngang nhau
+Đáp án: B
+Chủ đề: Học máy
+Loại: Nhớ
+Giải thích: Giả thuyết của Naïve Bayes là ngược lại: các thuộc tính độc lập có điều kiện đối với các lớp, nhờ vậy mới nhân được các $P(z_j|c_i)$ với nhau. A hợp với cách tính theo tần suất trong slide. C đúng vì công thức nhân các xác suất như nhau, không thuộc tính nào có trọng số riêng.
+Đọc lại: L14 tr. 12–13
+
+Câu 14. Một thủ tục suy diễn từ cơ sở tri thức KB được gọi là hoàn chỉnh nếu nó có thể
+A. suy diễn ra một số mệnh đề được bao hàm từ KB
+B. suy diễn ra bất kỳ mệnh đề được bao hàm từ KB
+C. suy diễn ra bất kỳ mệnh đề nào từ KB
+Đáp án: B
+Chủ đề: Logic định đề
+Loại: Nhớ
+Giải thích: Slide: thủ tục là hoàn chỉnh nếu có thể suy ra mọi mệnh đề được bao hàm. Bẫy ở C: suy ra được cả mệnh đề không được bao hàm thì là sai, tức là không đúng đắn (sound). Nhớ cặp này: đúng đắn là chỉ suy ra cái được bao hàm, hoàn chỉnh là suy ra hết cái được bao hàm.
+Đọc lại: L9 tr. 8–9
+
+Câu 15. Biến đổi mệnh đề $B ⇔ (P → Q)$ thành dạng chuẩn CNF (Conjunctive Normal Form), dấu “;” ngăn cách các mệnh đề. Đâu là đáp án đúng?
+A. $B ∨ ¬P ∨ Q$ ; $P ∨ B$ ; $¬Q ∨ B ∨ ¬P$
+B. $B ∨ ¬P ∨ Q$ ; $P ∨ B$ ; $¬Q ∨ B$
+C. $¬B ∨ ¬P ∨ Q$ ; $P ∨ B$ ; $¬Q ∨ B$
+Đáp án: C
+Chủ đề: Logic định đề
+Loại: Vận dụng
+Giải thích: Tách thành hai chiều. Chiều $B → (P → Q)$ cho $¬B ∨ ¬P ∨ Q$. Chiều $(P → Q) → B$ thành $¬(¬P ∨ Q) ∨ B$, tức $(P ∧ ¬Q) ∨ B$, phân phối ra $(P ∨ B) ∧ (¬Q ∨ B)$. Mẹo loại nhanh: chiều thứ nhất phải có $¬B$, chỉ C có.
+Đọc lại: L10 tr. 4–6
+
+Câu 16. Giả sử $v(n)$ thể hiện giá trị ước lượng của nút $n$. Trong quá trình tìm kiếm của giải thuật Alpha-Beta Pruning, nút $n$ có thể thuộc đường đi dẫn đến lời giải nếu …
+A. $v(n) <$ Alpha
+B. Alpha $≥ v(n) ≥$ Beta
+C. $v(n) >$ Beta
+D. Alpha $≤ v(n) ≤$ Beta
+Đáp án: D
+Chủ đề: Đối kháng
+Loại: Hiểu
+Giải thích: Alpha là giá trị tốt nhất MAX đã chắc chắn có, Beta là giá trị tốt nhất MIN đã chắc chắn có. Nếu $v(n)$ nhỏ hơn Alpha thì MAX không đi vào đó, nếu lớn hơn Beta thì MIN không cho đi vào đó. Chỉ khi nằm giữa hai giá trị này thì nút mới còn cơ hội.
+Đọc lại: L5 tr. 18–20
+
+Câu 17. Xét một phần của cây tìm kiếm dưới đây, trong đó chỉ có trạng thái ở nút $G_1$ và $G_2$ là đích. Giá trị trên các cạnh là chi phí chuyển từ trạng thái này sang trạng thái khác (chỉ một số giải thuật dùng đến).
+![Cây tìm kiếm. A nối B (1) và C (6). B nối D (8) và E (2). C nối F (2) và G2 (1). E nối H (5). F nối G1 (2).](it3160-2-cau-17.png)
+Hãy cho biết thứ tự các nút được xét cho đến khi gặp một nút đích ($G_1$ hoặc $G_2$), khi dùng **tìm kiếm sâu dần** (Iterative Deepening Search).
+A. $A, A, B, D, E, C, F, G_2$
+B. $A, A, B, C, A, B, C, D, E, F, G_2$
+C. $A, A, B, C, A, B, D, E, C, F, G_2$
+D. $A, A, C, A, C, G_2$
+Đáp án: C
+Chủ đề: Tìm kiếm cơ bản
+Loại: Vận dụng
+Giải thích: Giới hạn 0: $A$. Giới hạn 1: $A, B, C$. Giới hạn 2: chạy lại theo chiều sâu, $A, B, D, E$ rồi mới sang $C, F, G_2$. Nối lại ra C. Phương án B sai ở lần cuối vì xét theo chiều rộng. Chi phí trên cạnh không dùng tới.
+Đọc lại: L3 tr. 50–54
+
+Câu 18. Trong tìm kiếm quay lui, phát biểu nào sau đây đúng? (Quy tắc bậc, degree heuristic, là quy tắc ưu tiên biến ràng buộc các biến khác nhiều nhất. MRV là ưu tiên biến có tập giá trị hợp lệ nhỏ nhất.)
+A. Quy tắc bậc thường được dùng để phân định khi MRV cho kết quả bằng nhau, nhằm chọn biến được gán tiếp theo
+B. Quy tắc bậc và quy tắc chọn giá trị ràng buộc các biến khác ít nhất là hai quy tắc dùng để phát hiện sớm những thất bại không tránh được
+C. Quy tắc bậc thường được dùng để phân định khi quy tắc chọn giá trị ràng buộc ít nhất cho kết quả bằng nhau, nhằm sắp thứ tự các giá trị cần xét (sau khi đã chọn biến)
+D. Quy tắc bậc và MRV là hai quy tắc dùng để sắp thứ tự các giá trị cần xét (sau khi đã chọn biến)
+Đáp án: A
+Chủ đề: CSP
+Loại: Nhớ
+Giải thích: Slide: khi có từ hai biến trở lên cùng có ít giá trị hợp lệ nhất thì chọn biến ràng buộc các biến khác nhiều nhất. Cả MRV lẫn quy tắc bậc đều dùng để chọn biến, còn chọn giá trị là việc của quy tắc “ràng buộc ít nhất”. Phát hiện sớm thất bại là việc của kiểm tra tiến và phù hợp cạnh.
+Đọc lại: L6 tr. 26–29
+
+Câu 19. **(Chọn nhiều phương án)** Cặp nào dưới đây có biểu thức logic vị từ và câu tiếng Việt tương đương nhau?
+A. $∀x∃y: Person(x) → [Food(x) ∧ Likes(x,y)]$ và “Với mỗi người, có một món ăn mà người đó thích”
+B. $∀y∃x: Food(y) → [Person(x) ∧ Likes(x,y)]$ và “Với mỗi món ăn, có một người thích món đó”
+C. $∀x∃y: Person(x) → [Food(y) ∧ Likes(x,y)]$ và “Với mỗi người, có một món ăn mà người đó thích”
+D. $∀y∀x: Food(y) → [Person(x) ∨ Likes(x,y)]$ và “Với mỗi món ăn, có một người thích món đó”
+Đáp án: B, C
+Chủ đề: Logic vị từ
+Loại: Vận dụng
+Giải thích: B và C cùng một khuôn: $∀$ đi với $→$, $∃$ đi với $∧$, biến đặt đúng chỗ. A viết $Food(x)$, tức là bắt chính người đó là món ăn. D dùng $∀x$ và $∨$, trong khi câu nói là “có một người” nên phải là $∃x$ và $∧$.
+Đọc lại: L11 tr. 10–13
+
+Câu 20. **(Chọn nhiều phương án)** Thời kỳ khó khăn (1966-1973: the first AI winter) sau giai đoạn đầu của ngành TTNT gặp phải các vấn đề nào sau đây?
+A. Chưa có các hệ thống mạnh để thực hiện các nhiệm vụ có độ phức tạp tính toán lớn
+B. Lý thuyết toán học, logic học chưa phát triển
+C. Thiếu các nghiên cứu về các mạng nơ-ron nhân tạo
+D. Thiếu các hệ thống lưu trữ dữ liệu lớn
+Đáp án: A, C
+Chủ đề: Giới thiệu
+Loại: Nhớ
+Giải thích: Slide nêu đúng hai vấn đề của giai đoạn này: nhận ra khó khăn về độ phức tạp tính toán, và gần như không còn nghiên cứu về mạng nơ-ron nhân tạo. B sai vì ngay năm 1965 Robinson đã đưa ra giải thuật hoàn chỉnh cho suy diễn logic. D không có trong slide.
+Đọc lại: L1 (bản 36 trang) tr. 33
+
+Câu 21. **(Chọn nhiều phương án)** Những quan hệ bao hàm nào sau đây là đúng?
+A. $A ∨ B ⊨ A$
+B. $(A ∨ B) → C ⊨ (A → C) ∧ (B → C)$
+C. $(A ∨ B) ∧ (¬C ∨ ¬D ∨ E) ⊨ (A ∨ B) ∧ (¬C ∨ E)$
+D. $A ∧ B ⊨ A ↔ B$
+Đáp án: B, D
+Chủ đề: Logic định đề
+Loại: Vận dụng
+Giải thích: Cách kiểm tra: tìm một mô hình làm vế trái đúng mà vế phải sai, có là loại. A: $A=0, B=1$. C: $A=1, C=1, D=0, E=0$ thì vế trái đúng nhờ $¬D$, vế phải sai. B: $(A ∨ B) → C$ viết thành $(¬A ∧ ¬B) ∨ C$, phân phối ra đúng vế phải. D: khi $A$ và $B$ cùng đúng thì $A ↔ B$ đúng.
+Đọc lại: L9 tr. 6, 20–21
+
+Câu 22. Phát biểu nào sau đây đúng đối với một phương pháp tìm kiếm cục bộ?
+A. Đường đi từ trạng thái đầu đến đích phải nằm trong lời giải
+B. Chi phí của đường đi từ trạng thái đầu đến đích phải nhỏ nhất
+C. Mọi đường đi có thể từ trạng thái đầu đến đích đều được xét
+D. Đường đi từ trạng thái đầu đến đích không quan trọng (không nhất thiết nằm trong lời giải)
+Đáp án: D
+Chủ đề: Heuristic, cục bộ
+Loại: Nhớ
+Giải thích: Tìm kiếm cục bộ chỉ lưu một trạng thái và cải thiện dần trạng thái đó, không lưu các hành động dẫn đến nó. Ví dụ của slide là 8 quân hậu: cần vị trí các quân, không cần biết đã xếp theo thứ tự nào.
+Đọc lại: L4 tr. 30
+
+Câu 23. Phát biểu nào sau đây đúng?
+A. Học có giám sát là quá trình học cần có một người giám sát để hướng dẫn việc học
+B. Học có giám sát là một thuật toán giúp máy tính học từ dữ liệu
+C. Học có giám sát là một kiểu siêu học (meta-learning), dùng nhiều thuật toán học khác nhau rồi gộp kết quả của chúng
+D. Học có giám sát là bài toán học mà mỗi mẫu dữ liệu trong tập huấn luyện có ít nhất một nhãn
+Đáp án: D
+Chủ đề: Học máy
+Loại: Hiểu
+Giải thích: Theo slide, học có giám sát là học hàm $y = f(x)$ từ tập học có cả $x$ lẫn $y$, mà $y$ chính là nhãn. “Giám sát” không có nghĩa là có người ngồi kèm. B sai ở chỗ đây là một loại bài toán học, không phải một thuật toán, và học không giám sát cũng học từ dữ liệu.
+Đọc lại: L12 tr. 10
+
+Câu 24. Amy, Betty, Cindy và Diane đã có bữa trưa ở nhà hàng hải sản. Mỗi người gọi một món cá. Mỗi món cá chỉ có một trong hai loại màu: đỏ hoặc xanh. Sử dụng ký hiệu mệnh đề: $A$, $B$, $C$, $D$ diễn đạt tương ứng cho phát biểu “Amy, Betty, Cindy, Diane có món cá màu đỏ”. Phương án nào chuyển phát biểu sang logic định đề **không đúng**?
+A. “Amy và Betty có món cá khác màu”: $A ⇔ (¬B)$
+B. “Amy và Betty có món cá khác màu”: $(¬A) ⇔ B$
+C. “Amy, Cindy và Diane chỉ có 2 người có món cá màu đỏ”: $(A ∧ C ∧ ¬D) ∨ (A ∧ ¬C ∧ D) ∨ (¬A ∧ C ∧ D)$
+D. “Amy, Cindy và Diane chỉ có 2 người có món cá màu đỏ”: $(A ∨ C ∨ ¬D) ∧ (A ∨ ¬C ∨ D) ∧ (¬A ∨ C ∨ D)$
+Đáp án: D
+Chủ đề: Logic định đề
+Loại: Vận dụng
+Giải thích: C liệt kê đúng ba trường hợp có 2 người đỏ, 1 người xanh. D đổi chỗ $∧$ và $∨$ nên khác nghĩa: thử $A=C=D=0$ (không ai có món đỏ) thì cả ba ngoặc đều đúng nhờ phần phủ định. A và B tương đương nhau. Đề gốc hỏi “phát biểu nào đúng” và chỉ cho chọn một, nhưng A, B, C đều đúng, nên mình đổi thành hỏi phương án không đúng.
+Đọc lại: L9 tr. 20–22
+
+Câu 25. Xét cây dưới đây, với các giá trị đã được xác định khi chạy giải thuật Minimax. Gốc là nút MIN, các nút con được xét từ trái sang phải.
+![Cây ba tầng. Gốc là nút MIN có giá trị 6. Tầng hai là nút MAX, từ trái sang: 6, 7. Con của nút 6: 2, 6, 4. Con của nút 7: 3, 7, 5.](it3160-2-cau-25.png)
+Hãy xác định nút ở tầng thứ ba bị cắt tỉa đầu tiên khi chạy Minimax có cắt tỉa $α–β$:
+A. Nút 3
+B. Nút 2
+C. Nút 4
+D. Nút 5
+Đáp án: D
+Chủ đề: Đối kháng
+Loại: Vận dụng
+Giải thích: Nhánh trái là nút MAX, xét đủ 2, 6, 4 và được 6. Gốc là MIN nên $β = 6$. Sang nhánh phải, cũng là nút MAX: xét 3, rồi xét 7. Giá trị nút này đã ít nhất là 7, lớn hơn $β = 6$, nên MIN ở gốc không bao giờ chọn nó. Bỏ qua lá còn lại là 5. Chú ý gốc ở đây là MIN, ngược với cây hay gặp.
+Đọc lại: L5 tr. 13–20
+
+Câu 26. Xét bài toán tô màu các bang của Australia sao cho mỗi bang được tô bởi một trong ba màu (đỏ, lục, lam), với điều kiện ràng buộc là hai bang liền kề nhau phải có màu khác nhau.
+![Đồ thị ràng buộc gồm 7 bang WA, NT, SA, Q, NSW, V, T. Các cặp nối nhau: WA–NT, WA–SA, NT–SA, NT–Q, SA–Q, SA–NSW, SA–V, Q–NSW, NSW–V. T đứng riêng.](it3160-2-cau-26.png)
+Giả sử ta đã tô hai bang WA và Q, màu hợp lệ còn lại của các bang như bảng dưới đây.
+| Bang | WA | NT | Q | NSW | V | SA | T |
+| Màu còn lại | đỏ | lam | lục | đỏ, lam | đỏ, lục, lam | lam | đỏ, lục, lam |
+Trong các phát biểu sau đây, phát biểu nào SAI?
+A. cạnh $(SA → NSW)$ là phù hợp
+B. cạnh $(NT → WA)$ là phù hợp
+C. cạnh $(NSW → SA)$ là phù hợp
+D. cạnh $(NT → T)$ là phù hợp
+Đáp án: C
+Chủ đề: CSP
+Loại: Vận dụng
+Giải thích: Cạnh $(X → Y)$ phù hợp khi mỗi giá trị của $X$ đều tìm được một giá trị của $Y$ thỏa ràng buộc. $(NSW → SA)$: nếu NSW là lam thì SA chỉ còn lam, không tìm được, nên không phù hợp. $(SA → NSW)$: SA là lam thì NSW chọn đỏ, được. $(NT → WA)$: lam khác đỏ, được. NT và T không kề nhau nên không có ràng buộc nào bị vi phạm. Đây cũng là ví dụ trong slide, cho thấy phù hợp cạnh không đối xứng.
+Đọc lại: L6 tr. 35–36
+
+Câu 27. **(Chọn nhiều phương án)** Tìm kiếm theo chiều rộng là:
+A. Hoàn chỉnh
+B. Tối ưu (nếu chi phí mỗi bước bằng nhau)
+C. Độ phức tạp về bộ nhớ nhỏ hơn tìm kiếm theo chiều sâu
+D. Độ phức tạp về thời gian lớn hơn tìm kiếm theo chiều sâu
+Đáp án: A, B
+Chủ đề: Tìm kiếm cơ bản
+Loại: Hiểu
+Giải thích: BFS hoàn chỉnh khi $b$ hữu hạn, và tối ưu khi chi phí các bước bằng nhau. Bộ nhớ của BFS là $O(b^{d+1})$, lớn hơn $O(bm)$ của DFS, nên C sai. Thời gian của BFS là $O(b^{d+1})$, của DFS là $O(b^{m})$, mà $m$ thường lớn hơn $d$ nhiều, nên nói chung BFS không tốn thời gian hơn, D sai.
+Đọc lại: L3 tr. 36, 48, 57
+
+Câu 28. Trong một mệnh đề của một biểu thức ở dạng chuẩn Horn, có thể có bao nhiêu ký hiệu phủ định (negative literal)?
+A. Tối thiểu là 1
+B. Không giới hạn
+C. Không có ký hiệu nào
+D. Tối đa là 1
+Đáp án: B
+Chủ đề: Logic định đề
+Loại: Nhớ
+Giải thích: Dạng chuẩn Horn chỉ giới hạn ký hiệu khẳng định: mỗi mệnh đề có tối đa 1 ký hiệu khẳng định. Số ký hiệu phủ định bao nhiêu cũng được, kể cả không có, ví dụ sự kiện $p$. Bẫy là phương án D, đọc nhanh dễ nhầm khẳng định với phủ định.
+Đọc lại: L10 tr. 15
+
+Câu 29. Khoảng cách nào được sử dụng cho dữ liệu kiểu mục (categorical) trong k-NN?
+A. Euclidean Distance
+B. Manhattan Distance
+C. Hamming Distance
+Đáp án: C
+Chủ đề: Học máy
+Loại: Nhớ
+Giải thích: Hàm Hamming đếm số thuộc tính có giá trị khác nhau: khác thì cộng 1, giống thì cộng 0, nên dùng được khi giá trị không phải là số. Euclid và Manhattan cần phép trừ nên dành cho thuộc tính số thực. Slide viết Hamming dành cho thuộc tính nhị phân, kiểu mục cũng so giống hay khác như vậy.
+Đọc lại: L13 tr. 12–14
+
+Câu 30. Tác tử phản xạ dựa trên mô hình (model-based reflex agent) thường:
+A. duy trì một cấu trúc mô tả phần của thế giới mà hiện tại nó không cảm nhận được
+B. xây dựng mô hình của riêng nó về toàn bộ thế giới
+C. học thông tin mới từ môi trường
+D. chứa một mô hình về cách phản ứng với mọi tập tín hiệu từ môi trường
+Đáp án: A
+Chủ đề: Tác tử
+Loại: Nhớ
+Giải thích: Tài liệu đọc viết: tác tử lưu lại một số loại trạng thái bên trong, phụ thuộc vào lịch sử nhận thức, để phản ánh trạng thái không quan sát được hiện tại. Nó không dựng lại cả thế giới, và học thông tin mới là việc của tác tử có khả năng học.
+Đọc lại: TLĐ tr. 27; L2 tr. 24
+
+Câu 31. Muốn chứng minh mệnh đề $α$ từ cơ sở tri thức KB bằng giải thuật hợp giải của Robinson, mà không còn sinh ra được mệnh đề mới nào và cũng không có mâu thuẫn, thì:
+A. không thể kết luận gì về $α$ khi cho KB
+B. $α$ không được bao hàm bởi KB
+C. $α$ được bao hàm bởi KB
+Đáp án: B
+Chủ đề: Logic định đề
+Loại: Hiểu
+Giải thích: Giải thuật hợp giải chạy trên $KB ∧ ¬α$ và dừng khi có mâu thuẫn hoặc khi không sinh ra được gì mới. Có mâu thuẫn thì KB bao hàm $α$. Hết cái mới mà không mâu thuẫn thì $KB ∧ ¬α$ thỏa mãn được, tức là KB không bao hàm $α$. Kết luận được chắc như vậy vì hợp giải đầy đủ cho phép phản chứng. Chữ “không hoàn chỉnh” ở L10 tr. 10 là nói khi dùng luật hợp giải để suy ra trực tiếp, không qua phản chứng.
+Đọc lại: L10 tr. 9–11; TLĐ tr. 117
+
+Câu 32. Cần điền các số từ 1 đến 9 vào các ô của hình vuông sao cho tổng mỗi hàng, mỗi cột và mỗi đường chéo đều là 15. Khi điền, ô tiếp theo có thể là ô ở góc ($a$), ô ở cạnh ($b$) hoặc ô ở chính giữa ($c$).
+```
+a | b | a
+b | c | b
+a | b | a
+```
+Nên điền hai ô đầu tiên (ô thứ nhất, ô thứ hai) ở vị trí nào để phương pháp quay lui hiệu quả hơn?
+A. $c$, rồi $a$
+B. $c$, rồi $b$
+C. $b$, rồi $b$
+D. $a$, rồi $a$
+Đáp án: A
+Chủ đề: CSP
+Loại: Vận dụng
+Giải thích: Ưu tiên xét trước các biến tham gia vào nhiều ràng buộc. Ô giữa nằm trong 4 tổng (1 hàng, 1 cột, 2 đường chéo), ô góc nằm trong 3 tổng, ô cạnh chỉ nằm trong 2 tổng. Vậy điền ô giữa trước, rồi đến ô góc.
+Đọc lại: L6 tr. 16, 27
+
+## Phần 2. Câu mới viết từ slide (câu 33–40)
+
+Câu 33. Cho cơ sở tri thức KB gồm ba biểu thức: (1) $(P ∨ Q) → R$, (2) $S → P$, (3) $S$. Muốn chứng minh $R$ bằng giải thuật hợp giải. Tập mệnh đề nào dưới đây là đầu vào đúng của giải thuật (đã ở dạng chuẩn CNF)?
+A. ${¬P ∨ ¬Q ∨ R,  ¬S ∨ P,  S,  ¬R}$
+B. ${¬P ∨ R,  ¬Q ∨ R,  ¬S ∨ P,  S,  R}$
+C. ${¬P ∨ R,  ¬Q ∨ R,  S ∨ ¬P,  S,  ¬R}$
+D. ${¬P ∨ R,  ¬Q ∨ R,  ¬S ∨ P,  S,  ¬R}$
+Đáp án: D
+Chủ đề: Logic định đề
+Loại: Vận dụng
+Giải thích: Hai việc phải làm đúng. Một là đổi sang CNF: $(P ∨ Q) → R$ thành $(¬P ∧ ¬Q) ∨ R$, phân phối ra hai mệnh đề $¬P ∨ R$ và $¬Q ∨ R$ (A gộp sai thành một). $S → P$ thành $¬S ∨ P$ (C viết ngược). Hai là thêm phủ định của điều cần chứng minh, $¬R$ (B thêm $R$). Chạy thử D: $S$ với $¬S ∨ P$ ra $P$, $P$ với $¬P ∨ R$ ra $R$, $R$ với $¬R$ ra mâu thuẫn, xong.
+Đọc lại: L10 tr. 6, 11–14
+
+Câu 34. Biểu thức nào diễn đạt đúng câu “Chỉ sinh viên năm cuối mới được đăng ký đồ án”? ($NamCuoi(x)$: $x$ là sinh viên năm cuối. $DangKy(x)$: $x$ được đăng ký đồ án.)
+A. $∀x: NamCuoi(x) → DangKy(x)$
+B. $∀x: DangKy(x) → NamCuoi(x)$
+C. $∀x: NamCuoi(x) ∧ DangKy(x)$
+D. $∃x: DangKy(x) ∧ NamCuoi(x)$
+Đáp án: B
+Chủ đề: Logic vị từ
+Loại: Vận dụng
+Giải thích: “Chỉ X mới được Y” nghĩa là ai được Y thì người đó phải là X, nên mũi tên đi từ $DangKy$ sang $NamCuoi$. A nói mọi sinh viên năm cuối đều được đăng ký, câu gốc không nói vậy. C nói ai cũng là sinh viên năm cuối và ai cũng được đăng ký. D chỉ nói có một người như thế. Câu văn là mình đặt, quy tắc $∀$ đi với $→$ là của slide.
+Đọc lại: L11 tr. 10, 13
+
+Câu 35. Xét phép diễn giải có miền giá trị $D = {a, b, c}$, trong đó $Thich(a,b)$, $Thich(b,c)$, $Thich(c,c)$ là đúng, mọi trường hợp khác của $Thich$ đều sai. Biểu thức nào đúng với phép diễn giải này?
+A. $∀x∃y: Thich(x,y)$
+B. $∃y∀x: Thich(x,y)$
+C. $∀y∃x: Thich(x,y)$
+D. $∃x∀y: Thich(x,y)$
+Đáp án: A
+Chủ đề: Logic vị từ
+Loại: Vận dụng
+Giải thích: A: $a$ thích $b$, $b$ thích $c$, $c$ thích $c$, ai cũng thích ít nhất một người nên đúng. B cần một người được cả ba thích, không có ($c$ chỉ được $b$ và $c$ thích). C cần ai cũng có người thích, nhưng không ai thích $a$. D cần một người thích cả ba, không có. Câu này cho thấy đổi chỗ $∀$ và $∃$ là đổi nghĩa.
+Đọc lại: L11 tr. 8–12
+
+Câu 36. Câu “Mọi sinh viên đều thích ít nhất một môn học” được viết là $∀x: SV(x) → (∃y: Mon(y) ∧ Thich(x,y))$. Biểu thức nào là phủ định của câu này?
+A. $∀x: SV(x) → (∀y: Mon(y) → ¬Thich(x,y))$
+B. $∃x: SV(x) → (∀y: Mon(y) → ¬Thich(x,y))$
+C. $∃x: SV(x) ∧ (∀y: Mon(y) → ¬Thich(x,y))$
+D. $∃x: SV(x) ∧ (∃y: Mon(y) ∧ ¬Thich(x,y))$
+Đáp án: C
+Chủ đề: Logic vị từ
+Loại: Vận dụng
+Giải thích: Phủ định của “mọi sinh viên đều …” là “có một sinh viên không …”: $¬∀x$ đổi thành $∃x$, và $¬(F → G)$ thành $F ∧ ¬G$. Phần $¬(∃y: Mon(y) ∧ Thich(x,y))$ thành $∀y: Mon(y) → ¬Thich(x,y)$, nghĩa là không thích môn nào. A nói mọi sinh viên đều không thích môn nào, quá mạnh. B dùng $→$ sau $∃$. D chỉ nói có một môn sinh viên đó không thích, vẫn có thể thích môn khác.
+Đọc lại: L11 tr. 10–12; L9 tr. 21
+
+Câu 37. Cho $h_1$ và $h_2$ là hai ước lượng chấp nhận được (admissible). Hàm nào dưới đây chắc chắn cũng chấp nhận được, và với mọi nút $n$ có giá trị không nhỏ hơn cả $h_1(n)$ lẫn $h_2(n)$?
+A. $h_1(n) + h_2(n)$
+B. $max(h_1(n), h_2(n))$
+C. $min(h_1(n), h_2(n))$
+D. $2·h_1(n)$
+Đáp án: B
+Chủ đề: Heuristic, cục bộ
+Loại: Hiểu
+Giải thích: Chấp nhận được nghĩa là $h(n) ≤ h*(n)$. Cả $h_1$ và $h_2$ đều không vượt $h*$ nên số lớn hơn trong hai số cũng không vượt, và hiển nhiên nó không nhỏ hơn số nào. Theo slide, ước lượng như vậy là ưu thế hơn, A* dùng nó sẽ tốt hơn. Tổng hoặc nhân đôi thì có thể vượt $h*$. Hàm $min$ chấp nhận được nhưng lại nhỏ hơn.
+Đọc lại: L4 tr. 21, 26
+
+Câu 38. Cho cây trò chơi dưới đây, MAX đi trước ở gốc $A$. Duyệt từ trái sang phải bằng minimax có cắt tỉa $α–β$. Giá trị của nút gốc là bao nhiêu và những lá nào không cần xét?
+![Cây trò chơi ba tầng. Gốc A là nút MAX, có ba con B, C, D là nút MIN. Lá của B từ trái sang: 5, 3, 9. Lá của C: 8, 6, 10. Lá của D: 7, 4, 2.](it3160-2-cau-38.png)
+A. Giá trị gốc là 6; bỏ qua các lá 4 và 2
+B. Giá trị gốc là 8; chỉ bỏ qua lá 2
+C. Giá trị gốc là 6; bỏ qua các lá 7, 4 và 2
+D. Giá trị gốc là 6; chỉ bỏ qua lá 2
+Đáp án: D
+Chủ đề: Đối kháng
+Loại: Vận dụng
+Giải thích: $B$ là nút MIN, xét đủ 5, 3, 9 và được 3, nên $α = 3$. $C$: xét 8, rồi 6, rồi 10, không lá nào nhỏ hơn hoặc bằng 3 nên không cắt, được 6, và $α$ tăng lên 6. $D$: xét 7, chưa cắt vì 7 lớn hơn 6. Xét 4: giá trị của $D$ giờ nhiều nhất là 4, nhỏ hơn $α = 6$, nên bỏ qua lá 2. Lá 4 vẫn phải xét, vì chính nó cho biết là được cắt. Gốc bằng $max(3, 6, 4) = 6$.
+Đọc lại: L5 tr. 13–20
+
+Câu 39. Tập học có hai lớp:
+Đỏ: $(3,4), (1,2), (1,1)$
+Xanh: $(4,4), (5,3), (3,0)$
+Phân lớp điểm $z = (3,3)$ bằng k-NN với khoảng cách Euclid. Kết quả với $k=1$, $k=3$, $k=5$ lần lượt là:
+A. Đỏ, Xanh, Đỏ
+B. Đỏ, Xanh, Xanh
+C. Đỏ, Đỏ, Đỏ
+D. Xanh, Xanh, Đỏ
+Đáp án: A
+Chủ đề: Học máy
+Loại: Vận dụng
+Giải thích: Bình phương khoảng cách tới $z$, xếp từ gần đến xa: $(3,4)$ Đỏ là 1; $(4,4)$ Xanh là 2; $(5,3)$ Xanh là 4; $(1,2)$ Đỏ là 5; $(1,1)$ Đỏ là 8; $(3,0)$ Xanh là 9. Với $k=1$: Đỏ. Với $k=3$: 1 Đỏ, 2 Xanh, chọn Xanh. Với $k=5$: 3 Đỏ, 2 Xanh, chọn Đỏ. Chỉ cần so thứ tự nên không phải lấy căn.
+Đọc lại: L13 tr. 5–6, 13
+
+Câu 40. Tập học có 10 thư: 4 thư Rác và 6 thư Thường. Trong 4 thư Rác có 3 thư chứa link và 3 thư từ người lạ. Trong 6 thư Thường có 2 thư chứa link và 1 thư từ người lạ (các thư còn lại là từ người quen). Dùng phân loại Naïve Bayes, tính thẳng theo tần suất, để phân lớp thư $z$ = (có link, từ người quen). Giá trị $P(c)·∏P(z_j|c)$ của hai lớp và kết luận nào là đúng?
+A. Rác: 0,225; Thường: 0,033. Kết luận: Rác
+B. Rác: 0,188; Thường: 0,278. Kết luận: Thường
+C. Rác: 0,075; Thường: 0,167. Kết luận: Thường
+D. Rác: 0,167; Thường: 0,075. Kết luận: Rác
+Đáp án: C
+Chủ đề: Học máy
+Loại: Vận dụng
+Giải thích: Rác: $P(Rác) = 4/10$, có link $3/4$, người quen $1/4$, tích là $0,4 · 0,75 · 0,25 = 0,075$. Thường: $6/10$, có link $2/6$, người quen $5/6$, tích là $0,6 · 0,333 · 0,833 = 0,167$. Thường lớn hơn nên chọn Thường. A dùng nhầm số của người lạ, B quên nhân xác suất $P(c)$, D đổi chỗ hai lớp. Số liệu là mình đặt.
+Đọc lại: L14 tr. 12–16

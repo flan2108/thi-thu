@@ -27,6 +27,7 @@ const same = (name, got, want) => check(name, JSON.stringify(got) === JSON.strin
   const [server, local] = process.argv[2] ? [null, process.argv[2]] : await serve();
   const base = local.replace(/\/?$/, '/'), EXAM = 'it3160-1';
   const exam = parseExam(fs.readFileSync(path.join(ROOT, `exams/${EXAM}.txt`), 'utf8')).exam, n = exam.questions.length;
+  const listed = JSON.parse(fs.readFileSync(path.join(ROOT, 'exams/index.json'), 'utf8')).map((id) => parseExam(fs.readFileSync(path.join(ROOT, `exams/${id}.txt`), 'utf8')).exam.title);
   const browser = await chromium.launch(), noise = [];
 
   // Every section gets a clean browser profile, so they can run side by side. ONLY="two tabs" runs one of them.
@@ -57,7 +58,7 @@ const same = (name, got, want) => check(name, JSON.stringify(got) === JSON.strin
 
   section('sit the exam', async (open) => {
     const page = await open();
-    same('home lists the exam, the sample last', await page.$$eval('.exam-card h2', (e) => e.map((x) => x.textContent)), [exam.title, 'Đề mẫu để thử trang']);
+    same('home lists the exam, the sample last', await page.$$eval('.exam-card h2', (e) => e.map((x) => x.textContent)), [...listed.filter((t) => t !== 'Đề mẫu để thử trang'), 'Đề mẫu để thử trang']);
     await page.click('text=Vào thi'); await page.waitForSelector('.timed');
     check('start page says how long', (await page.textContent('.timed h2')).includes(`${exam.minutes} phút`));
     check('no question is shown before the start', !(await page.textContent('main')).includes(exam.questions[0].stem.slice(0, 20)));
@@ -216,7 +217,7 @@ const same = (name, got, want) => check(name, JSON.stringify(got) === JSON.strin
     await page.click('text=Thi lại đề này'); const [download] = await Promise.all([page.waitForEvent('download'), page.click('[data-do=download-exam]')]);
     same('file can be taken back out', fs.readFileSync(await download.path(), 'utf8'), OWN);
     await page.click('[data-do=remove-exam]'); await page.click('dialog button[value=yes]'); await page.waitForSelector('.exam-card');
-    same('exam deleted, result kept', [(await saved(page, 'exams')).length, (await saved(page, 'history')).length, await page.$$eval('.exam-card', (e) => e.length)], [0, 1, 2]);
+    same('exam deleted, result kept', [(await saved(page, 'exams')).length, (await saved(page, 'history')).length, await page.$$eval('.exam-card', (e) => e.length)], [0, 1, listed.length]);
     await page.click('.side a[href^="#/ket-qua/"]'); await page.waitForSelector('.score'); check('old result opens without the exam', (await page.textContent('main')).includes('không còn trên máy') && (await page.textContent('#message')).startsWith('chấm bài 9'));
 
     await page.goto(`${base}#/them-de`); await page.click('text=Không có file'); await page.fill('#paste', fs.readFileSync(path.join(ROOT, 'exams/mau.txt'), 'utf8')); await page.click('[data-do=check-paste]');
