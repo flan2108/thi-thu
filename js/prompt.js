@@ -25,6 +25,7 @@ Giải thích: Vì sao B đúng, các phương án kia sai ở đâu.
 Quy tắc:
 - Chép đúng nguyên văn đề, không tự sửa câu chữ. Đủ số câu, đúng thứ tự, đúng số câu trong đề.
 - Mỗi phương án một dòng, có từ 2 tới 8 phương án (A đến H). Câu có nhiều đáp án đúng thì ghi "Đáp án: A, C".
+- Câu bắt tự điền đáp án (không có phương án để chọn): không viết các dòng A, B, C, D và dòng Đáp án, thay bằng một dòng "Điền: 56". Nhiều cách viết cùng đúng thì ngăn bằng dấu |, ví dụ "Điền: 56 | 0x38". Mỗi câu chỉ có một ô điền.
 - Các dòng Chủ đề, Loại, Giải thích, Đọc lại không bắt buộc. Câu đáng giá khác 1 điểm thì thêm dòng "Điểm: 2".
 - Có danh sách trang cần đọc theo chủ đề thì thêm vào đầu file dòng "Đọc lại chủ đề:", dưới đó mỗi chủ đề một dòng "- Tên chủ đề: trang cần đọc".
 - Công thức đặt trong $...$, dùng ký hiệu Unicode (≤ ∑ √ ∀ → ∧), số mũ viết ^{...}, chỉ số dưới viết _{...}. Ví dụ $O(b^{d+1})$, $x_1$. Phân số viết a/b.

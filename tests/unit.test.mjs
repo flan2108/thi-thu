@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { parseExam, blocks, inline, fingerprint, imageNames, safeImage } from '../js/format.js';
-import { grade, resultText, countdown, span, num, givenOf, unsentOf } from '../js/score.js';
+import { grade, resultText, countdown, span, num, givenOf, unsentOf, sameText } from '../js/score.js';
 import { version, stamps } from '../tools/stamp.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -16,7 +16,7 @@ test('every exam on the site reads cleanly and has its pictures', () => {
     const { exam, problems } = parseExam(read(`exams/${id}.txt`));
     assert.deepEqual(problems, [], id);
     assert.ok(exam.questions.length > 0 && exam.minutes > 0, id);
-    for (const q of exam.questions) assert.ok(q.answer && q.options.length >= 2, `${id} ${q.no}`);
+    for (const q of exam.questions) assert.ok(q.answer && (q.fill || q.options.length >= 2), `${id} ${q.no}`);
     for (const name of imageNames(exam)) assert.ok(fs.existsSync(new URL(`exams/${name}`, root)), name);
     const topics = new Set(exam.questions.map((q) => q.topic));
     for (const t of exam.topicReview) assert.ok(topics.has(t.name), `${id}: ${t.name}`);
@@ -28,7 +28,8 @@ test('the sample file shows every part of the format', () => {
   assert.deepEqual(problems, []);
   assert.equal(exam.minutes, 5);
   assert.deepEqual(exam.sections.map((s) => s.at), [0, 2]);
-  assert.deepEqual(exam.questions.map((q) => q.answer), ['C', 'AC', 'B', 'A']);
+  assert.deepEqual(exam.questions.map((q) => q.answer), ['7 hoặc bảy', 'AC', 'B', 'A']);
+  assert.deepEqual(exam.questions.map((q) => q.fill), [['7', 'bảy'], null, null, null]);
   assert.deepEqual(exam.questions.map((q) => q.points), [1, 2, 1, 1]);
   assert.match(blocks(exam.questions[2].stem), /<table>.*<i>x<\/i><sub>1<\/sub>/s);
   assert.match(blocks(exam.questions[3].stem), /<pre><code>for i in range\(3\):\n {4}print/);
@@ -63,6 +64,25 @@ test('answer lines', () => {
   assert.deepEqual(levels(one('')), ['warn']);
   assert.deepEqual(levels(one('D', 'A. 1\nB. 2')), ['error']);
   assert.deepEqual(levels(one('A', 'A. 1')), ['error']);
+});
+
+test('fill-in questions', () => {
+  const fill = (rest) => parseExam(`Thời gian: 5\nCâu 1. Hỏi?\n${rest}`);
+  const full = fill('**Điền:** `56` | 0x38\nChủ đề: Số\nĐiểm: 2\nGiải thích: vì\nvậy\n\nCâu 2. a\nA. 1\nB. 2\nĐáp án: B');
+  assert.deepEqual(full.problems, []);
+  const [q, next] = full.exam.questions;
+  assert.deepEqual([q.fill, q.answer, q.options, q.topic, q.points, q.explain, next.answer, next.fill], [['56', '0x38'], '56 hoặc 0x38', [], 'Số', 2, 'vì\nvậy', 'B', null]);
+  assert.deepEqual(levels(fill('Điền:')), ['warn']);
+  assert.deepEqual(levels(fill('Điền: 5\n6')), ['warn']);
+  assert.match(fill('không có gì').problems[0].message, /Điền/);
+  const line = fill('Điền: số vào chỗ trống\nA. 1\nB. 2\nĐáp án: B').exam.questions[0]; // part of a question with options
+  assert.deepEqual([line.fill, line.stem, line.options.length, line.answer], [null, 'Hỏi?\nĐiền: số vào chỗ trống', 2, 'B']);
+  assert.equal(one('A', 'A. một\nĐiền: x\nB. hai').exam.questions[0].fill, null);
+});
+
+test('typed answers are compared by meaning', () => {
+  for (const [a, b] of [['12,5', '12.50'], ['0X0000001b', '0x1B'], [' 47 ', '47'], ['−6', '-6'], ['0 / 1/1/00', '0/1/1/0'], ['0x00402060/0x00402038', '0x402060 / 0X402038'], ['if/id', 'IF/ID'], ['BẢY'.normalize('NFD'), 'bảy'], ['add  x1, x2', 'add x1, x2']]) { assert.ok(sameText(a, b), `${a} = ${b}`); assert.ok(sameText(b, a), `${b} = ${a}`); }
+  for (const [a, b] of [['12.5%', '12.5'], ['0x10', '10'], ['1/2', '0.5'], ['0/1', '0/1/1'], ['0x', '0x0'], ['', '0'], ['1.2.3', '1.2'], ['7 ngày', '7']]) assert.ok(!sameText(a, b), `${a} is not ${b}`);
 });
 
 test('one key for the whole paper', () => {
@@ -134,6 +154,14 @@ test('the line to paste into the study chat', () => {
   assert.equal(resultText(paper, attempt), 'chấm bài 1: 1B 2C? 3C* 4- 5AC? Bắt đầu 10:00, xong 10:55 (dấu - là bỏ trống) (đã chọn mà chưa gửi: 4D)');
   const full = { ...attempt, answers: { ...attempt.answers, 3: { pick: 'D', sent: 'D', mark: '' } } };
   assert.equal(resultText(paper, full), 'chấm bài 1: 1B 2C? 3C* 4D 5AC? Bắt đầu 10:00, xong 10:55');
+});
+
+test('grading and the text for typed answers', () => {
+  const { exam } = parseExam('Bài: 2\nThời gian: 5\n' + ['Điền: 56 | 0x38', 'Điền: 2.5', 'Điền: B', 'Điền: 1', 'A. 1\nB. 2\nĐáp án: B'].map((k, i) => `Câu ${i + 1}. ?\n${k}`).join('\n'));
+  const typed = (x, mark = '') => ({ pick: x, sent: x, mark });
+  const sat = { needSend: true, startedAt: at(10, 0), finishedAt: at(10, 4), answers: { 0: typed('0x038', '?'), 1: typed('2,50'), 2: typed('say "b"', '*'), 3: { pick: '1', sent: '', mark: '' }, 4: typed('B') } };
+  assert.deepEqual(grade(exam, sat).rows.map((r) => r.status), ['right', 'right', 'wrong', 'blank', 'right']);
+  assert.equal(resultText(exam, sat), `chấm bài 2: 1"0x038"? 2"2,50" 3"say 'b'"* 4- 5B Bắt đầu 10:00, xong 10:04 (dấu - là bỏ trống) (đã chọn mà chưa gửi: 4"1")`);
 });
 
 test('clock and numbers', () => {

@@ -8,7 +8,7 @@ Trang tĩnh thi thử trắc nghiệm, chạy từ nhánh `main`, thư mục g�
 - Cách thi mặc định (`DEFAULTS` trong `js/app.js`): cả đề trên một trang, mỗi câu có nút "Gửi" riêng, chỉ câu đã gửi mới tính, gửi rồi không đổi được. Luôn có bảng số câu để nhảy nhanh.
 - Đếm ngược theo giờ thật và tự nộp khi hết giờ. Tải lại trang không mất bài và không dừng đồng hồ.
 - Có dấu `?` (đoán) và `*` (nhớ sẵn đáp án). Nộp xong hiện ngay điểm, đáp án, lời giải.
-- Đoạn chép sang dự án Ôn thi có dạng `chấm bài 1: 1A 2C? 3B* … Bắt đầu 10:00, xong 10:55`, lấy giờ bắt đầu và giờ xong thật. Câu bỏ trống ghi `4-`. Đổi dạng này thì bên Ôn thi không đọc được, nên hỏi trước.
+- Đoạn chép sang dự án Ôn thi có dạng `chấm bài 1: 1A 2C? 3B* … Bắt đầu 10:00, xong 10:55`, lấy giờ bắt đầu và giờ xong thật. Câu bỏ trống ghi `4-`, câu tự điền ghi phần đã gõ trong ngoặc kép: `5"0x38"`. Đổi dạng này thì bên Ôn thi không đọc được, nên hỏi trước.
 
 ## Đừng làm lộ đề
 - Chủ trang thi những đề này. Không đưa câu hỏi, đáp án, lời giải hay ảnh chụp có nội dung đề vào tin nhắn, commit, tên file hay kết quả chạy thử. Muốn minh họa thì dùng `exams/mau.txt`.

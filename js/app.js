@@ -1,8 +1,8 @@
 // Mock exam site: router, views and the timer. All text on screen is Vietnamese.
-import { parseExam, fingerprint, blocks, inline, esc, imageNames } from './format.js?v=71fd9e9811';
-import { grade, resultText, hhmm, dayMonth, num, countdown, span, givenOf, unsentOf } from './score.js?v=71fd9e9811';
-import { store, RUNNING_KEY } from './store.js?v=71fd9e9811';
-import { claudePrompt } from './prompt.js?v=71fd9e9811';
+import { parseExam, fingerprint, blocks, inline, esc, imageNames } from './format.js?v=e6677fef91';
+import { grade, resultText, hhmm, dayMonth, num, countdown, span, givenOf, unsentOf } from './score.js?v=e6677fef91';
+import { store, RUNNING_KEY } from './store.js?v=e6677fef91';
+import { claudePrompt } from './prompt.js?v=e6677fef91';
 
 // How the real exam works, unless an exam file says otherwise:
 // every question on one page (0), each answer sent on its own, and a sent answer is final.
@@ -164,8 +164,9 @@ function drawRules(s) {
   const el = $('#rules'); if (!el) return;
   el.innerHTML = [
     s.needSend ? (s.allowResend ? 'Chọn đáp án rồi bấm “Gửi” ở câu đó. Chưa bấm thì câu đó không được tính. Gửi rồi vẫn đổi và gửi lại được.' : 'Chọn đáp án rồi bấm “Gửi” ở câu đó. Chưa bấm thì câu đó không được tính, bấm rồi thì không đổi được nữa.') : 'Chọn đáp án là được lưu ngay, đổi lúc nào cũng được.',
+    findExam(route().arg)?.exam.questions.some((q) => q.fill) && 'Câu điền đáp án thì gõ vào ô trống. Số lẻ gõ dấu chấm, ví dụ 2.5. Số hexa gõ cả 0x.',
     'Câu nào đoán thì bấm “? Đoán”. Câu nào nhớ sẵn đáp án vì đã xem đề rồi thì bấm “* Nhớ sẵn”. Hai dấu này không ảnh hưởng tới điểm.',
-  ].map((t) => `<li>${t}</li>`).join('');
+  ].filter(Boolean).map((t) => `<li>${t}</li>`).join('');
 }
 const readSettings = (exam) => { const s = settingsOf(exam), m = parseInt($('#opt-minutes')?.value, 10); return { minutes: m > 0 ? Math.min(m, 600) : exam.minutes, perPage: Number($('#opt-page')?.value ?? s.perPage), needSend: $('#opt-send')?.checked ?? s.needSend, allowResend: $('#opt-resend')?.checked ?? s.allowResend }; };
 
@@ -194,19 +195,19 @@ function viewExam() {
 }
 
 function questionCard(q, i, pic) {
-  const a = running.answers[i] || {}, off = locked(a), many = q.answer.length > 1;
+  const a = running.answers[i] || {}, off = locked(a), many = !q.fill && q.answer.length > 1;
   return `<section class="problem" id="cau-${i}" data-i="${i}" aria-labelledby="t${i}"><h3 class="problem-header" id="t${i}">Câu ${q.no}</h3>
-    <p class="problem-progress">(tối đa ${num(q.points)} điểm${many ? ', chọn nhiều phương án' : ''})</p><div class="stem">${blocks(q.stem, pic)}</div>
-    <fieldset><legend class="sr">Phương án câu ${q.no}</legend>${q.options.map((o) => `<div class="field${a.sent?.includes(o.key) && a.sent === a.pick ? ' sent' : ''}"><input type="${many ? 'checkbox' : 'radio'}" name="c${i}" id="c${i}${o.key}" value="${o.key}"${a.pick?.includes(o.key) ? ' checked' : ''}${off ? ' disabled' : ''}><label class="label" for="c${i}${o.key}"><b>${o.key}.</b><div>${blocks(o.text, pic)}</div></label></div>`).join('')}</fieldset>
+    <p class="problem-progress">(tối đa ${num(q.points)} điểm${many ? ', chọn nhiều phương án' : q.fill ? ', điền đáp án' : ''})</p><div class="stem">${blocks(q.stem, pic)}</div>
+    ${q.fill ? `<div class="blank${a.sent && a.sent === a.pick ? ' sent' : ''}"><label for="c${i}">Đáp án</label><input type="text" id="c${i}" value="${esc(a.pick)}" maxlength="100" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"${off ? ' disabled' : ''}></div>` : `<fieldset><legend class="sr">Phương án câu ${q.no}</legend>${q.options.map((o) => `<div class="field${a.sent?.includes(o.key) && a.sent === a.pick ? ' sent' : ''}"><input type="${many ? 'checkbox' : 'radio'}" name="c${i}" id="c${i}${o.key}" value="${o.key}"${a.pick?.includes(o.key) ? ' checked' : ''}${off ? ' disabled' : ''}><label class="label" for="c${i}${o.key}"><b>${o.key}.</b><div>${blocks(o.text, pic)}</div></label></div>`).join('')}</fieldset>`}
     <div class="action">${running.needSend ? `<button class="btn" data-do="send"${!a.pick || a.pick === a.sent || off ? ' disabled' : ''}>Gửi</button>` : ''}
-      <button class="link" data-do="clear"${a.pick && !off ? '' : ' hidden'}>Bỏ chọn</button>
+      <button class="link" data-do="clear"${a.pick && !off ? '' : ' hidden'}>${q.fill ? 'Xóa' : 'Bỏ chọn'}</button>
       <div class="marks"><button class="mark" data-do="mark" data-mark="?" aria-pressed="${a.mark === '?'}">? Đoán</button><button class="mark" data-do="mark" data-mark="*" aria-pressed="${a.mark === '*'}">* Nhớ sẵn</button></div></div>
     ${noteOf(a)}</section>`;
 }
 const noteOf = (a) => {
   if (!running.needSend || !a?.pick && !a?.sent) return '';
   if (a.sent && a.sent === a.pick) return `<p class="note">Đã gửi câu trả lời.${running.allowResend ? '' : ' Không đổi được nữa.'}</p>`;
-  return `<p class="note warn">${a.sent ? `Đang tính ${a.sent}. Bấm “Gửi” để đổi${a.pick ? ` sang ${a.pick}` : ''}.` : 'Chưa gửi. Bấm “Gửi” thì câu này mới được tính.'}</p>`;
+  return `<p class="note warn">${a.sent ? `Đang tính ${esc(a.sent)}. Bấm “Gửi” để đổi${a.pick ? ` sang ${esc(a.pick)}` : ''}.` : 'Chưa gửi. Bấm “Gửi” thì câu này mới được tính.'}</p>`;
 };
 // On a narrow screen the board is folded under the timer bar and closes again after a jump.
 const narrow = matchMedia('(max-width:1000px)');
@@ -234,6 +235,15 @@ function redraw(i) {
   drawBoard();
 }
 
+/** While somebody types, only the buttons, the note and the board change: the box itself must stay under the cursor. */
+function refreshTyped(i) {
+  const card = $(`#cau-${i}`), entry = current(), fresh = document.createElement('template');
+  fresh.innerHTML = questionCard(entry.exam.questions[i], i, pictureOf(entry));
+  $('.action', card).replaceWith($('.action', fresh.content)); $('.note', card)?.remove();
+  const note = $('.note', fresh.content); if (note) card.append(note);
+  drawBoard();
+}
+
 function viewConfirm() {
   if (!running) return go('#/', true);
   const { exam } = current(), all = exam.questions.map((q, i) => ({ q, i }));
@@ -258,7 +268,7 @@ function viewResult(id) {
   view.innerHTML = `${head}<section class="timed"><h2 class="${a.timeout ? 'late' : 'ok'}">${a.timeout ? `Hết giờ, bài tự nộp lúc ${hhmm(a.finishedAt)}` : `Bạn đã nộp bài thi lúc ${hhmm(a.finishedAt)}`}</h2>
       <p class="score"><strong>${num(score)}/${num(max)}</strong><span>${max ? `Quy ra thang 10: ${outOfTen({ score, max })}` : 'Đề chưa có đáp án nên chưa chấm được'}</span><span>Làm trong ${span(a.finishedAt - a.startedAt)}</span></p>
       ${g ? `<p>Đúng ${g.right}, sai ${g.wrong}, bỏ trống ${g.blank}${g.nokey ? `, chưa có đáp án ${g.nokey}` : ''}. ${marks}</p>` : ''}
-      ${late.length ? `<p class="late">Có ${late.length} câu đã chọn mà chưa bấm “Gửi” nên không được tính: ${late.map((r) => `câu ${r.q.no} (chọn ${r.unsent})`).join(', ')}.</p>` : ''}
+      ${late.length ? `<p class="late">Có ${late.length} câu đã chọn mà chưa bấm “Gửi” nên không được tính: ${late.map((r) => `câu ${r.q.no} (${r.q.fill ? 'điền' : 'chọn'} ${esc(r.unsent)})`).join(', ')}.</p>` : ''}
       ${entry?.exam.keyNote ? `<p>${inline(entry.exam.keyNote)}</p>` : ''}${a === state.unsaved ? '<p class="late">Trình duyệt không lưu được kết quả này. Chép đoạn dưới đây trước khi đóng trang.</p>' : ''}</section>
     <section class="copy-box"><h2>Đoạn để dán sang Ôn thi</h2><pre id="message">${esc(message)}</pre><button class="btn small" data-do="copy" data-from="#message">${icon('copy')} Chép</button></section>
     ${g ? `${a.print !== fingerprint(entry.exam) ? '<p class="note warn">Nội dung đề đã được sửa sau lần thi này, điểm và lời giải ở đây tính theo bản mới.</p>' : ''}${stats(entry.exam, g)}${review(entry, g)}` : `<p class="empty">${entry ? 'Đề đã đổi số câu sau lần thi này' : 'Đề này không còn trên máy'} nên chỉ xem lại được điểm.</p>`}
@@ -281,9 +291,11 @@ function review(entry, g) {
       '<ul class="legend"><li><span class="cell right"></span>Đúng</li><li><span class="cell wrong"></span>Sai</li><li><span class="cell"></span>Bỏ trống</li></ul>')}</div>`;
 }
 function reviewCard({ i, q, given, unsent, mark, status }, pic) {
-  const verdict = { right: ['ok', 'Đúng.'], wrong: ['bad', `Sai. Bạn chọn ${given}, đáp án là ${q.answer}.`], blank: ['warn', unsent ? `Bạn chọn ${unsent} mà chưa bấm “Gửi” nên không được tính. Đáp án là ${q.answer}.` : `Bỏ trống. Đáp án là ${q.answer}.`], nokey: ['warn', `Đề chưa có đáp án câu này.${given ? ` Bạn chọn ${given}.` : ''}`] }[status];
+  const did = q.fill ? 'Bạn điền' : 'Bạn chọn', own = esc(given || unsent), want = esc(q.answer);
+  const typed = (cls, text, tag) => `<div class="field ${cls}"><div class="label"><div>${text}</div><em class="tag">${tag}</em></div></div>`;
+  const verdict = { right: ['ok', 'Đúng.'], wrong: ['bad', `Sai. ${did} ${own}, đáp án là ${want}.`], blank: ['warn', unsent ? `${did} ${own} mà chưa bấm “Gửi” nên không được tính. Đáp án là ${want}.` : `Bỏ trống. Đáp án là ${want}.`], nokey: ['warn', `Đề chưa có đáp án câu này.${given ? ` ${did} ${own}.` : ''}`] }[status];
   return `<section class="problem" id="xem-${i}" aria-labelledby="x${i}"><h3 class="problem-header" id="x${i}">Câu ${q.no}</h3><p class="problem-progress">(${num(status === 'right' ? q.points : 0)}/${num(q.points)} điểm${mark ? `, ${mark === '?' ? 'đoán' : 'nhớ sẵn đáp án'}` : ''}${q.topic ? `, ${esc(q.topic)}` : ''})</p>
-    <div class="stem">${blocks(q.stem, pic)}</div><div>${q.options.map((o) => { const key = q.answer.includes(o.key), mine = (given || unsent).includes(o.key), cls = key ? 'key' : mine ? 'miss' : ''; return `<div class="field ${cls}"><div class="label"><b>${o.key}.</b><div>${blocks(o.text, pic)}</div>${key || mine ? `<em class="tag">${[key && 'Đáp án', mine && 'Bạn chọn'].filter(Boolean).join(', ')}</em>` : ''}</div></div>`; }).join('')}</div>
+    <div class="stem">${blocks(q.stem, pic)}</div><div>${q.fill ? (own ? typed(status === 'right' ? 'key' : 'miss', own, did) : '') + (want && status !== 'right' ? typed('key', want, 'Đáp án') : '') : q.options.map((o) => { const key = q.answer.includes(o.key), mine = (given || unsent).includes(o.key), cls = key ? 'key' : mine ? 'miss' : ''; return `<div class="field ${cls}"><div class="label"><b>${o.key}.</b><div>${blocks(o.text, pic)}</div>${key || mine ? `<em class="tag">${[key && 'Đáp án', mine && 'Bạn chọn'].filter(Boolean).join(', ')}</em>` : ''}</div></div>`; }).join('')}</div>
     <p class="note ${verdict[0]}">${verdict[1]}</p>${q.explain || q.review ? `<div class="explain">${q.explain ? `<h4>Lời giải</h4>${blocks(q.explain, pic)}` : ''}${q.review ? `<p class="back">Đọc lại: ${inline(q.review)}</p>` : ''}</div>` : ''}</section>`;
 }
 
@@ -404,7 +416,12 @@ document.addEventListener('change', (e) => {
   if (t.id === 'files') { takeFiles(t.files).catch(() => toast('Không đọc được file này.')); t.value = ''; return; }
   if (t.id?.startsWith('opt-')) { const s = readSettings(findExam(route().arg).exam); $('#minutes-shown').textContent = s.minutes; drawRules(s); return; }
   const card = t.closest('.problem[data-i]');
-  if (card && running) { const i = Number(card.dataset.i), a = answer(i); if (locked(a)) return; a.pick = $$('input:checked', card).map((x) => x.value).sort().join(''); save(); redraw(i); }
+  if (card && running && t.type !== 'text') { const i = Number(card.dataset.i), a = answer(i); if (locked(a)) return; a.pick = $$('input:checked', card).map((x) => x.value).sort().join(''); save(); redraw(i); }
+});
+document.addEventListener('input', (e) => {
+  const card = e.target.type === 'text' && running && e.target.closest('.problem[data-i]'); if (!card) return;
+  const i = Number(card.dataset.i), a = answer(i); if (locked(a)) return;
+  a.pick = e.target.value.trim(); save(); refreshTyped(i);
 });
 for (const type of ['dragover', 'dragleave', 'drop']) document.addEventListener(type, (e) => {
   const zone = $('#drop'); if (!zone) return;

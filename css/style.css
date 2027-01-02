@@ -153,6 +153,10 @@ th{border-bottom:2px solid var(--text);font-weight:600;white-space:nowrap}
 .field input:checked+.label{background:#f0f0fd}
 .field.sent .label{border-color:var(--info)}
 .field input:disabled,.field input:disabled+.label{cursor:default}
+.blank{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.blank label{font-weight:500}
+.blank input{flex:0 1 340px;min-width:0;height:44px;padding:0 12px;border:1px solid #8a8a8a;border-radius:6px;background:#fff;color:var(--text);font:500 16px/1.4 Consolas,"Courier New",monospace}
+.blank input:focus-visible{outline:2px solid #8f90f2;outline-offset:1px}
+.blank input:disabled{background:var(--soft);opacity:1;-webkit-text-fill-color:currentColor}.blank.sent input{border:2px solid var(--info)}
 .action{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
 .marks{display:flex;gap:8px;margin-left:auto}
 .mark{min-height:36px;padding:4px 14px;border:1px solid var(--line);border-radius:18px;background:#fff;font-size:14px;font-weight:500}

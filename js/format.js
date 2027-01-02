@@ -12,7 +12,7 @@ const EXAM_KEYS = {
 };
 const QUESTION_KEYS = {
   'đáp án': 'answer', 'chủ đề': 'topic', 'loại': 'kind', 'loại câu': 'kind', 'giải thích': 'explain', 'lời giải': 'explain',
-  'đọc lại': 'review', 'điểm': 'points',
+  'đọc lại': 'review', 'điểm': 'points', 'điền': 'fill',
 };
 
 // "**Câu 1.** …" or "**Đáp án:** B": labels often come bold out of a chat, read them as plain ones.
@@ -64,7 +64,7 @@ export function parseExam(source) {
         if (lastNo && n !== lastNo + 1) report('warn', no, `Sau câu ${lastNo} là câu ${n}, không liền nhau.`);
         if (exam.questions.some((x) => x.no === n)) report('warn', no, `Có hai câu cùng số ${n}. Nên đánh số liền một mạch để phần kết quả không bị lẫn.`);
         if (!lastNo && n !== 1 && !exam.questions.length) report('warn', no, `Đề bắt đầu từ câu ${n}, không phải câu 1.`);
-        q = { no: n, line: no, stem: m[2], options: [], answer: '', topic: '', kind: '', explain: '', review: '', points: '' };
+        q = { no: n, line: no, stem: m[2], options: [], fill: null, answer: '', topic: '', kind: '', explain: '', review: '', points: '' };
         exam.questions.push(q); field = 'stem'; lastNo = n; inKeyList = false;
         return;
       }
@@ -85,6 +85,8 @@ export function parseExam(source) {
       return;
     }
 
+    // "Điền: …" with options below it after all: it was a line of the question, not a fill-in answer.
+    if (field === 'fill' && t.match(OPTION)?.[1] === 'A') { q.stem += `\nĐiền: ${q.fill}`; q.fill = null; field = 'stem'; }
     const readingOptions = field === 'stem' || field === 'option';
     if (readingOptions) {
       const next = LETTERS[q.options.length];
@@ -104,7 +106,7 @@ export function parseExam(source) {
     }
     const k2 = t.match(KEY_LINE);
     const qKey = k2 ? QUESTION_KEYS[k2[1].toLowerCase().replace(/\s+/g, ' ')] : null;
-    if (qKey && q.options.length) { q[qKey] = k2[2]; field = qKey; return; }
+    if (qKey === 'fill' ? !q.options.length && q.fill === null : qKey && (q.options.length || q.fill !== null)) { q[qKey] = k2[2]; field = qKey; return; }
     append(line);
   });
 
@@ -125,12 +127,21 @@ export function parseExam(source) {
     for (const f of ['stem', 'topic', 'kind', 'explain', 'review']) it[f] = clean(it[f]);
     for (const o of it.options) o.text = clean(o.text);
     it.points = Number(String(it.points).replace(',', '.').match(/[\d.]+/)?.[0]) || 1;
+    if (it.fill !== null) { // a box to type in; "56 | 0x38" lists every way to write the answer
+      const [first, ...more] = it.fill.split('\n');
+      if (more.some((l) => l.trim())) report('warn', it.line, `Câu ${it.no}: dòng "Điền:" chỉ đọc một dòng, chữ ở các dòng ngay dưới nó không được dùng.`);
+      it.fill = first.replace(/[*`]/g, '').split('|').map((s) => s.trim()).filter(Boolean);
+      it.answer = it.fill.join(' hoặc ');
+      if (!it.answer) report('warn', it.line, `Câu ${it.no}: chưa có đáp án nên không chấm được câu này.`);
+      if (!it.stem) report('warn', it.line, `Câu ${it.no}: chưa có nội dung câu hỏi.`);
+      continue;
+    }
     const written = it.answer.replace(/[*`]/g, '').trim().split('\n')[0].toUpperCase();
     const own = readLetters(written), letters = own?.letters ?? globalKey.get(it.no) ?? '';
     if (written && !own) report('error', it.line, `Câu ${it.no}: không đọc được dòng đáp án, cần dạng "Đáp án: B".`);
     if (own?.unsure) report('warn', it.line, `Câu ${it.no}: dòng đáp án có nhiều chữ cái rồi còn chữ phía sau, xem lại xem có phải câu nhiều đáp án không.`);
     it.answer = [...new Set(letters.replace(/[^A-H]/g, ''))].sort().join('');
-    if (it.options.length < 2) report('error', it.line, `Câu ${it.no}: thấy ${it.options.length} phương án, cần ít nhất 2 (mỗi phương án một dòng "A. …").`);
+    if (it.options.length < 2) report('error', it.line, `Câu ${it.no}: thấy ${it.options.length} phương án, cần ít nhất 2 (mỗi phương án một dòng "A. …"). Câu tự điền đáp án thì cần dòng "Điền: …".`);
     if (!it.answer && !(written && !own)) report('warn', it.line, `Câu ${it.no}: chưa có đáp án nên không chấm được câu này.`);
     for (const c of it.answer) if (it.options.length >= 2 && !it.options.some((o) => o.key === c)) report('error', it.line, `Câu ${it.no}: đáp án là ${c} mà câu không có phương án ${c}.`);
     if (!it.stem) report('warn', it.line, `Câu ${it.no}: chưa có nội dung câu hỏi.`);

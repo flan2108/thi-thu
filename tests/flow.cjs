@@ -224,6 +224,33 @@ const same = (name, got, want) => check(name, JSON.stringify(got) === JSON.strin
     check('pasted text works too', (await page.textContent('#report')).includes('4 câu, 5 phút, đủ đáp án') && await page.isEnabled('[data-do=save-exam]'));
   });
 
+  section('fill-in answers', async (open) => {
+    const page = await open('#/them-de');
+    await page.click('text=Không có file'); await page.fill('#paste', '# Đề điền\nThời gian: 5\nBài: 8\n\nCâu 1. Mấy?\nĐiền: 56 | 0x38\nGiải thích: <i>vậy</i>\n\nCâu 2. Mấy?\nĐiền: 2.5\n\nCâu 3. Mấy?\nĐiền: 3\n\nCâu 4. Mấy?\nA. 1\nB. 2\nĐáp án: A\n'); await page.click('[data-do=check-paste]');
+    check('report counts them as answered', (await page.textContent('#report')).includes('4 câu, 5 phút, đủ đáp án'));
+    await page.click('[data-do=save-exam]'); await page.waitForSelector('[data-do=start]'); check('start page explains the box', (await page.textContent('#rules')).includes('gõ vào ô trống'));
+    await start(page);
+    const box = `${Q(0)} input`, button = `${Q(0)} [data-do=send]`;
+    check('nothing to send yet, and the answer is not in the page', await page.isDisabled(button) && !(await page.content()).includes('0x38'));
+    await page.click(box); await page.keyboard.type('0x3'); await page.keyboard.type('9'); await page.keyboard.press('ArrowLeft'); await page.keyboard.press('Backspace');
+    same('typing keeps the cursor', [await page.inputValue(box), await page.evaluate(() => [document.activeElement.id, document.activeElement.selectionStart])], ['0x9', ['c0', 2]]);
+    same('typed, not sent', [await cell(page, 0), await page.isEnabled(button), (await page.textContent(`${Q(0)} .note`)).startsWith('Chưa gửi')], ['picked', true, true]);
+    await page.click(`${Q(0)} [data-do=clear]`); same('can be emptied', [await page.inputValue(box), await cell(page, 0)], ['', '']);
+    await page.click(box); await page.keyboard.type(' 0X0038 '); await page.reload(); await page.waitForSelector(box);
+    same('still there after a reload', await page.inputValue(box), '0X0038');
+    await page.click(button); same('sent is final', [await cell(page, 0), await page.isDisabled(box), (await saved(page, 'running')).answers[0].sent], ['done', true, '0X0038']);
+    await page.click(`${Q(1)} input`); await page.keyboard.type('<b>"2"</b>'); await page.click(`${Q(1)} [data-do=send]`); await page.click(`${Q(1)} [data-mark="?"]`); // straight from the box to the button
+    await page.fill(`${Q(2)} input`, '3'); await send(page, 3, 'A');
+    await submit(page);
+    check('score', (await page.textContent('.score')).startsWith('2/4'));
+    check('text for the study chat', (await page.textContent('#message')).startsWith('chấm bài 8: 1"0X0038" 2"<b>\'2\'</b>"? 3- 4A Bắt đầu'), await page.textContent('#message'));
+    await page.click('[data-filter=all]');
+    same('review shows both answers as text', await page.$$eval('.review .problem', (e) => e.slice(0, 3).map((x) => [...x.querySelectorAll('.field')].map((f) => f.className.replace('field ', '') + ':' + f.textContent))), [['key:0X0038Bạn điền'], ['miss:<b>"2"</b>Bạn điền', 'key:2.5Đáp án'], ['miss:3Bạn điền', 'key:3Đáp án']]);
+    await page.goto(`${base}#/`); await page.click('.exam-card:has-text("Đề điền") >> text=Thi lại'); await page.click('.options summary'); await page.check('#opt-resend'); await start(page);
+    await page.fill(box, '1'); await page.click(button); await page.fill(box, '56'); check('changed after sending: old one still counts', (await page.textContent(`${Q(0)} .note`)).startsWith('Đang tính 1. Bấm “Gửi” để đổi sang 56'));
+    await page.click(button); await submit(page); check('the last one sent counts', (await page.textContent('.score')).startsWith('1/4'));
+  });
+
   section('two tabs', async (open) => {
     const a = await open(`#/de/${EXAM}`); await start(a); const b = await open('#/thi');
     await send(a, 0, right(0)); await b.waitForFunction(() => document.querySelector('#board .done')); same('work done in one tab shows in the other', await cell(b, 0), 'done');
@@ -237,7 +264,7 @@ const same = (name, got, want) => check(name, JSON.stringify(got) === JSON.strin
   section('sample exam and calling an exam off', async (open) => {
     const page = await open(), sample = parseExam(fs.readFileSync(path.join(ROOT, 'exams/mau.txt'), 'utf8')).exam;
     await page.click('.exam-card:has-text("Đề mẫu") .btn'); await page.waitForSelector('.timed'); await start(page);
-    for (const [i, q] of sample.questions.entries()) { for (const k of q.answer) await pick(page, i, k); await page.click(`${Q(i)} [data-do=send]`); }
+    for (const [i, q] of sample.questions.entries()) { if (q.fill) await page.fill(`${Q(i)} input`, q.fill[0]); else for (const k of q.answer) await pick(page, i, k); await page.click(`${Q(i)} [data-do=send]`); }
     await submit(page); same('sample: full marks, points per question', (await page.textContent('.score')).startsWith('5/5'), true);
     await page.goto(`${base}#/de/${EXAM}`); await start(page); await send(page, 0, wrong(0)); await page.click('.turn-in'); await page.waitForSelector('[data-do=discard]');
     await page.click('[data-do=discard]'); await page.click('dialog button[value=no]'); check('can change your mind', !!(await saved(page, 'running')));

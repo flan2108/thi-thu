@@ -6,11 +6,8 @@ Ghi chú: Bốn câu dễ để làm quen với trang trước khi thi thật. F
 
 ## Phần 1. Câu hỏi thường
 
-Câu 1. Một tuần có mấy ngày?
-A. 5
-B. 6
-C. 7
-Đáp án: C
+Câu 1. Một tuần có mấy ngày? (câu tự điền đáp án)
+Điền: 7 | bảy
 Chủ đề: Đời sống
 Loại: Nhớ
 Giải thích: Từ thứ Hai tới Chủ nhật là 7 ngày.

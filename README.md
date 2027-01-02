@@ -9,7 +9,7 @@ Trang thi thử trắc nghiệm, chạy ở https://flan2108.github.io/thi-thu/.
 1. Chọn đề, bấm **Bắt đầu bài thi**. Đồng hồ chạy từ lúc đó và không dừng, kể cả khi tải lại hay đóng trang.
 2. Chọn đáp án rồi bấm **Gửi** ở câu đó. Chưa gửi thì không được tính, gửi rồi thì không đổi được.
 3. Câu đoán thì bấm **? Đoán**, câu nhớ sẵn đáp án thì bấm **\* Nhớ sẵn**. Hai dấu này không ảnh hưởng tới điểm.
-4. Bấm **Kết thúc bài thi** để nộp. Vào nhầm thì bấm **Hủy lần thi này** ở màn hình đó, trang không chấm và không hiện đáp án. Trang kết quả có sẵn đoạn để chép sang dự án Ôn thi, dạng `chấm bài 1: 1A 2C? 3B* … Bắt đầu 10:00, xong 10:55`.
+4. Bấm **Kết thúc bài thi** để nộp. Vào nhầm thì bấm **Hủy lần thi này** ở màn hình đó, trang không chấm và không hiện đáp án. Trang kết quả có sẵn đoạn để chép sang dự án Ôn thi, dạng `chấm bài 1: 1A 2C? 3B* … Bắt đầu 10:00, xong 10:55`. Câu tự điền thì phần đã gõ nằm trong ngoặc kép, ví dụ `5"0x38"`.
 
 Muốn xem thử trang trước khi thi thật thì làm **Đề mẫu để thử trang** (bốn câu dễ).
 
@@ -51,9 +51,12 @@ Giải thích: Vì sao B đúng.
 
 Bắt buộc có: câu hỏi bắt đầu bằng `Câu 1.`, mỗi phương án một dòng (từ 2 tới 8 phương án, A đến H). Câu không có dòng `Đáp án:` vẫn thi được nhưng không chấm.
 
+Câu tự điền được chấm không phân biệt chữ hoa với chữ thường và bỏ qua dấu cách thừa. `12,5` và `12.50` coi như nhau, `0x38` và `0x00000038` cũng vậy. Đáp án nhiều phần ngăn bằng `/` thì so từng phần. Ngoài ra phải gõ đúng như đáp án.
+
 | Muốn | Viết |
 | --- | --- |
 | Câu có nhiều đáp án đúng | `Đáp án: A, C` |
+| Câu tự điền đáp án | một dòng `Điền: 56` thay cho các phương án và `Đáp án:`; nhiều cách viết cùng đúng thì `Điền: 56 \| 0x38` |
 | Câu khác 1 điểm | `Điểm: 2` |
 | Đáp án cả đề để một chỗ | một dòng `Đáp án: 1B 2C 3A` ở cuối file |
 | Công thức | `$O(b^{d+1})$`, `$x_1 ≤ 5$`, ký hiệu dùng Unicode |

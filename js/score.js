@@ -15,14 +15,26 @@ export function span(ms) {
   return [h && `${h} giờ`, m && `${m} phút`, (r || (!h && !m)) && !h && `${r} giây`].filter(Boolean).join(' ');
 }
 
-/** The letters that count: with a send button only what was sent counts. */
+/** Typed answers: "0X38" is "0x0038", "12,5" is "12.50", "0 / 1" is "0/1"; anything else has to be the same text, capitals aside. */
+export function sameText(a, b) {
+  const [x, y] = [a, b].map((s) => s.normalize('NFC').toLowerCase().replace(/[−–]/g, '-').replace(/\s*\/\s*/g, '/').replace(/\s+/g, ' ').trim());
+  const p = x.split('/'), r = y.split('/');
+  if (p.length > 1 && p.length === r.length) return p.every((s, i) => sameText(s, r[i]));
+  const number = /^[+-]?\d+(?:[.,]\d+)?$/, hex = /^0x0*([\da-f]+)$/;
+  if (number.test(x) && number.test(y)) return Number(x.replace(',', '.')) === Number(y.replace(',', '.'));
+  return x === y || (hex.test(x) && x.match(hex)[1] === y.match(hex)?.[1]);
+}
+const isRight = (q, given) => (q.fill ? q.fill.some((f) => sameText(given, f)) : given === q.answer);
+const written = (q, given) => (q.fill ? `"${given.replace(/"/g, "'")}"` : given);
+
+/** The answer that counts, letters or typed text: with a send button only what was sent counts. */
 export const givenOf = (attempt, i) => { const a = attempt.answers[i]; return a ? (attempt.needSend ? a.sent : a.pick) || '' : ''; };
 export const unsentOf = (attempt, i) => { const a = attempt.answers[i]; return attempt.needSend && a?.pick && a.pick !== a.sent ? a.pick : ''; };
 
 export function grade(exam, attempt) {
   const rows = exam.questions.map((q, i) => {
     const given = givenOf(attempt, i);
-    const status = !q.answer ? 'nokey' : !given ? 'blank' : given === q.answer ? 'right' : 'wrong';
+    const status = !q.answer ? 'nokey' : !given ? 'blank' : isRight(q, given) ? 'right' : 'wrong';
     return { i, q, given, unsent: unsentOf(attempt, i), mark: attempt.answers[i]?.mark || '', status, points: status === 'right' ? q.points : 0 };
   });
   const keyed = rows.filter((r) => r.status !== 'nokey');
@@ -42,11 +54,11 @@ export function grade(exam, attempt) {
   };
 }
 
-/** "chấm bài 1: 1A 2C? 3B* 4- … Bắt đầu 10:00, xong 10:55": ? is a guess, * was remembered beforehand, - is blank. */
+/** "chấm bài 1: 1A 2C? 3B* 4- … Bắt đầu 10:00, xong 10:55": ? is a guess, * was remembered beforehand, - is blank, a typed answer stands in quotes: 5"0x38". */
 export function resultText(exam, attempt) {
-  const tokens = exam.questions.map((q, i) => { const g = givenOf(attempt, i); return q.no + (g ? g + (attempt.answers[i]?.mark || '') : '-'); });
+  const tokens = exam.questions.map((q, i) => { const g = givenOf(attempt, i); return q.no + (g ? written(q, g) + (attempt.answers[i]?.mark || '') : '-'); });
   const blank = tokens.some((t) => t.endsWith('-'));
-  const unsent = exam.questions.map((q, i) => (unsentOf(attempt, i) ? `${q.no}${unsentOf(attempt, i)}` : '')).filter(Boolean);
+  const unsent = exam.questions.map((q, i) => (unsentOf(attempt, i) ? `${q.no}${written(q, unsentOf(attempt, i))}` : '')).filter(Boolean);
   return `chấm bài ${exam.paperNo || exam.title}: ${tokens.join(' ')} Bắt đầu ${hhmm(attempt.startedAt)}, xong ${hhmm(attempt.finishedAt)}`
     + (blank ? ' (dấu - là bỏ trống)' : '') + (unsent.length ? ` (đã chọn mà chưa gửi: ${unsent.join(' ')})` : '');
 }
